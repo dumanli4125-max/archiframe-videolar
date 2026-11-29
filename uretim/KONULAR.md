@@ -5,6 +5,12 @@ sonda somut bir cümle. Format örneği: `video01` (Mesai Bitmiyor).
 
 Durum: ✅ yayınlandı · 🎬 üretildi · ⏳ sırada
 
+## 29.11 GÜNCEL ÖNCELİK — uretim/STRATEJI.md (bu bölüm aşağıdakilerin önüne geçer)
+
+19–26 STRATEJI.md'deki güncel konu havuzundan üretilir (eski 19 Uygulama izinleri, 20 Telefonun saati, 21 Aynı kablo konuları ertelendi):
+19 Asgari ücret 2027 · 20 Market rafı testi · 21 Efsane Cuma tuzağı · 22 Kira zammı sınırı · 23 3 Aralık enflasyonu · 24 Asgari ücret masası · 25 Kalabalıkta SEN'i bul · 26 Kredi kartı asgarisi.
+Kurallar: 25–35 sn, ilk karede büyük rakam, kanca = rakam + çelişki, final = taraf seçtiren soru + "Takip et, yarın #N geliyor", seri adı + numara, doğrulanmış güncel veri ve kaynağı senaryo.md'de.
+
 ## ÖNCELİKLİ YAPIM SIRASI — referans sayfanın en çok izlenenden en aza (kullanıcı talimatı)
 
 Fikir referanstaki sahneden ilham alır; hikâye, karakter ve metin bizim (halk ağzı, SEN mercan).
