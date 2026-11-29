@@ -1,0 +1,415 @@
+{
+ "l01": {
+  "bas": 0.0,
+  "tempo": 1.06,
+  "sure_ham": 4.72,
+  "sure": 4.45,
+  "son": 4.45,
+  "metin": "Yirmi sekiz bin yetmiş beş lira. Zam yılda bir gelir... fiyat, her ay.",
+  "hiz": 0.85,
+  "kelimeler": [
+   {
+    "k": "28.075",
+    "bas": 0.09,
+    "son": 1.6
+   },
+   {
+    "k": "lira",
+    "bas": 1.6,
+    "son": 1.7
+   },
+   {
+    "k": "Zam",
+    "bas": 1.89,
+    "son": 2.17
+   },
+   {
+    "k": "yılda",
+    "bas": 2.17,
+    "son": 2.45
+   },
+   {
+    "k": "bir",
+    "bas": 2.45,
+    "son": 2.64
+   },
+   {
+    "k": "gelir",
+    "bas": 2.64,
+    "son": 3.11
+   },
+   {
+    "k": "fiyat",
+    "bas": 3.3,
+    "son": 3.87
+   },
+   {
+    "k": "her",
+    "bas": 3.96,
+    "son": 4.15
+   },
+   {
+    "k": "ay",
+    "bas": 4.15,
+    "son": 4.34
+   }
+  ]
+ },
+ "l02": {
+  "bas": 4.55,
+  "tempo": 1.06,
+  "sure_ham": 4.48,
+  "sure": 4.23,
+  "son": 8.78,
+  "metin": "Aralık'ta yeni rakam çıkacak. Yüzde yirmi beş derlerse... otuz beş bin.",
+  "hiz": 0.85,
+  "kelimeler": [
+   {
+    "k": "Aralık'ta",
+    "bas": 4.64,
+    "son": 5.02
+   },
+   {
+    "k": "yeni",
+    "bas": 5.02,
+    "son": 5.21
+   },
+   {
+    "k": "rakam",
+    "bas": 5.21,
+    "son": 5.59
+   },
+   {
+    "k": "çıkacak",
+    "bas": 5.59,
+    "son": 6.06
+   },
+   {
+    "k": "yüzde yirmi beş",
+    "bas": 6.34,
+    "son": 7.0
+   },
+   {
+    "k": "derlerse",
+    "bas": 7.0,
+    "son": 7.76
+   },
+   {
+    "k": "otuz beş bin",
+    "bas": 8.04,
+    "son": 8.7
+   }
+  ]
+ },
+ "l03": {
+  "bas": 8.88,
+  "tempo": 1.06,
+  "sure_ham": 4.24,
+  "sure": 4.0,
+  "son": 12.88,
+  "metin": "Otuz derlerse... otuz altı buçuk bin. Oh be, dedin.",
+  "hiz": 0.85,
+  "kelimeler": [
+   {
+    "k": "otuz",
+    "bas": 8.97,
+    "son": 9.26
+   },
+   {
+    "k": "derlerse",
+    "bas": 9.26,
+    "son": 9.92
+   },
+   {
+    "k": "otuz altı buçuk",
+    "bas": 10.3,
+    "son": 10.77
+   },
+   {
+    "k": "bin",
+    "bas": 10.77,
+    "son": 11.05
+   },
+   {
+    "k": "Oh",
+    "bas": 11.9,
+    "son": 11.99
+   },
+   {
+    "k": "be",
+    "bas": 11.99,
+    "son": 12.09
+   },
+   {
+    "k": "dedin",
+    "bas": 12.46,
+    "son": 12.65
+   }
+  ]
+ },
+ "l04": {
+  "bas": 12.98,
+  "tempo": 1.06,
+  "sure_ham": 3.68,
+  "sure": 3.47,
+  "son": 16.45,
+  "metin": "Dur. Ev sahibi beklemedi: kiraya, yüzde otuz bir.",
+  "hiz": 0.85,
+  "kelimeler": [
+   {
+    "k": "Dur",
+    "bas": 13.07,
+    "son": 13.45
+   },
+   {
+    "k": "Ev",
+    "bas": 13.64,
+    "son": 13.73
+   },
+   {
+    "k": "sahibi",
+    "bas": 13.73,
+    "son": 14.21
+   },
+   {
+    "k": "beklemedi",
+    "bas": 14.21,
+    "son": 14.68
+   },
+   {
+    "k": "kiraya",
+    "bas": 14.68,
+    "son": 15.24
+   },
+   {
+    "k": "yüzde otuz bir",
+    "bas": 15.43,
+    "son": 16.28
+   }
+  ]
+ },
+ "l05": {
+  "bas": 16.55,
+  "tempo": 1.06,
+  "sure_ham": 4.96,
+  "sure": 4.68,
+  "son": 21.23,
+  "metin": "Enflasyon otuza dayandı. Market, fatura... her ay bir kat yukarı.",
+  "hiz": 0.85,
+  "kelimeler": [
+   {
+    "k": "Enflasyon",
+    "bas": 16.64,
+    "son": 17.3
+   },
+   {
+    "k": "otuza",
+    "bas": 17.3,
+    "son": 17.59
+   },
+   {
+    "k": "dayandı",
+    "bas": 17.59,
+    "son": 17.97
+   },
+   {
+    "k": "Market",
+    "bas": 18.44,
+    "son": 19.1
+   },
+   {
+    "k": "fatura",
+    "bas": 19.19,
+    "son": 19.66
+   },
+   {
+    "k": "her",
+    "bas": 20.04,
+    "son": 20.23
+   },
+   {
+    "k": "ay",
+    "bas": 20.23,
+    "son": 20.42
+   },
+   {
+    "k": "bir",
+    "bas": 20.42,
+    "son": 20.61
+   },
+   {
+    "k": "kat",
+    "bas": 20.61,
+    "son": 20.8
+   },
+   {
+    "k": "yukarı",
+    "bas": 20.8,
+    "son": 21.08
+   }
+  ]
+ },
+ "l06": {
+  "bas": 21.33,
+  "tempo": 1.06,
+  "sure_ham": 3.92,
+  "sure": 3.7,
+  "son": 25.03,
+  "metin": "Sen merdivenden bir basamak çıkarken, onlar asansörle gitti.",
+  "hiz": 0.85,
+  "kelimeler": [
+   {
+    "k": "Sen",
+    "bas": 21.61,
+    "son": 21.8
+   },
+   {
+    "k": "merdivenden",
+    "bas": 21.8,
+    "son": 22.37
+   },
+   {
+    "k": "bir",
+    "bas": 22.37,
+    "son": 22.46
+   },
+   {
+    "k": "basamak",
+    "bas": 22.46,
+    "son": 22.93
+   },
+   {
+    "k": "çıkarken",
+    "bas": 22.93,
+    "son": 23.5
+   },
+   {
+    "k": "onlar",
+    "bas": 23.69,
+    "son": 23.97
+   },
+   {
+    "k": "asansörle",
+    "bas": 23.97,
+    "son": 24.54
+   },
+   {
+    "k": "gitti",
+    "bas": 24.54,
+    "son": 24.91
+   }
+  ]
+ },
+ "l07": {
+  "bas": 25.13,
+  "tempo": 1.06,
+  "sure_ham": 6.24,
+  "sure": 5.89,
+  "son": 31.02,
+  "metin": "Sence zam ne kadar olmalı? Bir: yüzde yirmi beş. İki: otuz. Üç: daha fazla. Yoruma yaz.",
+  "hiz": 0.85,
+  "kelimeler": [
+   {
+    "k": "Sence",
+    "bas": 25.22,
+    "son": 25.6
+   },
+   {
+    "k": "zam",
+    "bas": 25.6,
+    "son": 25.79
+   },
+   {
+    "k": "ne",
+    "bas": 25.79,
+    "son": 25.88
+   },
+   {
+    "k": "kadar",
+    "bas": 25.88,
+    "son": 26.17
+   },
+   {
+    "k": "olmalı",
+    "bas": 26.17,
+    "son": 26.55
+   },
+   {
+    "k": "bir: yüzde yirmi beş",
+    "bas": 26.92,
+    "son": 28.05
+   },
+   {
+    "k": "iki: otuz",
+    "bas": 28.24,
+    "son": 29.19
+   },
+   {
+    "k": "üç",
+    "bas": 29.28,
+    "son": 29.47
+   },
+   {
+    "k": "daha",
+    "bas": 29.47,
+    "son": 29.66
+   },
+   {
+    "k": "fazla",
+    "bas": 29.66,
+    "son": 30.04
+   },
+   {
+    "k": "Yoruma",
+    "bas": 30.32,
+    "son": 30.6
+   },
+   {
+    "k": "yaz",
+    "bas": 30.6,
+    "son": 30.88
+   }
+  ]
+ },
+ "l08": {
+  "bas": 31.12,
+  "tempo": 1.08,
+  "sure_ham": 2.4,
+  "sure": 2.22,
+  "son": 33.34,
+  "metin": "Takip et, yarın iki numara geliyor.",
+  "hiz": 0.85,
+  "kelimeler": [
+   {
+    "k": "Takip",
+    "bas": 31.21,
+    "son": 31.58
+   },
+   {
+    "k": "et",
+    "bas": 31.58,
+    "son": 31.86
+   },
+   {
+    "k": "yarın",
+    "bas": 32.05,
+    "son": 32.32
+   },
+   {
+    "k": "iki",
+    "bas": 32.32,
+    "son": 32.51
+   },
+   {
+    "k": "numara",
+    "bas": 32.51,
+    "son": 32.79
+   },
+   {
+    "k": "geliyor",
+    "bas": 32.79,
+    "son": 33.16
+   }
+  ]
+ }
+}

@@ -1,0 +1,216 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../kit/engine.js"></script>
+<script>
+// 19 — CEBİNDEKİ HESAP #1: Asgari ücret 2027. Satır başlangıçları (audio.py VO ile AYNI):
+// l01 0.00 | l02 4.55 | l03 8.88 | l04 12.98 | l05 16.55 | l06 21.33 | l07 25.13 | l08 31.12  (son 33.34)
+const DURATION = 34.0;
+const AM=C.amber, CO=C.coral, TE=C.teal, CR=C.cream, WH='#fff';
+
+function money(n){const s=String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,L('.',','));return s+' TL';}
+// ---- merdiven (zam) ----
+const STEPS=[[150,300,1330],[300,450,1260],[450,600,1190],[600,720,1120]];
+function stairs(t){
+  STEPS.forEach(([x0,x1,top],i)=>{const reached=(i===0&&t>8.0)||(i===1&&t>10.3);
+    ctx.fillStyle=reached?'#23406b':'#18304f';ctx.fillRect(x0,top,x1-x0,FLOOR-top);
+    ctx.strokeStyle=reached?hexA(AM,0.9):hexA(C.line,0.9);ctx.lineWidth=reached?5:3;
+    ctx.beginPath();ctx.moveTo(x0,top);ctx.lineTo(x1,top);ctx.stroke();
+    if(reached){ctx.save();glow(AM,24);ctx.strokeStyle=AM;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x0,top);ctx.lineTo(x1,top);ctx.stroke();ctx.restore();}});
+  tag('%25',225,1365,AM,sm(7.9,8.2,t));
+  tag('%30',375,1295,AM,sm(10.2,10.5,t));
+  tag(L('YILDA 1 KEZ','ONCE A YEAR'),300,1060,AM,sm(1.85,2.2,t)*(1-sm(6.0,6.4,t)));
+}
+// ---- asansör (fiyat) ----
+const SX0=790,SX1=1010,STOP=720;
+function cabBottom(t){return keyed(t,[[3.3,1400],[4.1,1310],[13.3,1310],[15.4,1040],[20.0,1040],[20.8,920]]);}
+function floorNo(t){return t<3.7?0:t<14.0?1:t<14.7?2:t<20.4?3:4;}
+function shaft(t){
+  ctx.fillStyle='#0c1a30';ctx.fillRect(SX0,STOP,SX1-SX0,FLOOR-STOP);
+  ctx.strokeStyle=hexA(C.line,0.9);ctx.lineWidth=5;ctx.strokeRect(SX0,STOP,SX1-SX0,FLOOR-STOP);
+  ctx.strokeStyle=hexA(C.line,0.45);ctx.lineWidth=2;for(let y=FLOOR-120;y>STOP;y-=120){ctx.beginPath();ctx.moveTo(SX0,y);ctx.lineTo(SX0+24,y);ctx.moveTo(SX1-24,y);ctx.lineTo(SX1,y);ctx.stroke();}
+  // kat göstergesi
+  rr(SX0+60,STOP-62,100,50,10);ctx.fillStyle='#0a1426';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=hexA(CO,0.7);ctx.stroke();
+  ctx.font='700 34px "DejaVu Sans Mono"';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=CO;glow(CO,14);
+  ctx.fillText('▲'+floorNo(t),SX0+110,STOP-36);noGlow();
+  // kabin
+  const b=cabBottom(t),h=175,x0=SX0+10,w=SX1-SX0-20;
+  const moving=(t>3.3&&t<4.1)||(t>13.3&&t<15.4)||(t>20&&t<20.8);
+  const shake=moving?Math.sin(t*70)*2:0;
+  ctx.save();ctx.translate(shake,0);
+  rr(x0,b-h,w,h,10);ctx.fillStyle='#1a2c4a';glow(moving?CO:'rgba(0,0,0,.4)',moving?30:10);ctx.fill();noGlow();
+  ctx.lineWidth=4;ctx.strokeStyle=hexA(CO,0.85);ctx.stroke();
+  ctx.strokeStyle=hexA(C.line,0.8);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x0+w/2,b-h+8);ctx.lineTo(x0+w/2,b-8);ctx.stroke();
+  const cx=x0+w/2;
+  if(t<13.1) tag(L('FİYAT','PRICES'),cx,b-h/2,CR,1);
+  else {tag('KİRA',cx,b-h+36,CO,sm(13.1,13.4,t));
+    tag('MARKET',cx,b-h+88,AM,sm(18.4,18.7,t));
+    tag('FATURA',cx,b-h+140,TE,sm(19.15,19.45,t));}
+  ctx.restore();
+  // hareket çizgileri
+  if(moving){ctx.save();ctx.strokeStyle=hexA(CO,0.5);ctx.lineWidth=3;for(let i=0;i<4;i++){const yy=b+20+i*40+((t*600)%40);ctx.beginPath();ctx.moveTo(x0+30+i*45,yy);ctx.lineTo(x0+30+i*45,yy+30);ctx.stroke();}ctx.restore();}
+  tag(L('HER AY','EVERY MONTH'),900,STOP-110,CO,sm(3.3,3.6,t)*(1-sm(6.0,6.4,t)));
+}
+// ---- SEN ----
+function sen(t){
+  let x=95,y=STAND_Y,o={...POSE.stand,ua:12,fa:30,ua2:10,fa2:24,look:-4},eyes='open',facing=1;
+  const climb=(t0,x0,x1,y0,y1)=>{const u=clamp((t-t0)/0.5);if(u<=0||u>=1)return false;x=lerp(x0,x1,u);y=lerp(y0,y1,u)-Math.sin(u*Math.PI)*40;o={...walk(u*9)};return true;};
+  const H0=STAND_Y,H1=1330-142,H2=1260-142;
+  if(t<7.7){x=95;y=H0;}
+  else if(t<8.2){if(!climb(7.7,95,225,H0,H1)){x=225;y=H1;}}
+  else if(t<10.0){x=225;y=H1;}
+  else if(t<10.5){if(!climb(10.0,225,375,H1,H2)){x=375;y=H2;}}
+  else {x=375;y=H2;}
+  // sevinç
+  const joy=sm(11.85,12.1,t)*(1-sm(12.8,13.1,t));
+  if(joy>0){o=blend(o,{ua:160,fa:172,ua2:150,fa2:168,lean:-3},joy);y-=Math.abs(Math.sin((t-11.85)*9))*18*joy;}
+  // şok
+  const shock=sm(13.05,13.3,t);
+  if(shock>0){o=blend(o,{...POSE.stand,lean:-8,ua:40,fa:120,ua2:30,fa2:110,look:-8},shock);eyes='wide';}
+  const sad=sm(22.4,23.0,t);if(sad>0){o=blend(o,{...POSE.sad,look:-6},sad);eyes=sad>0.5?'tired':eyes;}
+  if(t>1.2&&t<7.6)eyes=t%2.6<0.9?'wide':eyes;
+  const p=figure({x,y,color:CO,...o,facing,eyes});
+  tag('SEN',p.head[0],p.head[1]-92,CO);
+  return p;
+}
+// ---- büyük rakam ----
+function salary(t){if(t<6.34)return 28075.5;if(t<8.04)return lerp(28075.5,35094,sm(6.34,8.04,t));if(t<9.3)return 35094;return lerp(35094,36498,sm(9.3,10.3,t));}
+function readout(t){
+  const Y=520;
+  if(t<13.0){
+    const v=salary(t);const hit=Math.max(0,1-t/0.6)+ (t>8.04&&t<8.5?1-(t-8.04)/0.46:0)+(t>10.3&&t<10.76?1-(t-10.3)/0.46:0);
+    const sc=1+0.07*hit;ctx.save();ctx.translate(540,Y);ctx.scale(sc,sc);
+    ctx.font='800 150px "DejaVu Sans Mono"';ctx.textAlign='center';ctx.textBaseline='middle';glow(AM,26+30*hit);ctx.fillStyle=AM;
+    ctx.fillText(t<6.34?L('28.075','28,075'):money(v).replace(' TL',''),0,0);noGlow();
+    ctx.font='800 56px Inter';ctx.fillStyle=hexA(AM,0.85);ctx.fillText('TL',0,96);ctx.restore();
+    let sub,sc2=CR;
+    if(t<4.6)sub=L('NET ASGARİ ÜCRET · 2026','NET MINIMUM WAGE · 2026');
+    else if(t<6.3)sub=L('2027 RAKAMI: HENÜZ YOK','2027 FIGURE: NOT YET');
+    else if(t<9.3)sub=L('2027 · %25 ZAM OLURSA (HESAP)','2027 · IF +25% (ESTIMATE)');
+    else sub=L('2027 · %30 ZAM OLURSA (HESAP)','2027 · IF +30% (ESTIMATE)');
+    if(t>=4.6&&t<6.3)sc2=CO;
+    tag(sub,540,Y+175,sc2,1);
+    // Aralık takvimi
+    const ca=sm(4.6,4.9,t)*(1-sm(6.2,6.5,t));
+    if(ca>0){ctx.save();ctx.globalAlpha=ca;ctx.translate(540,1010);rr(-90,-90,180,180,18);ctx.fillStyle=CR;glow('rgba(0,0,0,.5)',16);ctx.fill();noGlow();
+      ctx.save();rr(-90,-90,180,180,18);ctx.clip();ctx.fillStyle=CO;ctx.fillRect(-90,-90,180,50);ctx.restore();
+      ctx.fillStyle=C.ink;ctx.font='800 24px Inter';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(L('ARALIK','DECEMBER'),0,-64);
+      ctx.font='800 92px Inter';ctx.fillText('?',0,28);ctx.restore();}
+  } else if(t<21.3){
+    // fiyat tarafı: kira, enflasyon
+    const ka=sm(13.05,13.35,t);
+    const slam=t>15.43&&t<15.9?1-(t-15.43)/0.47:0;
+    ctx.save();ctx.globalAlpha=ka;ctx.translate(540,Y-30);const sc=t<15.43?0.8:1+0.12*slam;ctx.scale(sc,sc);
+    ctx.font='800 150px "DejaVu Sans Mono"';ctx.textAlign='center';ctx.textBaseline='middle';glow(CO,26+40*slam);ctx.fillStyle=CO;
+    ctx.fillText(t<15.43?'%31?':L('%31,23','31.23%'),0,0);noGlow();ctx.restore();
+    tag(L('KİRA ARTIŞ TAVANI · KASIM 2026','RENT INCREASE CAP · NOV 2026'),540,Y+60,CO,ka*(1-sm(16.4,16.7,t)));
+    const ea=sm(16.7,17.0,t);
+    if(ea>0){bigText(L('ENFLASYON','INFLATION'),540,Y+85,40,CR,ea);
+      ctx.save();ctx.globalAlpha=ea;ctx.font='800 84px "DejaVu Sans Mono"';ctx.textAlign='center';ctx.textBaseline='middle';glow(AM,22);ctx.fillStyle=AM;
+      ctx.fillText(L('%29,77','29.77%'),540,Y+152);ctx.restore();
+      tag(L('YILLIK · EKİM 2026','ANNUAL · OCT 2026'),540,Y+222,AM,ea);}
+  } else {
+    // karşılaştırma: zam ? vs fiyat
+    const a=sm(21.3,21.7,t);
+    ctx.save();ctx.globalAlpha=a;
+    ctx.font='800 40px Inter';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=AM;ctx.fillText(L('ZAM 2027','RAISE 2027'),300,Y-120);
+    ctx.fillStyle=CO;ctx.fillText(L('FİYAT','PRICES'),790,Y-120);
+    ctx.font='800 110px "DejaVu Sans Mono"';ctx.fillStyle=AM;glow(AM,20);ctx.fillText('?',300,Y-20);
+    ctx.fillStyle=CO;glow(CO,20);ctx.font='800 72px "DejaVu Sans Mono"';ctx.fillText(L('%31,23','31.23%'),790,Y-40);
+    ctx.font='700 26px Inter';noGlow();ctx.fillStyle=hexA(CR,0.8);ctx.fillText(L('kira tavanı','rent cap'),790,Y+10);
+    ctx.font='800 50px "DejaVu Sans Mono"';ctx.fillStyle=AM;ctx.fillText(L('%29,77','29.77%'),790,Y+60);
+    ctx.font='700 26px Inter';ctx.fillStyle=hexA(CR,0.8);ctx.fillText(L('enflasyon','inflation'),790,Y+102);
+    ctx.strokeStyle=hexA(CR,0.3);ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(540,Y-150);ctx.lineTo(540,Y+110);ctx.stroke();
+    ctx.restore();
+  }
+}
+// ---- anket kartı (final) ----
+const OPTS=[[26.92,'1','%25',L('≈ 35.094 TL','≈ 35,094 TL')],[28.24,'2','%30',L('≈ 36.498 TL','≈ 36,498 TL')],[29.28,'3',L('DAHA FAZLA','MORE'),'']];
+function poll(t){
+  const a=sm(25.13,25.5,t)*(1-sm(31.0,31.35,t));if(a<=0)return;
+  const dy=(1-sm(25.13,25.6,t))*60;
+  ctx.save();ctx.globalAlpha=a;ctx.translate(0,dy);
+  card(540,980,920,820,{stroke:AM,alpha:1});
+  ctx.font='700 30px Inter';ctx.letterSpacing='6px';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=hexA(CR,0.8);
+  ctx.fillText(L('SENCE 2027 ZAMMI','YOUR CALL: 2027 RAISE'),543,650);ctx.letterSpacing='0px';
+  ctx.font='800 58px Inter';ctx.fillStyle=WH;ctx.fillText(L('ne kadar olmalı?','how much should it be?'),540,718);
+  OPTS.forEach(([t0,n,pct,val],i)=>{const on=sm(t0,t0+0.25,t);const yy=850+i*150;const act=t>t0&&t<(OPTS[i+1]?OPTS[i+1][0]:30.3);
+    rr(150,yy-58,780,116,22);ctx.fillStyle=act?hexA(AM,0.22):'rgba(10,20,38,0.9)';ctx.fill();ctx.lineWidth=act?4:2;ctx.strokeStyle=hexA(act?AM:C.line,0.4+0.6*on);ctx.stroke();
+    ctx.globalAlpha=a*(0.35+0.65*on);
+    ctx.beginPath();ctx.arc(220,yy,38,0,7);ctx.fillStyle=AM;ctx.fill();ctx.fillStyle=C.ink;ctx.font='800 44px Inter';ctx.textAlign='center';ctx.fillText(n,220,yy+2);
+    ctx.textAlign='left';ctx.fillStyle=WH;ctx.font='800 54px Inter';ctx.fillText(pct,290,yy+2);
+    if(val){ctx.textAlign='right';ctx.font='700 40px "DejaVu Sans Mono"';ctx.fillStyle=AM;ctx.fillText(val,900,yy+2);}
+    ctx.globalAlpha=a;});
+  ctx.font='500 24px Inter';ctx.textAlign='center';ctx.fillStyle=hexA(CR,0.6);ctx.fillText(L('2026 net 28.075,50 TL üzerinden hesap · resmî rakam Aralık\'ta','Estimate from 2026 net 28,075.50 TL · official figure in Dec.'),540,1300);
+  ctx.restore();
+  const ya=sm(30.3,30.55,t)*(1-sm(31.0,31.35,t));
+  if(ya>0){const pu=1+0.06*Math.sin((t-30.3)*10);ctx.save();ctx.globalAlpha=ya;ctx.translate(540,1480);ctx.scale(pu,pu);
+    rr(-260,-54,520,108,54);ctx.fillStyle=CO;glow(CO,30);ctx.fill();noGlow();ctx.fillStyle=WH;ctx.font='800 50px Inter';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(L('YORUMA YAZ ↓','COMMENT ↓'),0,3);ctx.restore();}
+}
+// ---- kapanış ----
+function outro(t){
+  const a=sm(31.12,31.5,t);if(a<=0)return;
+  bigText(L('Takip et,','Follow,'),540,820,96,WH,a);
+  bigText(L('yarın #2 geliyor.','#2 drops tomorrow.'),540,950,84,AM,sm(31.9,32.3,t));
+  tag(L('CEBİNDEKİ HESAP #2','POCKET MATH #2'),540,1100,TE,sm(32.4,32.8,t));
+  ctx.save();ctx.globalAlpha=sm(32.0,32.5,t);ctx.textAlign='center';ctx.font='700 40px Inter';ctx.letterSpacing='6px';ctx.fillStyle=AM;ctx.fillText(HANDLE.toUpperCase(),W/2,1380);ctx.restore();
+}
+function badge(t){
+  ctx.save();ctx.font='800 30px Inter';ctx.letterSpacing='4px';const txt=L('CEBİNDEKİ HESAP #1','POCKET MATH #1');const w=ctx.measureText(txt).width+60;
+  rr(540-w/2,92,w,58,29);ctx.fillStyle=AM;glow(hexA(AM,0.6),20);ctx.fill();noGlow();
+  ctx.fillStyle=C.ink;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt,542,122);ctx.restore();
+}
+function source(t){
+  let s;
+  if(t<13)s=L('Kaynak: ÇSGB, 2026 net asgari ücret · 2027 rakamları hesap','Source: Turkish Labor Ministry, 2026 net minimum wage · 2027 = estimate');
+  else if(t<25.1)s=L('Kaynak: TÜİK, Ekim 2026 TÜFE · kira tavanı Kasım 2026','Source: TurkStat, Oct 2026 CPI · rent cap Nov 2026');
+  else return;
+  ctx.save();ctx.globalAlpha=0.55;ctx.font='500 22px Inter';ctx.textAlign='center';ctx.fillStyle=CR;ctx.fillText(s,540,1725);ctx.restore();
+}
+// ---- dünya (kamera) ----
+function camera(t){
+  // ilk kare hafif yakın -> açılır; "Dur"da asansöre yakınlaş; l06'da geri aç
+  const z=keyed(t,[[0,1.06],[1.5,1.0],[13.0,1.0],[13.6,1.12],[21.2,1.12],[21.9,1.0]]);
+  const fx=keyed(t,[[13.0,540],[13.6,760],[21.2,760],[21.9,540]]),fy=1150;
+  ctx.translate(fx,fy);ctx.scale(z,z);ctx.translate(-fx,-fy);
+}
+function world(t){
+  room();
+  ctx.save();camera(t);
+  stairs(t);shaft(t);sen(t);
+  // fark oku (l06)
+  const ga=sm(23.6,24.0,t);
+  if(ga>0){ctx.save();ctx.globalAlpha=ga;ctx.strokeStyle=CO;ctx.lineWidth=5;ctx.setLineDash([14,12]);
+    ctx.beginPath();ctx.moveTo(470,940);ctx.lineTo(770,760);ctx.stroke();ctx.setLineDash([]);ctx.restore();
+    tag(L('ARADAKİ FARK','THE GAP'),580,880,CO,ga);}
+  ctx.restore();
+  tag(L('ZAM: MERDİVEN','RAISE: STAIRS'),300,1520,AM,sm(21.6,22.0,t));
+  tag(L('FİYAT: ASANSÖR','PRICES: ELEVATOR'),830,1520,CO,sm(23.9,24.3,t));
+}
+
+function scene(t){
+  world(t);
+  readout(t);
+  source(t);
+  if(t>25.0){fade(0.72*sm(25.0,25.5,t),'5,10,20');}
+  if(t>31.0){fade(0.6*sm(31.0,31.4,t),'5,10,20');}
+  poll(t);outro(t);
+  badge(t);
+  // altyazılar (0.0'da görünür)
+  caption(L([[['Zam ',WH],['yılda bir',AM],[' gelir,',WH]],[['fiyat ',WH],['her ay.',CO]]],[[['Raises come ',WH],['once a year,',AM]],[['prices ',WH],['every month.',CO]]]),-0.5,4.5,t,70);
+  caption(L([[["Aralık'ta",AM],[' yeni rakam',WH]],[['çıkacak.',WH]]],[[['A new number',WH]],[['drops in ',WH],['December.',AM]]]),4.55,6.25,t,70);
+  caption(L([[['%25',AM],[' derlerse...',WH]],[['35 bin.',AM]]],[[['If they say ',WH],['25%...',AM]],[['35 grand.',AM]]]),6.25,8.85,t,70);
+  caption(L([[['%30',AM],[' derlerse...',WH]],[['36,5 bin.',AM]]],[[['If they say ',WH],['30%...',AM]],[['36.5 grand.',AM]]]),8.88,11.8,t,70);
+  caption(L([[['Oh be',TE],[', dedin.',WH]]],[[['Phew',TE],[', you think.',WH]]]),11.8,12.95,t,74);
+  caption(L([[['Dur. ',CO],['Ev sahibi',WH]],[['beklemedi:',WH]]],[[['Wait. ',CO],['The landlord',WH]],[["didn't wait:",WH]]]),12.98,15.3,t,70);
+  caption(L([[['kiraya ',WH],['%31.',CO]]],[[['rent ',WH],['+31%.',CO]]]),15.3,16.5,t,80);
+  caption(L([[['Enflasyon',AM]],[['otuza dayandı.',WH]]],[[['Inflation',AM]],[['is near 30%.',WH]]]),16.55,18.35,t,70);
+  caption(L([[['Market',AM],[', ',WH],['fatura',TE],['...',WH]],[['her ay ',WH],['bir kat',CO],[' yukarı.',WH]]],[[['Groceries',AM],[', ',WH],['bills',TE],['...',WH]],[['one floor ',CO],['up a month.',WH]]]),18.35,21.25,t,66);
+  caption(L([[['Sen merdivenden',WH]],[['bir basamak',AM],[' çıkarken,',WH]]],[[["You're climbing",WH]],[['one step',AM],[' at a time,',WH]]]),21.33,23.8,t,66);
+  caption(L([[['onlar ',WH],['asansörle',CO]],[['gitti.',WH]]],[[['they took ',WH],['the elevator.',CO]]]),23.8,25.08,t,70);
+  caption(L([[['Sence zam',WH]],[['ne kadar olmalı?',AM]]],[[['How big should',WH]],[['the raise be?',AM]]]),25.13,26.85,t,70);
+  caption(L([[['1 mi, 2 mi, 3 mü?',WH]],[['Yoruma yaz.',CO]]],[[['1, 2 or 3?',WH]],[['Tell us below.',CO]]]),26.85,31.05,t,66);
+}
+K.run(DURATION, scene);
+</script></body></html>

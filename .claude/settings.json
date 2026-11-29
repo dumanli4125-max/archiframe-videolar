@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Speko__audio_synthesize",
+      "mcp__Speko__audio_transcribe",
+      "mcp__Speko__voices_search",
+      "mcp__Speko__credits_balance_get",
+      "WebSearch",
+      "WebFetch",
+      "Bash(bash uretim/kit/build.sh:*)",
+      "Bash(bash uretim/kit/stills.sh:*)",
+      "Bash(bash uretim/kit/renorm.sh:*)",
+      "Bash(node uretim/render.js:*)",
+      "Bash(ffmpeg:*)",
+      "Bash(ffprobe:*)",
+      "Bash(python3:*)",
+      "Bash(cp -r uretim/sablon:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push -q origin claude/page-copy-video-concept-fcgwj1)",
+      "Bash(git fetch:*)",
+      "Bash(git merge:*)",
+      "Bash(git status:*)",
+      "Bash(git log:*)"
+    ]
+  }
+}
