@@ -13,6 +13,7 @@
 | 27.11.2026 21:27 (Chrome, görev) | Instagram @syntetic.tr | 03-taksit.mp4 | https://www.instagram.com/syntetic.tr/reel/DgQUj_dv8Ug/ |
 | 28.11.2026 18:26 (Chrome, görev) | Instagram @syntetic.tr | 08-fotograf-temiz.mp4 | https://www.instagram.com/syntetic.tr/reel/DgSkiDkvXDM/ |
 | 28.11.2026 21:25 (Chrome, görev) | Instagram @syntetic.tr | 09-maas-yetmiyor.mp4 | https://www.instagram.com/syntetic.tr/reel/DgS5EfcvXD8/ |
+| 29.11.2026 18:27 (Chrome, görev; yeni seri önceliği) | Instagram @syntetic.tr | 19-asgari-ucret-2027.mp4 | https://www.instagram.com/syntetic.tr/reel/DgVJco_Pmzm/ |
 | 28.11.2026 12:30 (planlı, Studio/Chrome) | YouTube Syntetic | 06-evde-surat.mp4 | https://youtube.com/shorts/oq9Dh8IYT2w |
 | 28.11.2026 18:30 (planlı, Studio/Chrome) | YouTube Syntetic | 04-annenin-aramalari.mp4 | https://youtube.com/shorts/En2cugfIbXA |
 | 28.11.2026 21:30 (planlı, Studio/Chrome) | YouTube Syntetic | 03-taksit.mp4 | https://youtube.com/shorts/XpCXn4aU8jc |
