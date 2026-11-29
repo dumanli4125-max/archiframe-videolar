@@ -15,6 +15,8 @@ dikey (1080x1920) animasyon videosu üretir. Onaylanmış referans video: `ureti
 
 Tek videoyu baştan sona tek bir ajan da üretebilir (aşağıdaki akış). Ajanlar git commit/push YAPMAZ; ana oturum yapar.
 
+> **29.11.2026'dan itibaren `uretim/STRATEJI.md` geçerli:** süre 25–35 sn, ilk karede rakam, final öğüt değil soru, seri adı + numara, güncel doğrulanmış veri. Aşağıdaki 5. ve 6. kuralı o dosya geçersiz kılar.
+
 ## Üslup kuralları (kullanıcının onayladığı, değiştirme)
 
 1. **Halk ağzı, kahvede anlatır gibi.** "Kim olacak, patron." "Oh be, dünya varmış." "Arkası kesilmedi tabii." "Beleşe mesai."
