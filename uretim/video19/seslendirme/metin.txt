@@ -1,0 +1,8 @@
+l01	Yirmi sekiz bin yetmiş beş lira. Zam yılda bir gelir... fiyat, her ay.	hız 0.85	tempo 1.06
+l02	Aralık'ta yeni rakam çıkacak. Yüzde yirmi beş derlerse... otuz beş bin.	hız 0.85	tempo 1.06
+l03	Otuz derlerse... otuz altı buçuk bin. Oh be, dedin.	hız 0.85	tempo 1.06
+l04	Dur. Ev sahibi beklemedi: kiraya, yüzde otuz bir.	hız 0.85	tempo 1.06
+l05	Enflasyon otuza dayandı. Market, fatura... her ay bir kat yukarı.	hız 0.85	tempo 1.06
+l06	Sen merdivenden bir basamak çıkarken, onlar asansörle gitti.	hız 0.85	tempo 1.06
+l07	Sence zam ne kadar olmalı? Bir: yüzde yirmi beş. İki: otuz. Üç: daha fazla. Yoruma yaz.	hız 0.85	tempo 1.06
+l08	Takip et, yarın iki numara geliyor.	hız 0.85	tempo 1.08

@@ -42,10 +42,10 @@ Stok kuralı: her an en az 7 günlük (21 TR + 21 EN) hazır video. Günlük ür
 
 | # | Seri | Konu | Durum |
 |---|---|---|---|
-| 19 | CEBİNDEKİ HESAP #1 | Asgari ücret 2027 | 🎬 |
+| 19 | CEBİNDEKİ HESAP #1 | Asgari ücret 2027 | ✅ (2027 rakamı açıklanınca güncellenmeli) |
 | 20 | DİKKAT TESTİ #2 | Market rafı testi | ⏳ |
 | 21 | CEBİNDEKİ HESAP #2 | Efsane Cuma tuzağı | 🎬 |
-| 22 | CEBİNDEKİ HESAP #3 | Kira zammı sınırı (%31,23) | ⏳ |
+| 22 | CEBİNDEKİ HESAP #3 | Kira zammı sınırı (%31,23) | 🎬 |
 | 23 | CEBİNDEKİ HESAP #4 | 3 Aralık enflasyonu (2 Aralık'ta yayın) | ⏳ |
 | 24 | SEN DE Mİ? #1 | Asgari ücret masası (açıklama günü) | ⏳ |
 | 25 | DİKKAT TESTİ #3 | Kalabalıkta SEN'i bul | ⏳ |
