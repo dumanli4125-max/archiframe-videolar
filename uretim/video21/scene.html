@@ -3,27 +3,226 @@
 <canvas id="c" width="1080" height="1920"></canvas>
 <script src="../kit/engine.js"></script>
 <script>
-// ŞABLON — kopyala: cp -r uretim/sablon uretim/videoNN
-// Zaman çizelgesi: anlatım satırlarının başlangıçları audio.py'deki VO ile AYNI olmalı.
-const DURATION = 8;
-function scene(t){
+// 21 — CEBİNDEKİ HESAP #2: Efsane Cuma tuzağı. Satır başlangıçları (audio.py VO ile AYNI, hepsi tempo 1.08):
+// l01 0.0 | l02 6.3 | l03 11.15 | l04 14.45 | l05 17.95 | l06 22.0 | l07 24.95 | l08 30.6
+const DURATION = 33.6;
+const AM=C.amber, CO=C.coral, TE=C.teal, CR=C.cream, WH='#fff';
+// örnek fiyatlar
+const P_OLD=L('749 TL','$149'), P_NEW=L('649 TL','$129'), P_REAL=L('499 TL','$99');
+const N_OLD=L(749,149), N_REAL=L(499,99), CUR=L(' TL','');
+const fmtP=n=>L(Math.round(n)+' TL','$'+Math.round(n));
+const GAIN=L('100 TL','$20'), OVER=L('150 TL','$30');
+
+// ---------- yardımcılar ----------
+function txt(s,x,y,size,col,{a=1,sc=1,align='center',w=800,rot=0,strike=0,strikeCol=CO}={}){if(a<=0)return 0;ctx.save();ctx.globalAlpha*=a;ctx.translate(x,y);ctx.rotate(rot);ctx.scale(sc,sc);
+  ctx.font=`${w} ${size}px Inter`;ctx.letterSpacing='0px';ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle=col;glow('rgba(0,0,0,.55)',16);ctx.fillText(s,0,0);noGlow();
+  const tw=ctx.measureText(s).width;
+  if(strike>0){const x0=align==='center'?-tw/2:(align==='left'?0:-tw);ctx.strokeStyle=strikeCol;ctx.lineWidth=Math.max(6,size*0.09);ctx.lineCap='round';
+    ctx.beginPath();ctx.moveTo(x0-10,size*0.05);ctx.lineTo(x0-10+(tw+20)*strike,-size*0.05+size*0.1*0);ctx.stroke();}
+  ctx.restore();return tw;}
+function pill(s,x,y,bg,fg,{a=1,size=34,sc=1,pad=30}={}){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;ctx.translate(x,y);ctx.scale(sc,sc);ctx.font=`800 ${size}px Inter`;ctx.letterSpacing='3px';
+  const w=ctx.measureText(s).width+pad*2,h=size*1.75;rr(-w/2,-h/2,w,h,h/2);ctx.fillStyle=bg;glow(hexA(bg,0.6),20);ctx.fill();noGlow();
+  ctx.fillStyle=fg;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(s,2,2);ctx.restore();}
+function badge(t,num=2,a=1){pill(L('CEBİNDEKİ HESAP #'+num,'POCKET MATH #'+num),540,122,CO,WH,{a,size:38});}
+function headphones(x,y,s=1,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;ctx.translate(x,y);ctx.scale(s,s);
+  ctx.strokeStyle='#8ea3c4';ctx.lineWidth=26;ctx.lineCap='round';ctx.beginPath();ctx.arc(0,10,120,Math.PI*1.05,Math.PI*1.95);ctx.stroke();
+  [-1,1].forEach(k=>{ctx.fillStyle='#5d7398';rr(k*118-34,0,68,120,28);ctx.fill();ctx.fillStyle=AM;glow(AM,14);rr(k*118-(k>0?34:-14)-0,22,20,76,10);ctx.fill();noGlow();});
+  ctx.restore();}
+function sticker(s1,s2,x,y,r,col,a=1,rot=0.18,sc=1){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;ctx.translate(x,y);ctx.rotate(rot);ctx.scale(sc,sc);
+  ctx.beginPath();for(let i=0;i<24;i++){const rr_=i%2?r*0.88:r;const an=i*Math.PI/12;ctx.lineTo(Math.cos(an)*rr_,Math.sin(an)*rr_);}ctx.closePath();
+  ctx.fillStyle=col;glow(hexA(col,0.7),22);ctx.fill();noGlow();ctx.fillStyle=WH;ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.font=`800 ${Math.round(r*0.5)}px Inter`;ctx.fillText(s1,0,s2?-r*0.18:2);if(s2){ctx.font=`800 ${Math.round(r*0.24)}px Inter`;ctx.fillText(s2,0,r*0.32);}ctx.restore();}
+function sen(o){const f=figure({color:CO,...o});tag('SEN',f.head[0],f.head[1]-92*(o.s||1),CO);return f;}
+function pop(t,t0,d=0.35){const u=clamp((t-t0)/d);return t<t0?1:1+0.25*Math.sin(u*Math.PI);}
+function cutIn(t,t0){fade(1-sm(t0,t0+0.14,t));}
+const JOY={...POSE.stand,ua:150,fa:165,ua2:150,fa2:165,lean:-3};
+const HOLD={...POSE.stand,ua:40,fa:150,ua2:10,fa2:20};
+
+// ---------- SAHNE A: KANCA (0 – 6.3) ----------
+function sHook(t){
   room();
-  windowNight(600,560,380,440,{moon:true});
-  frame(120,640);
-  floorLamp(190,1);
-  sofa(270,370);
-  plant(75);
-  // SEN kanepede telefonla; 3. saniyede telefon titrer
-  const p=figure({x:440,y:1300,color:C.coral,...POSE.sitPhone,eyes:t>3?'wide':'open'});
-  phone(p.hand[0]+6,p.hand[1]-16,{lit:t>3,buzz:t>3&&t<4?1:0,t});
-  tag('SEN',p.head[0],p.head[1]-90,C.coral);
-  // yürüyen ikinci karakter (krem), 1-5 sn arası soldan sağa
-  const u=clamp((t-1)/4), pw=(t-1)*8.5;
-  if(t>1&&t<5.2) figure({x:lerp(-80,760,u),y:STAND_Y-walkBob(pw),color:C.cream,s:0.9,...walk(pw)});
-  caption(L([[['Örnek ','#fff'],['altyazı.','#ffb547']]],[[['Sample ','#fff'],['caption.','#ffb547']]]),0.2,3,t);
-  caption([[['Telefon ','#fff'],['titriyor.','#ff6b5b']]],3,6,t);
-  fade(sm(6,6.5,t)*0.84,'5,10,20');
-  endCard(t,6.3);
+  // ürün kartı
+  card(470,560,600,330,{stroke:AM});
+  headphones(470,540,0.95+0.02*Math.sin(t*2.2));
+  pill(L('EFSANE CUMA','BLACK FRIDAY'),470,400,AM,C.ink,{size:28});
+  // fiyatlar: 0.0'da ikisi de görünür
+  txt(P_OLD,470,820,96,hexA(CR,0.8),{strike:1});
+  const shock=sm(5.0,5.25,t);
+  txt(P_NEW,470,975,170,shock>0.5?CO:AM,{sc:pop(t,1.39,0.45)*(1+0.03*Math.sin(t*5))});
+  sticker(L('-%13','-13%'),L('İNDİRİM','OFF'),820,760,92,CO,1,0.18+0.05*Math.sin(t*3),pop(t,2.4,0.4));
+  // geçen hafta 499
+  const ga=sm(3.95,4.25,t);
+  if(ga>0){card(400,1185,560,150,{stroke:TE,alpha:ga});
+    txt(L('GEÇEN HAFTA','LAST WEEK'),400,1145,30,TE,{a:ga,w:700});
+    txt(P_REAL,400,1215,84,TE,{a:sm(5.0,5.2,t),sc:pop(t,5.0,0.4)});}
+  // SEN
+  let o={...HOLD},eyes='open';
+  o=blend(o,JOY,sm(2.9,3.15,t)*(1-sm(3.8,4.1,t)));
+  if(t>5.05){o=blend(o,{...POSE.stand,lean:-6,ua:20,fa:40,ua2:20,fa2:40},sm(5.05,5.3,t));eyes='wide';}
+  const f=sen({x:880,y:STAND_Y,...o,facing:-1,eyes,s:0.9});
+  if(t<2.9||t>4.1)phone(f.hand[0],f.hand[1]-14,{lit:true,t,rot:0.3});
+  // altyazı (0.0'da tam görünür)
+  caption(L([[["749'dan ",WH],["649'a",AM],[' indi.',WH]]],[[['$149 down to ',WH],['$129.',AM]]]),-0.5,2.9,t,72);
+  caption(L([[['Sevindin mi?',AM]]],[[['Feeling lucky?',AM]]]),2.9,3.95,t,76);
+  caption(L([[['Geçen hafta...',WH]],[["499'du.",TE]]],[[['Last week...',WH]],[['it was $99.',TE]]]),3.95,6.25,t,74);
+}
+
+// ---------- SAHNE B: ETİKET ŞİŞİYOR (6.3 – 11.05) ----------
+function hangTagShape(x,y,w,h,col){ctx.beginPath();ctx.moveTo(x-w/2+40,y-h/2);ctx.lineTo(x+w/2,y-h/2);ctx.lineTo(x+w/2,y+h/2);ctx.lineTo(x-w/2+40,y+h/2);ctx.lineTo(x-w/2,y);ctx.closePath();
+  ctx.fillStyle='#16294a';glow('rgba(0,0,0,.5)',24);ctx.fill();noGlow();ctx.lineWidth=6;ctx.strokeStyle=col;ctx.stroke();
+  ctx.fillStyle=C.bgBot;ctx.beginPath();ctx.arc(x-w/2+44,y,12,0,7);ctx.fill();}
+function sTag(t){
+  room();
+  const up=sm(7.4,8.15,t);
+  const n=lerp(N_REAL,N_OLD,up);
+  const sc=1+0.22*up+0.03*Math.sin(t*6)*up;
+  const col=up<0.05?TE:CO;
+  // ip
+  ctx.strokeStyle=hexA(CR,0.6);ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(470,380);ctx.lineTo(560-300*sc*0.5+40,700);ctx.stroke();
+  ctx.save();ctx.translate(600,700);ctx.scale(sc,sc);hangTagShape(0,0,560,220,col);ctx.restore();
+  txt(fmtP(n),630,700,120*sc,up<0.05?TE:WH,{strike:sm(9.25,9.7,t)});
+  pill(L('ZAM','PRICE HIKE'),850,540,CO,WH,{a:sm(7.5,7.7,t)*(1-sm(9.2,9.4,t)),size:30,sc:pop(t,7.5)});
+  // indirim
+  const da=sm(10.05,10.3,t);
+  txt(P_NEW,540,960,130,AM,{a:da,sc:pop(t,10.05,0.4)});
+  sticker(L('İNDİRİM!','SALE!'),null,935,1085,90,CO,da,-0.2,pop(t,10.1,0.4));
+  // SATICI
+  const m=clamp((t-6.3)/0.9);const walking=t<7.2;const p=(t-6.3)*8.5;
+  let o=walking?walk(p):{...POSE.stand};
+  o=blend(o,{...POSE.point,ua:120,fa:110},sm(7.2,7.45,t)*(1-sm(8.2,8.5,t)));
+  o=blend(o,{...POSE.point,ua:115,fa:100},sm(9.1,9.3,t)*(1-sm(10.4,10.7,t)));
+  const f=figure({x:lerp(-60,190,m),y:standY(0.95)-(walking?walkBob(p):0),s:0.95,color:CR,...o,facing:1,eyes:t>10.2?'open':'open'});
+  tag('SATICI',f.head[0],f.head[1]-90,CR);
+  // fiyat geçmişi şeridi (zemin)
+  const pts=[[220,1620,N_REAL,TE,6.4,L('GEÇEN HAFTA','LAST WEEK')],[540,1500,N_OLD,CO,7.9,L('KAMPANYA ÖNCESİ','BEFORE SALE')],[860,1560,L(649,129),AM,10.1,L('EFSANE CUMA','BLACK FRIDAY')]];
+  ctx.save();ctx.lineWidth=6;ctx.strokeStyle=hexA(CR,0.5);ctx.setLineDash([14,10]);
+  for(let i=1;i<pts.length;i++){const a=sm(pts[i][4]-0.3,pts[i][4],t);if(a<=0)continue;ctx.beginPath();ctx.moveTo(pts[i-1][0],pts[i-1][1]);ctx.lineTo(lerp(pts[i-1][0],pts[i][0],a),lerp(pts[i-1][1],pts[i][1],a));ctx.stroke();}
+  ctx.restore();
+  pts.forEach(([x,y,v,c,t0,lab])=>{const a=sm(t0,t0+0.25,t);if(a<=0)return;ctx.save();ctx.globalAlpha=a;ctx.fillStyle=c;glow(c,18);ctx.beginPath();ctx.arc(x,y,16,0,7);ctx.fill();noGlow();ctx.restore();
+    txt(fmtP(v),x,y-48,44,c,{a});txt(lab,x,y+44,22,hexA(CR,0.8),{a,w:700});});
+  caption(L([[['Kampanyadan önce',WH]],[['etiketi ',WH],['şişirdiler.',CO]]],[[['Right before the sale,',WH]],[['they ',WH],['hiked the tag.',CO]]]),6.3,8.6,t,70);
+  caption(L([[['Sonra üstünü çizip...',WH]],[['indirim',AM],[' dediler.',WH]]],[[['Then they crossed it out...',WH]],[['and called it a ',WH],['sale.',AM]]]),8.6,11.05,t,68);
+}
+
+// ---------- SAHNE C+D: SEPET + HESAP (11.15 – 17.85) ----------
+function sCart(t){
+  room();
+  const PX=540,PY=700;
+  // telefon ekranı
+  ctx.save();rr(PX-330,PY-270,660,540,46);ctx.fillStyle='#0b1628';glow('rgba(0,0,0,.6)',30);ctx.fill();noGlow();ctx.lineWidth=8;ctx.strokeStyle='#2c4772';ctx.stroke();ctx.restore();
+  txt(L('SEPETİM','MY CART'),PX,PY-225,30,hexA(CR,0.85),{w:700});
+  // ürün satırı düşer
+  const da=sm(11.5,11.8,t);const dy=(1-da)*-120;
+  if(da>0){ctx.save();ctx.globalAlpha=da;rr(PX-290,PY-190+dy,580,120,20);ctx.fillStyle='#16294a';ctx.fill();ctx.restore();
+    headphones(PX-220,PY-140+dy,0.32,da);txt(L('Kulaklık','Headphones'),PX-150,PY-130+dy,38,CR,{a:da,align:'left',w:700});
+    txt(P_NEW,PX+270,PY-130+dy,42,AM,{a:da,align:'right'});}
+  // kâr satırı
+  const ka=sm(13.05,13.3,t);const wrong=sm(14.5,14.9,t);
+  txt(L('KAZANCIN','YOU SAVED'),PX-260,PY+0,30,hexA(CR,0.8),{a:ka,align:'left',w:700});
+  txt('+'+GAIN,PX+270,PY+0,64,wrong>0.5?hexA(AM,0.5):AM,{a:ka,align:'right',sc:pop(t,13.1,0.4),strike:wrong});
+  // gerçek hesap
+  const ma=sm(15.0,15.25,t);
+  if(ma>0){txt(P_NEW+' − '+P_REAL,PX,PY+95,48,WH,{a:ma});
+    txt('+'+OVER,PX,PY+175,100,CO,{a:sm(15.35,15.55,t),sc:pop(t,15.35,0.45)});
+    txt(L('FAZLA','OVERPAID'),PX,PY+238,30,CO,{a:sm(15.9,16.1,t),w:700});}
+  // indirimli damgası
+  const sa=sm(17.1,17.3,t);
+  if(sa>0){tag(L('İNDİRİMLİ','ON SALE'),PX+200,PY-222,AM,sa,sm(17.3,17.6,t));}
+  // SEN
+  let o={...HOLD},eyes='open';
+  o=blend(o,JOY,sm(12.4,12.65,t)*(1-sm(13.9,14.3,t)));
+  const sad=sm(16.1,16.6,t);o=blend(o,POSE.sad,sad);if(t>14.6&&t<16.1)eyes='wide';if(sad>0.5)eyes='tired';
+  const f=sen({x:540,y:STAND_Y,...o,facing:1,eyes});
+  if(t<12.4||t>14.3&&sad<0.5)phone(f.hand[0]+4,f.hand[1]-14,{lit:true,t,buzz:t>11.5&&t<11.9?1:0});
+  if(t>16.6)tag(L('TÜKETİCİ HATTI: ALO 175','CONSUMER HOTLINE'),540,1560,TE,sm(16.6,16.9,t));
+  caption(L([[['Sepete ',WH],['attın.',AM]]],[[['Into the ',WH],['cart.',AM]]]),11.15,12.4,t,76);
+  caption(L([[['Oh be, ',WH],['100 lira',AM]],[['kârdayım sandın.',WH]]],[[['Nice, you figured',WH]],[['you just ',WH],['saved $20.',AM]]]),12.4,14.35,t,72);
+  caption(L([[['Aslında... ',WH],['150 lira',CO]],[['fazla verdin.',WH]]],[[['Actually... you paid',WH]],[['$30 more.',CO]]]),14.45,16.8,t,72);
+  caption(L([[['Hem de',WH]],[['indirimli',AM],[' diye.',WH]]],[[['Because it said',WH]],[['"sale."',AM]]]),16.8,17.85,t,74);
+}
+
+// ---------- SAHNE E+F: 100 KİŞİ (17.95 – 24.85) ----------
+const SEN_I=67;
+function order(i){return (i*37)%100;}  // dağınık yanma sırası
+function sGrid(t){
+  room();
+  const X0=150,Y0=520,S=87;
+  const phaseF=t>=22.0;
+  for(let i=0;i<100;i++){const r=Math.floor(i/10),c=i%10;const x=X0+c*S,y=Y0+r*S+Math.sin(t*3+i*0.7)*3;
+    const k=order(i);let col=hexA(CR,0.25),a=1;
+    if(i===SEN_I){col=CO;}
+    else{const on94=k<94?sm(19.3+k*0.009,19.45+k*0.009,t):0;
+      if(on94>0)col=hexA(AM,lerp(0.25,1,on94));
+      if(phaseF){const dim=sm(22.0,22.3,t);if(k<94)col=hexA(AM,lerp(1,0.3,dim));
+        const k54=(i*53)%100;const on54=k54<54?sm(22.8+k54*0.01,22.95+k54*0.01,t):0;if(on54>0)col=hexA(TE,lerp(0.3,1,on54));}}
+    ctx.fillStyle=col;if(col===CO)glow(CO,20);ctx.beginPath();ctx.arc(x,y,28,0,7);ctx.fill();noGlow();
+    ctx.fillStyle=C.ink;ctx.beginPath();ctx.arc(x+6,y-3,4,0,7);ctx.arc(x+18,y-3,4,0,7);ctx.fill();}
+  // SEN noktası
+  const sx=X0+(SEN_I%10)*S,sy=Y0+Math.floor(SEN_I/10)*S;
+  tag('SEN',sx,sy-58,CO);
+  if(t>23.8){const q=sm(23.8,24.0,t);txt('?',sx+40,sy-20,60,CO,{a:q,sc:pop(t,23.8)});}
+  // sayı
+  if(!phaseF){const a=sm(19.3,19.55,t);const n=Math.round(94*sm(19.3,20.2,t));
+    txt(L('%'+n,n+'%'),540,1480,150,AM,{a,sc:pop(t,20.2,0.35)});
+    txt(L('alışveriş planlıyor','plan to shop the sales'),540,1585,40,CR,{a:sm(20.4,20.7,t),w:700});}
+  else{const a=sm(22.7,22.95,t);const n=Math.round(54*sm(22.8,23.4,t));
+    txt(L('%'+n,n+'%'),540,1480,150,TE,{a,sc:pop(t,23.4,0.35)});
+    txt(L('fiyat geçmişine bakıyor','check the price history'),540,1585,40,CR,{a:sm(23.6,23.9,t),w:700});}
+  txt(L('Kaynak: PwC Türkiye, Efsane Cuma Dosyası 2026','Source: PwC Türkiye, Black Friday 2026 survey'),540,1660,24,hexA(CR,0.55),{w:600,a:sm(19.0,19.4,t)});
+  caption(L([[['Bu yıl her ',WH],['100 kişiden',AM]]],[[['This year, out of ',WH],['100 people...',AM]]]),17.95,19.3,t,70);
+  caption(L([[["94'ü",AM],[' indirimde',WH]],[['alışveriş yapacak.',WH]]],[[['94',AM],[' will shop',WH]],[['the sales.',WH]]]),19.3,21.9,t,74);
+  caption(L([[['Ama sadece ',WH],["54'ü...",TE]],[['fiyat geçmişine bakıyor.',WH]]],[[['But only ',WH],['54...',TE]],[['check the price history.',WH]]]),22.0,24.85,t,68);
+}
+
+// ---------- SAHNE G: SORU (24.95 – 30.5) ----------
+function optCard(x,y,num,l1,l2,col,a,hi,kind,t){if(a<=0)return;const sc=1+0.08*hi;
+  ctx.save();ctx.translate(x,y);ctx.scale(sc,sc);card(0,0,430,520,{stroke:col,alpha:a});
+  ctx.globalAlpha=a;ctx.fillStyle=col;glow(col,24+30*hi);ctx.beginPath();ctx.arc(0,-180,64,0,7);ctx.fill();noGlow();
+  ctx.fillStyle=C.ink;ctx.font='800 76px Inter';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(num,0,-176);
+  ctx.fillStyle=WH;ctx.font='800 44px Inter';ctx.fillText(l1,0,-60);ctx.fillStyle=col;ctx.fillText(l2,0,-6);
+  if(kind==='sale'){sticker('%','',0,140,74,CO,1,0.15+0.1*Math.sin(t*3),1);}
+  else{ctx.strokeStyle=TE;ctx.lineWidth=8;ctx.lineJoin='round';ctx.beginPath();[[-130,190],[-50,190],[20,90],[120,150]].forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.stroke();
+    [[-130,190],[-50,190],[20,90],[120,150]].forEach(p=>{ctx.fillStyle=TE;ctx.beginPath();ctx.arc(p[0],p[1],10,0,7);ctx.fill();});}
+  ctx.restore();}
+function sChoice(t){
+  room();
+  const h1=Math.max(0,Math.sin(clamp((t-28.15)/0.6)*Math.PI)), h2=Math.max(0,Math.sin(clamp((t-28.8)/0.6)*Math.PI));
+  optCard(285,690,'1',L('İNDİRİME','THE SALE'),L('BAKARIM','TAG'),AM,sm(25.6,25.85,t),h1+0.3*(t>25.6&&t<26.9?1:0),'sale',t);
+  optCard(795,690,'2',L('FİYAT','PRICE'),L('GEÇMİŞİNE','HISTORY'),TE,sm(26.9,27.15,t),h2+0.3*(t>26.9&&t<28.1?1:0),'hist',t);
+  // SEN
+  let o={...POSE.think},facing=1,eyes='open';
+  if(t<26.9)facing=-1;else if(t<28.1)facing=1;else facing=t<28.8?-1:1;
+  o=blend(o,POSE.shrug,sm(28.1,28.35,t)*(1-sm(29.1,29.4,t)));
+  o=blend(o,{...POSE.point,ua:140,fa:140},sm(29.35,29.6,t));
+  const f=sen({x:540,y:STAND_Y,...o,facing,eyes});
+  const ya=sm(29.35,29.6,t);
+  pill(L('YORUMA YAZ: 1 mi 2 mi?','COMMENT: 1 or 2?'),540,1540,CO,WH,{a:ya,size:36,sc:pop(t,29.4,0.4)});
+  if(ya>0)bubble(f.head[0]+150,f.head[1]-60,'1 / 2 ?',ya*(0.85+0.15*Math.sin(t*6)));
+  caption(L([[['Sen ',WH],['indirime',AM],[' mi',WH]],[['bakıyorsun?',WH]]],[[['Do you go by',WH]],[['the ',WH],['sale tag?',AM]]]),24.95,26.9,t,74);
+  caption(L([[['Fiyat geçmişine',TE],[' mi?',WH]]],[[['Or the ',WH],['price history?',TE]]]),26.9,28.1,t,74);
+  caption(L([[['1',AM],[' mi, ',WH],['2',TE],[' mi?',WH]]],[[['1',AM],[' or ',WH],['2',TE],['?',WH]]]),28.1,29.3,t,84);
+  caption(L([[['Hadi, ',WH],['yoruma yaz.',CO]]],[[['Go on, ',WH],['comment below.',CO]]]),29.3,30.5,t,76);
+}
+
+// ---------- SAHNE H: TAKİP (30.6 – 33.6) ----------
+function sOutro(t){
+  room();
+  bigText(L('Takip et,','Follow,'),540,600,104,WH,sm(30.6,30.85,t));
+  bigText(L('yarın #3 geliyor.','#3 drops tomorrow.'),540,725,84,AM,sm(31.55,31.8,t));
+  pill(L('CEBİNDEKİ HESAP #3 · YARIN','POCKET MATH #3 · TOMORROW'),540,860,TE,C.ink,{a:sm(31.9,32.15,t),size:30,y:0,sc:pop(t,31.9,0.4)});
+  const p=(t-30.6);const o=blend({...POSE.stand},{...POSE.stand,ua:160+12*Math.sin(p*9),fa:150+20*Math.sin(p*9)},sm(30.7,31.0,t));
+  sen({x:540,y:STAND_Y,...o,facing:1,eyes:'open'});
+  ctx.save();ctx.globalAlpha=sm(31.0,31.4,t);ctx.textAlign='center';ctx.font='700 40px Inter';ctx.letterSpacing='6px';ctx.fillStyle=AM;ctx.fillText(HANDLE.toUpperCase(),W/2,1520);ctx.restore();
+}
+
+function scene(t){
+  if(t<6.3){sHook(t);}
+  else if(t<11.1){sTag(t);cutIn(t,6.3);}
+  else if(t<17.9){sCart(t);cutIn(t,11.1);}
+  else if(t<24.9){sGrid(t);cutIn(t,17.9);}
+  else if(t<30.55){sChoice(t);cutIn(t,24.9);}
+  else {sOutro(t);cutIn(t,30.55);}
+  if(t<30.55)badge(t,2);
 }
 K.run(DURATION, scene);
 </script></body></html>

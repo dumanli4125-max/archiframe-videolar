@@ -1,0 +1,9 @@
+# 21 — Efsane Cuma tuzağı (Speko · Cartesia "Emre" · sonic-3.5) — miks: tempo 1.08
+l01 | Yedi yüz kırk dokuzdan, altı yüz kırk dokuza indi. Sevindin mi? Geçen hafta... dört yüz doksan dokuzdu. | 0.9
+l02 | Kampanyadan önce etiketi şişirdiler. Sonra üstünü çizip... indirim dediler. | 0.85 (çizip–indirim arası 0.41 sn sessizlik kırpıldı)
+l03 | Sepete attın. Oh be, yüz lira kârdayım sandın. | 0.85 (attın–Oh arası 0.18 sn kırpıldı)
+l04 | Aslında... yüz elli lira fazla verdin. Hem de indirimli diye. | 0.85
+l05 | Bu yıl her yüz kişiden doksan dördü, indirimde alışveriş yapacak. | 0.85
+l06 | Ama sadece elli dördü... fiyat geçmişine bakıyor. | 0.85
+l07 | Sen, indirime mi bakıyorsun? Fiyat geçmişine mi? Bir mi, iki mi? Hadi, yoruma yaz. | 0.9 (2. deneme; 1. denemede "yoruma yaz" bozuk çözüldü)
+l08 | Takip et, yarın üçüncüsü geliyor. | 0.9

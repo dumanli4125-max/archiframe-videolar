@@ -1,0 +1,400 @@
+{
+ "_not": "bas/son = videodaki mutlak saniye (satır başı + kelime ms / tempo 1.08; kırpılan sessizlik düşüldü). Kaynak: Speko transcribe (gemini-3.5-transcribe).",
+ "tempo": 1.08,
+ "l01": {
+  "bas": 0.0,
+  "sure": 6.2,
+  "metin": "749'dan 649'a indi. Sevindin mi? Geçen hafta 499'du.",
+  "kelimeler": [
+   {
+    "k": "749'dan",
+    "bas": 0.09,
+    "son": 1.3
+   },
+   {
+    "k": "649'a",
+    "bas": 1.39,
+    "son": 2.41
+   },
+   {
+    "k": "indi",
+    "bas": 2.41,
+    "son": 2.69
+   },
+   {
+    "k": "Sevindin",
+    "bas": 2.96,
+    "son": 3.52
+   },
+   {
+    "k": "mi",
+    "bas": 3.52,
+    "son": 3.7
+   },
+   {
+    "k": "Geçen",
+    "bas": 3.98,
+    "son": 4.26
+   },
+   {
+    "k": "hafta",
+    "bas": 4.26,
+    "son": 4.63
+   },
+   {
+    "k": "499'du",
+    "bas": 5.0,
+    "son": 6.2
+   }
+  ]
+ },
+ "l02": {
+  "bas": 6.3,
+  "sure": 4.71,
+  "metin": "Kampanyadan önce etiketi şişirdiler. Sonra üstünü çizip... indirim dediler.",
+  "kelimeler": [
+   {
+    "k": "Kampanyadan",
+    "bas": 6.39,
+    "son": 6.95
+   },
+   {
+    "k": "önce",
+    "bas": 6.95,
+    "son": 7.13
+   },
+   {
+    "k": "etiketi",
+    "bas": 7.13,
+    "son": 7.5
+   },
+   {
+    "k": "şişirdiler",
+    "bas": 7.5,
+    "son": 8.15
+   },
+   {
+    "k": "Sonra",
+    "bas": 8.71,
+    "son": 8.89
+   },
+   {
+    "k": "üstünü",
+    "bas": 8.89,
+    "son": 9.26
+   },
+   {
+    "k": "çizip",
+    "bas": 9.26,
+    "son": 9.73
+   },
+   {
+    "k": "indirim",
+    "bas": 10.09,
+    "son": 10.55
+   },
+   {
+    "k": "dediler",
+    "bas": 10.64,
+    "son": 11.01
+   }
+  ]
+ },
+ "l03": {
+  "bas": 11.15,
+  "sure": 3.17,
+  "metin": "Sepete attın. Oh be, 100 lira kârdayım sandın.",
+  "kelimeler": [
+   {
+    "k": "Sepete",
+    "bas": 11.24,
+    "son": 11.61
+   },
+   {
+    "k": "attın",
+    "bas": 11.61,
+    "son": 11.89
+   },
+   {
+    "k": "Oh",
+    "bas": 12.46,
+    "son": 12.65
+   },
+   {
+    "k": "be",
+    "bas": 12.65,
+    "son": 12.84
+   },
+   {
+    "k": "100",
+    "bas": 13.11,
+    "son": 13.3
+   },
+   {
+    "k": "lira",
+    "bas": 13.3,
+    "son": 13.48
+   },
+   {
+    "k": "kârdayım",
+    "bas": 13.48,
+    "son": 13.85
+   },
+   {
+    "k": "sandın",
+    "bas": 13.85,
+    "son": 14.32
+   }
+  ]
+ },
+ "l04": {
+  "bas": 14.45,
+  "sure": 3.33,
+  "metin": "Aslında... 150 lira fazla verdin. Hem de indirimli diye.",
+  "kelimeler": [
+   {
+    "k": "Aslında",
+    "bas": 14.54,
+    "son": 15.1
+   },
+   {
+    "k": "150",
+    "bas": 15.38,
+    "son": 15.93
+   },
+   {
+    "k": "lira",
+    "bas": 15.93,
+    "son": 15.93
+   },
+   {
+    "k": "fazla",
+    "bas": 15.93,
+    "son": 16.21
+   },
+   {
+    "k": "verdin",
+    "bas": 16.21,
+    "son": 16.67
+   },
+   {
+    "k": "Hem",
+    "bas": 16.86,
+    "son": 16.95
+   },
+   {
+    "k": "de",
+    "bas": 16.95,
+    "son": 17.14
+   },
+   {
+    "k": "indirimli",
+    "bas": 17.14,
+    "son": 17.6
+   },
+   {
+    "k": "diye",
+    "bas": 17.6,
+    "son": 17.78
+   }
+  ]
+ },
+ "l05": {
+  "bas": 17.95,
+  "sure": 3.89,
+  "metin": "Bu yıl her 100 kişiden 94'ü indirimde alışveriş yapacak.",
+  "kelimeler": [
+   {
+    "k": "Bu",
+    "bas": 18.04,
+    "son": 18.14
+   },
+   {
+    "k": "yıl",
+    "bas": 18.14,
+    "son": 18.51
+   },
+   {
+    "k": "her",
+    "bas": 18.51,
+    "son": 18.78
+   },
+   {
+    "k": "100",
+    "bas": 18.78,
+    "son": 18.97
+   },
+   {
+    "k": "kişiden",
+    "bas": 18.97,
+    "son": 19.34
+   },
+   {
+    "k": "94'ü",
+    "bas": 19.34,
+    "son": 20.17
+   },
+   {
+    "k": "indirimde",
+    "bas": 20.54,
+    "son": 21.01
+   },
+   {
+    "k": "alışveriş",
+    "bas": 21.01,
+    "son": 21.38
+   },
+   {
+    "k": "yapacak",
+    "bas": 21.38,
+    "son": 21.84
+   }
+  ]
+ },
+ "l06": {
+  "bas": 22.0,
+  "sure": 2.78,
+  "metin": "Ama sadece 54'ü... fiyat geçmişine bakıyor.",
+  "kelimeler": [
+   {
+    "k": "Ama",
+    "bas": 22.09,
+    "son": 22.19
+   },
+   {
+    "k": "sadece",
+    "bas": 22.19,
+    "son": 22.83
+   },
+   {
+    "k": "54'ü",
+    "bas": 22.83,
+    "son": 23.39
+   },
+   {
+    "k": "fiyat",
+    "bas": 23.57,
+    "son": 23.85
+   },
+   {
+    "k": "geçmişine",
+    "bas": 23.85,
+    "son": 24.31
+   },
+   {
+    "k": "bakıyor",
+    "bas": 24.31,
+    "son": 24.78
+   }
+  ]
+ },
+ "l07": {
+  "bas": 24.95,
+  "sure": 5.46,
+  "metin": "Sen indirime mi bakıyorsun, fiyat geçmişine mi? 1 mi, 2 mi? Hadi yoruma yaz.",
+  "kelimeler": [
+   {
+    "k": "Sen",
+    "bas": 25.04,
+    "son": 25.41
+   },
+   {
+    "k": "indirime",
+    "bas": 25.69,
+    "son": 25.97
+   },
+   {
+    "k": "mi",
+    "bas": 25.97,
+    "son": 26.06
+   },
+   {
+    "k": "bakıyorsun",
+    "bas": 26.06,
+    "son": 26.62
+   },
+   {
+    "k": "fiyat",
+    "bas": 26.99,
+    "son": 27.26
+   },
+   {
+    "k": "geçmişine",
+    "bas": 27.26,
+    "son": 27.73
+   },
+   {
+    "k": "mi",
+    "bas": 27.73,
+    "son": 27.91
+   },
+   {
+    "k": "1",
+    "bas": 28.19,
+    "son": 28.47
+   },
+   {
+    "k": "mi",
+    "bas": 28.47,
+    "son": 28.56
+   },
+   {
+    "k": "2",
+    "bas": 28.84,
+    "son": 29.02
+   },
+   {
+    "k": "mi",
+    "bas": 29.02,
+    "son": 29.21
+   },
+   {
+    "k": "Hadi",
+    "bas": 29.39,
+    "son": 29.76
+   },
+   {
+    "k": "yoruma",
+    "bas": 29.86,
+    "son": 30.14
+   },
+   {
+    "k": "yaz",
+    "bas": 30.14,
+    "son": 30.41
+   }
+  ]
+ },
+ "l08": {
+  "bas": 30.6,
+  "sure": 2.13,
+  "metin": "Takip et, yarın üçüncüsü geliyor.",
+  "kelimeler": [
+   {
+    "k": "Takip",
+    "bas": 30.69,
+    "son": 31.06
+   },
+   {
+    "k": "et",
+    "bas": 31.06,
+    "son": 31.34
+   },
+   {
+    "k": "yarın",
+    "bas": 31.62,
+    "son": 31.9
+   },
+   {
+    "k": "üçüncüsü",
+    "bas": 31.9,
+    "son": 32.27
+   },
+   {
+    "k": "geliyor",
+    "bas": 32.27,
+    "son": 32.73
+   }
+  ]
+ }
+}
