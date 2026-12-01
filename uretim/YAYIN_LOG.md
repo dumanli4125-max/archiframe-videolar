@@ -19,7 +19,7 @@
 | 30.11.2026 18:25 (Chrome, görev) | Instagram @syntetic.tr | 14-ucak-mi-araba-mi.mp4 | https://www.instagram.com/syntetic.tr/reel/DgXuHfmPvr_/ |
 | 30.11.2026 21:26 (Chrome, görev) | Instagram @syntetic.tr | 15-balik-mi-olta-mi.mp4 | https://www.instagram.com/syntetic.tr/reel/DgYCuPcPHZd/ |
 | 01.12.2026 12:26 (Chrome, görev) | Instagram @syntetic.tr | 16-kalabalik-ayni-yere-bakar.mp4 | https://www.instagram.com/syntetic.tr/reel/DgZp1wAPDDS/ |
-| 01.12.2026 15:26 (Chrome, görev) | Instagram @syntetic.tr | 17-logo-farki.mp4 | https://www.instagram.com/syntetic.tr/reel/DgaTBURPPJS/ |
+| 01.12.2026 18:26 (Chrome, görev) | Instagram @syntetic.tr | 17-logo-farki.mp4 | https://www.instagram.com/syntetic.tr/reel/DgaTBURPPJS/ |
 | 28.11.2026 12:30 (planlı, Studio/Chrome) | YouTube Syntetic | 06-evde-surat.mp4 | https://youtube.com/shorts/oq9Dh8IYT2w |
 | 28.11.2026 18:30 (planlı, Studio/Chrome) | YouTube Syntetic | 04-annenin-aramalari.mp4 | https://youtube.com/shorts/En2cugfIbXA |
 | 28.11.2026 21:30 (planlı, Studio/Chrome) | YouTube Syntetic | 03-taksit.mp4 | https://youtube.com/shorts/XpCXn4aU8jc |
