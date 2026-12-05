@@ -33,3 +33,18 @@ Ekran yazıları kurguda (`kurgu.json`): üst bant "ŞANTİYE HALLERİ • BÖL�
 - Bilinen kusurlar: şerit metre/eldiven üzerindeki yazılar anlamsız; kontrolün sakalı sahneden sahneye biraz değişiyor;
   sahne 1'de ustalar çay içerken baretli, kalkarken tekrar baret takıyor; sahne 7'de figüranlar turuncu yelek + beyaz baretli.
 - Sıradaki bölüm fikirleri: Hakediş, İş programı (`uretim/skec03/senaryo.md`).
+
+## Geri bildirim (05.12.2026, bölüm izlendikten sonra) — v2 için
+- Şef "hocam" demesin; kontrole adıyla **"Kemal Bey"** diye seslensin (kontrol şefe "şefim" demeye devam ediyor).
+- Seslendirme her sahnede doğal değil: ton yapay, cümleler yazı dili, vurgu/telaffuz bozuk, ses sahneden sahneye değişiyor.
+- Çözüm denemesi: video modelinin kendi sesi yerine **dublaj** — `ayir.py` klipteki konuşmayı siler, ortam sesini korur;
+  `dublaj.py` karakter başına sabit sesle (Speko/Cartesia: Kemal Bey = "Emre", şef = "Aykut", sonic-3.5, speed 1.0) üretilen
+  replikleri dudak zamanlamasına oturtur. Örnek: yeniden üretilen sahne 3 (Canva VAHc5I1hAJs, şef "Usta gözü Kemal Bey, şaşmaz." diyor).
+- Onay bekleyen v2 replikleri (daha gündelik):
+  1. Şef (telefon): "Alo, santral mi? Bugün döşeme döküyoruz. İlk mikser dokuzda burada olsun, geç kalmasın." / "Hadi ustalar, çaylar bitsin! Dokuzda beton geliyor."
+  2. Şef: "Kemal Bey, hoş geldiniz. Pompa kuruldu, beton yolda. Demire bir bakın, dökelim." — Kontrol: "Dur bakalım şefim, önce bir ölçelim."
+  3. Kontrol: "Kiriş etriyeleri seyrek şefim. Kolon dibinde on santim olacak, burası yirmi." — Şef: "Usta gözü Kemal Bey, şaşmaz." — Kontrol: "Metre de şaşmaz." (üretildi)
+  4. Şef: "Kemal Bey, mikser kapıda bekliyor. Bu seferlik böyle dökelim." — Kontrol: "Olmaz şefim. Önce etriye, sonra beton. Böyle imza atmam."
+  5. Şef: "Ustalar, buraya! Kiriş başlarına etriye ekliyoruz. Yarım saatte bitsin!" / (telefon) "Abi, mikseri yarım saat beklet."
+  6. Kontrol: "Hah, şimdi oldu. On santim. Paspayı da tamam." / "Dök şefim, hayırlı olsun." — Şef: "Sağ olun Kemal Bey."
+  7. Kontrol: "Yarın perde demirine bakacağım, haberin olsun." — Şef: "Yarın da mı Kemal Bey ya..."
