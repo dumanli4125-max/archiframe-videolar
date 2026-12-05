@@ -48,3 +48,16 @@ Ekran yazıları kurguda (`kurgu.json`): üst bant "ŞANTİYE HALLERİ • BÖL�
   5. Şef: "Ustalar, buraya! Kiriş başlarına etriye ekliyoruz. Yarım saatte bitsin!" / (telefon) "Abi, mikseri yarım saat beklet."
   6. Kontrol: "Hah, şimdi oldu. On santim. Paspayı da tamam." / "Dök şefim, hayırlı olsun." — Şef: "Sağ olun Kemal Bey."
   7. Kontrol: "Yarın perde demirine bakacağım, haberin olsun." — Şef: "Yarın da mı Kemal Bey ya..."
+
+## v3 (05.12.2026) — kullanıcının eklediği iki usul kuralı ile, ÜRETİMDE
+Kullanıcı: "Laboratuvara da haber verdiğini kontrolde belirtsin" + "Demir teslim alınmadan beton siparişi vermeyeceğini belirtsin" (söyleyen: şef).
+Hikâye değişti: beton sabah sipariş EDİLMİYOR; şef santrale "araçları hazır tutun" der, Kemal Bey demiri teslim alınca siparişi verir.
+"Mikser kapıda" baskısı kalktı, yerine "santral sıra veriyor, öğleden sonraya atarlar" geldi.
+1. Şef (telefon): "Alo, santral mi? Bugün döşeme betonumuz var, araçları hazır tutun. Siparişi kontrolden sonra vereceğim." / "Hadi ustalar, çaylar bitsin! Kemal Bey geliyor."
+2. Şef: "Kemal Bey, hoş geldiniz. Pompa kuruldu, laboratuvara haber verdim. Siz demiri teslim almadan beton siparişi vermiyorum." — Kemal Bey: "İyi etmişsin şefim. Önce demire bir bakalım."
+3. Kemal Bey: "Kiriş etriyeleri seyrek şefim. Kolon dibinde on santim olacak, burası yirmi." — Şef: "Usta gözü Kemal Bey, şaşmaz." — Kemal Bey: "Metre de şaşmaz." (üretildi: VAHc5I1hAJs)
+4. Şef: "Kemal Bey, santral sıra veriyor. Geç kalırsak öğleden sonraya atarlar. Böyle teslim alsanız?" — Kemal Bey: "Olmaz şefim. Önce etriye, sonra beton. Böyle imza atmam."
+5. Şef: "Ustalar, buraya! Kiriş başlarına etriye ekliyoruz. Yarım saatte bitsin!" / (telefon) "Abi, yarım saat sonra arıyorum. Aracı hazır tut."
+6. Kemal Bey: "Hah, şimdi oldu. On santim. Paspayı da tamam." / "Teslim aldım şefim. Ver siparişi." — Şef: "Sağ olun Kemal Bey. Alo santral, gönder betonu!"
+7. Kemal Bey: "Yarın perde demirine bakacağım, haberin olsun." — Şef: "Yarın da mı Kemal Bey ya..."
+Not: v2 sahne 2 (VAHc5ccWRT4, "beton yolda" diyor) v3 ile çeliştiği için kullanılmayacak.
