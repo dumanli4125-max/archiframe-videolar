@@ -122,46 +122,10 @@
  },
  "s2_k1": {
   "ses": "KEMAL BEY",
-  "metin": "İyi etmişsin, şefim. Önce demire bir bakalım.",
-  "yaziya_dokum": "İyi etmişsin şefim. Önce demire bir bakalım.",
-  "sure_ms": 2800,
-  "kelimeler": [
-   {
-    "k": "İyi",
-    "bas": 100,
-    "son": 200
-   },
-   {
-    "k": "etmişsin",
-    "bas": 200,
-    "son": 800
-   },
-   {
-    "k": "şefim",
-    "bas": 1000,
-    "son": 1500
-   },
-   {
-    "k": "Önce",
-    "bas": 1600,
-    "son": 1900
-   },
-   {
-    "k": "demire",
-    "bas": 1900,
-    "son": 2200
-   },
-   {
-    "k": "bir",
-    "bas": 2200,
-    "son": 2300
-   },
-   {
-    "k": "bakalım",
-    "bas": 2300,
-    "son": 2600
-   }
-  ]
+  "metin": "İyi etmişsin şefim. Önce demire bir bakalım.",
+  "not": "speed 1.15 ile yeniden üretildi (dudak süresine sığsın diye); kelime zamanları çıkarılmadı",
+  "sure_ms": 0,
+  "kelimeler": []
  },
  "s2_s1": {
   "ses": "ŞEF",
@@ -682,5 +646,29 @@
     "son": 1400
    }
   ]
+ },
+ "s3_k1": {
+  "ses": "KEMAL BEY",
+  "metin": "Kiriş etriyeleri seyrek şefim.",
+  "sure_ms": 0,
+  "kelimeler": []
+ },
+ "s3_k2": {
+  "ses": "KEMAL BEY",
+  "metin": "Kolon dibinde on santim olacak, burası yirmi.",
+  "sure_ms": 0,
+  "kelimeler": []
+ },
+ "s3_s1": {
+  "ses": "ŞEF",
+  "metin": "Usta gözü Kemal Bey, şaşmaz.",
+  "sure_ms": 0,
+  "kelimeler": []
+ },
+ "s3_k3": {
+  "ses": "KEMAL BEY",
+  "metin": "Metre de şaşmaz.",
+  "sure_ms": 0,
+  "kelimeler": []
  }
 }

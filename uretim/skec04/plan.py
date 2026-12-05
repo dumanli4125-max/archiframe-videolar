@@ -2,7 +2,7 @@
 """Dublaj planı çıkarır: ham klipteki konuşma parçalarını (ayrılan sesin enerjisinden) ve replik WAV'larındaki cümleleri
 (sessizliklerden) bulur, sırayla eşler. Kullanım: python3 plan.py <ham.mp4> <plan.json> <wav1> <wav2> ...
 Parça sayıları tutmazsa iki listeyi yazdırır; o zaman plan elle yazılır (dublaj.py başlığına bak)."""
-import json, os, subprocess, sys
+import json, os, re, subprocess, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ayir
@@ -34,12 +34,12 @@ if __name__ == '__main__':
         z = Z.get(os.path.basename(p)[:-4])
         if not z: a, b = parcalar(wav(p), 16000, -32, 5)[0]; tts.append((p, a, b)); continue
         # cümle sınırı: metindeki . ? ! işaretleri; zaman: kelime zamanları (sınır, iki kelimenin ortası)
-        import re
-        cumle = [len(c.split()) for c in re.split(r'(?<=[.?!])\s+', z['metin'].strip()) if c.strip()]; K = z['kelimeler']; i = 0
-        assert sum(cumle) == len(K), (p, cumle, len(K))
-        for n in cumle:
-            a = 0 if i == 0 else (K[i - 1]['son'] + K[i]['bas']) / 2000; b = z['sure_ms'] / 1000 if i + n == len(K) else (K[i + n - 1]['son'] + K[i + n]['bas']) / 2000
-            tts.append((p, a, b)); i += n
+        nc = len([c for c in re.split(r'(?<=[.?!])\s+', z['metin'].strip()) if c.strip()])
+        # cümle sınırları: dosyadaki en uzun (nc-1) sessizlik
+        sg = parcalar(wav(p), 16000, -32, 0.06, 0.05); bos = sorted(sorted(range(len(sg) - 1), key=lambda i: sg[i][1] - sg[i + 1][0])[:nc - 1])
+        sin = [0.0] + [(sg[i][1] + sg[i + 1][0]) / 2 for i in bos] + [sg[-1][1] + 0.1]
+        assert len(sin) == nc + 1, (p, nc, sg)
+        for a, b in zip(sin, sin[1:]): tts.append((p, a, b))
     print('klip :', ' '.join(f"{a:.2f}-{b:.2f}" for a, b in klip))
     print('tts  :', ' '.join(f"{os.path.basename(p)[:-4]}:{a:.2f}-{b:.2f}" for p, a, b in tts))
     if len(klip) != len(tts): print(f"EŞLEŞMEDİ: klipte {len(klip)}, repliklerde {len(tts)} parça"); sys.exit(2)
