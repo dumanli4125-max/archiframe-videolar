@@ -1,0 +1,9 @@
+l01 (0.85) On metre yukarıdan, tuğla düştü. Kafana inmesi... bir buçuk saniye bile sürmez.
+l02 (0.80) O sırada hızı... saatte elli kilometre.
+l03 (0.85) Arada tek şey var. Kafandaki baret.
+l04 (0.85) Ama o baretin de ömrü var. Çevir, içine bak.
+l05 (0.85) Siperliğin altında bir kadran var. Ortasında yıl yazar, ok ayı gösterir.
+l06 (0.80) Çoğu üretici ne diyor? En fazla beş yıl. Güneşte kaldıysa, daha az.
+l07 (0.85) Şimdi çıkar baretini, içine bak. Seninki kaç yılında üretilmiş? Hadi, yoruma yaz.
+l08 (0.90) Takip et, ikincisi yolda.
+Miks: hepsi tempo 1.06; başlangıçlar 0.0 / 5.2 / 8.1 / 10.8 / 14.0 / 18.55 / 23.35 / 28.6. DURUM: sahne hazır, audio.py ve render yapılmadı.

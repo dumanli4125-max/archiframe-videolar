@@ -81,6 +81,27 @@ class Mix:
         for f, d in [(1046.5, 0), (1318.5, 0.12), (1568, 0.24)]:
             self.sfx += gain * np.sin(2*np.pi*f*self.t) * self.env(t0 + d, 0.4, 0.003, 0.35)
 
+    # ---- şantiye
+    def clang(self, t0, gain=0.1, f=820):  # çekiç / metal vuruşu
+        t = self.t; e = self.env(t0, 0.18, 0.001, 0.14)
+        self.sfx += gain * e * (np.sin(2*np.pi*f*t) + 0.6*np.sin(2*np.pi*f*2.76*t) + 0.35*np.sin(2*np.pi*f*5.4*t))
+        self.sfx += gain * 1.5 * self.rng.standard_normal(self.N) * self.env(t0, 0.012, 0.0005, 0.01)
+    def hammer(self, t0, t1, rate=0.45, gain=0.07):
+        for k in np.arange(t0, t1, rate): self.clang(k + self.rng.uniform(-0.02, 0.02), gain, f=self.rng.uniform(760, 900))
+    def engine(self, t0, t1, gain=0.04, f=42):  # dizel uğultusu (transmikser, vinç)
+        t = self.t; m = np.clip((t - t0) / 0.6, 0, 1) * np.clip((t1 - t) / 0.6, 0, 1)
+        self.sfx += gain * m * (0.4*np.sign(np.sin(2*np.pi*f*t)) + np.sin(2*np.pi*f*2*t) + 0.5*np.sin(2*np.pi*f*3.01*t)) * (0.8 + 0.2*np.sin(2*np.pi*11*t))
+    def beep(self, t0, t1, gain=0.05, f=1250):  # geri vites ikazı
+        t = self.t; m = (t > t0) & (t < t1) & ((((t - t0) * 1.4) % 1) < 0.5)
+        self.sfx += gain * np.sin(2*np.pi*f*t) * m
+    def fall(self, t0, t1, gain=0.05, f0=1500, f1=240):  # düşen cisim: alçalan ıslık
+        t = self.t; u = np.clip((t - t0) / (t1 - t0), 0, 1); m = (t >= t0) & (t <= t1)
+        ph = 2*np.pi*np.cumsum(f0 * (f1 / f0) ** u) / SR
+        self.sfx += gain * np.sin(ph) * m * (0.25 + 0.75*u) * np.clip((t - t0) / 0.15, 0, 1)
+    def drill(self, t0, dur=0.8, gain=0.05):  # matkap / kırıcı
+        t = self.t; m = (t > t0) & (t < t0 + dur)
+        self.sfx += gain * m * np.sign(np.sin(2*np.pi*95*t)) * (0.6 + 0.4*self.rng.standard_normal(self.N))
+
     def write(self, path):
         k = int(0.25 * SR); c = np.concatenate([[0], np.cumsum(self.act)])  # hızlı kayan ortalama
         lo = np.clip(np.arange(self.N) - k // 2, 0, self.N); hi = np.clip(np.arange(self.N) + k // 2, 0, self.N)
