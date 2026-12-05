@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
 """Dublaj: ham klipteki konuşmayı siler (ayir.py), ortam sesini korur, sabit seslerle üretilmiş replikleri
 dudak zamanlamasına oturtur. Kullanım: python3 dublaj.py <ham.mp4> <plan.json> <çıktı.mp4>
-plan.json: {"replikler":[{"wav":"yol.wav","t0":1.0,"t1":2.6,"tempo":null}]} — t0/t1 ham klipteki özgün repliğin başı/sonu (sn).
+plan.json: {"replikler":[{"wav":"yol.wav","kes":[0,1900],"t0":1.0,"t1":2.6,"tempo":null,"kaydir":0}]} — t0/t1 ham klipteki özgün
+repliğin başı/sonu (sn); kes = wav içinden alınacak aralık (ms, isteğe bağlı: bir dosyadaki cümleleri ayrı ayrı oturtmak için).
 tempo verilmezse replik özgün süreye sığacak şekilde 0.92–1.12 arasında ayarlanır (perde korunur)."""
 import json, os, subprocess, sys, tempfile, wave
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ayir
 SR = 44100
-def tts(p, tempo):                                    # replik → mono 44.1k, baş/son sessizliği kırpılmış
+def tts(p, tempo, kes=None):                          # replik → mono 44.1k, baş/son sessizliği kırpılmış
+    on = ['-ss', f"{kes[0] / 1000:.3f}", '-to', f"{kes[1] / 1000:.3f}"] if kes else []
     f = f"silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,atempo={tempo:.4f},highpass=f=90"
-    b = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-af', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+    b = subprocess.run(['ffmpeg', '-v', 'error', *on, '-i', p, '-af', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
     return np.frombuffer(b, np.float32).copy()
-def sure(p): return len(tts(p, 1.0)) / SR
+def sure(p, kes=None): return len(tts(p, 1.0, kes)) / SR
 rms = lambda x: float(np.sqrt(np.mean(x ** 2) + 1e-12))
 def yumusak(mask, ms=60):                             # 0/1 maskeyi yumuşat
     n = int(SR * ms / 1000); k = np.hanning(2 * n + 1); k /= k.sum(); return np.clip(np.convolve(mask, k, 'same'), 0, 1)
@@ -31,9 +33,10 @@ def main(ham, plan, cikti):
     out = ortam.copy()
     for r in P['replikler']:
         p = r['wav'] if os.path.isabs(r['wav']) else os.path.join(kok, r['wav']); oz = r['t1'] - r['t0']
-        tempo = r.get('tempo') or float(np.clip(sure(p) / oz, 0.92, 1.12)); x = tts(p, tempo); x *= hedef / rms(x)
+        tempo = r.get('tempo') or float(np.clip(sure(p, r.get('kes')) / oz, 0.92, 1.08)); x = tts(p, tempo, r.get('kes'))
+        x *= hedef / rms(x); f = int(0.012 * SR); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f)
         i = int((r['t0'] + r.get('kaydir', 0.0)) * SR); x = x[:max(0, n - i)]; out[:, i:i + len(x)] += x
-        print(f"{os.path.basename(p)}: {r['t0']:.2f}–{r['t0'] + len(x) / SR:.2f} (özgün bitiş {r['t1']:.2f}), tempo {tempo:.2f}")
+        print(f"{os.path.basename(p)}: {i / SR:.2f}–{(i + len(x)) / SR:.2f} (özgün {r['t0']:.2f}–{r['t1']:.2f}), tempo {tempo:.2f}")
     out = np.clip(out, -1, 1); t = tempfile.mkdtemp(); wv = os.path.join(t, 'a.wav')
     d = (out.T * 32767).astype('<i2'); f = wave.open(wv, 'wb'); f.setnchannels(2); f.setsampwidth(2); f.setframerate(SR); f.writeframes(d.tobytes()); f.close()
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', ham, '-i', wv, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', cikti], check=True)
