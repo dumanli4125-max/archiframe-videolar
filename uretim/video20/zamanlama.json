@@ -1,0 +1,283 @@
+{
+ "_not": "bas/son = videodaki mutlak saniye (satır başı + kelime ms / tempo 1.0). Kaynak: Speko transcribe (gemini-3.5-transcribe).",
+ "tempo": 1.0,
+ "l01": {
+  "bas": 0.0,
+  "sure": 1.6,
+  "metin": "5 saniye. Rafa iyi bak.",
+  "kelimeler": [
+   {
+    "k": "5",
+    "bas": 0.1,
+    "son": 0.2
+   },
+   {
+    "k": "saniye",
+    "bas": 0.2,
+    "son": 0.8
+   },
+   {
+    "k": "Rafa",
+    "bas": 1.0,
+    "son": 1.2
+   },
+   {
+    "k": "iyi",
+    "bas": 1.2,
+    "son": 1.4
+   },
+   {
+    "k": "bak",
+    "bas": 1.4,
+    "son": 1.6
+   }
+  ]
+ },
+ "l02": {
+  "bas": 5.0,
+  "sure": 0.8,
+  "metin": "Işıklar gitti.",
+  "kelimeler": [
+   {
+    "k": "Işıklar",
+    "bas": 5.1,
+    "son": 5.5
+   },
+   {
+    "k": "gitti",
+    "bas": 5.5,
+    "son": 5.8
+   }
+  ]
+ },
+ "l03": {
+  "bas": 6.5,
+  "sure": 2.6,
+  "metin": "Geri geldi. Bir fiyat değişti. Hangisi?",
+  "kelimeler": [
+   {
+    "k": "Geri",
+    "bas": 6.6,
+    "son": 6.7
+   },
+   {
+    "k": "geldi",
+    "bas": 6.7,
+    "son": 7.2
+   },
+   {
+    "k": "Bir",
+    "bas": 7.4,
+    "son": 7.5
+   },
+   {
+    "k": "fiyat",
+    "bas": 7.5,
+    "son": 7.8
+   },
+   {
+    "k": "değişti",
+    "bas": 7.8,
+    "son": 8.3
+   },
+   {
+    "k": "Hangisi",
+    "bas": 8.6,
+    "son": 9.1
+   }
+  ]
+ },
+ "l04": {
+  "bas": 12.4,
+  "sure": 3.8,
+  "metin": "Dur, bir şey daha var. Bir paket küçüldü, fiyatı aynı kaldı.",
+  "kelimeler": [
+   {
+    "k": "Dur",
+    "bas": 12.5,
+    "son": 12.9
+   },
+   {
+    "k": "bir",
+    "bas": 13.0,
+    "son": 13.1
+   },
+   {
+    "k": "şey",
+    "bas": 13.1,
+    "son": 13.2
+   },
+   {
+    "k": "daha",
+    "bas": 13.2,
+    "son": 13.5
+   },
+   {
+    "k": "var",
+    "bas": 13.5,
+    "son": 13.8
+   },
+   {
+    "k": "Bir",
+    "bas": 14.1,
+    "son": 14.2
+   },
+   {
+    "k": "paket",
+    "bas": 14.2,
+    "son": 14.6
+   },
+   {
+    "k": "küçüldü",
+    "bas": 14.6,
+    "son": 15.1
+   },
+   {
+    "k": "fiyatı",
+    "bas": 15.3,
+    "son": 15.6
+   },
+   {
+    "k": "aynı",
+    "bas": 15.6,
+    "son": 15.9
+   },
+   {
+    "k": "kaldı",
+    "bas": 15.9,
+    "son": 16.2
+   }
+  ]
+ },
+ "l05": {
+  "bas": 16.5,
+  "sure": 3.7,
+  "metin": "Buna gizli zam diyorlar. Fiyata bakarsın, grama bakmazsın.",
+  "kelimeler": [
+   {
+    "k": "Buna",
+    "bas": 16.6,
+    "son": 16.9
+   },
+   {
+    "k": "gizli",
+    "bas": 16.9,
+    "son": 17.2
+   },
+   {
+    "k": "zam",
+    "bas": 17.2,
+    "son": 17.4
+   },
+   {
+    "k": "diyorlar",
+    "bas": 17.4,
+    "son": 17.9
+   },
+   {
+    "k": "Fiyata",
+    "bas": 18.2,
+    "son": 18.5
+   },
+   {
+    "k": "bakarsın",
+    "bas": 18.5,
+    "son": 19.1
+   },
+   {
+    "k": "grama",
+    "bas": 19.4,
+    "son": 19.7
+   },
+   {
+    "k": "bakmazsın",
+    "bas": 19.7,
+    "son": 20.2
+   }
+  ]
+ },
+ "l06": {
+  "bas": 20.5,
+  "sure": 3.4,
+  "metin": "Hangi iki ürün? Yoruma yaz. Bulamadıysan başa dön.",
+  "kelimeler": [
+   {
+    "k": "Hangi",
+    "bas": 20.6,
+    "son": 20.9
+   },
+   {
+    "k": "iki",
+    "bas": 20.9,
+    "son": 21.1
+   },
+   {
+    "k": "ürün",
+    "bas": 21.1,
+    "son": 21.4
+   },
+   {
+    "k": "Yoruma",
+    "bas": 21.6,
+    "son": 21.9
+   },
+   {
+    "k": "yaz",
+    "bas": 21.9,
+    "son": 22.2
+   },
+   {
+    "k": "Bulamadıysan",
+    "bas": 22.5,
+    "son": 23.2
+   },
+   {
+    "k": "başa",
+    "bas": 23.4,
+    "son": 23.7
+   },
+   {
+    "k": "dön",
+    "bas": 23.7,
+    "son": 23.9
+   }
+  ]
+ },
+ "l07": {
+  "bas": 24.2,
+  "sure": 2.2,
+  "metin": "Takip et, yarın üçüncü test geliyor.",
+  "kelimeler": [
+   {
+    "k": "Takip",
+    "bas": 24.3,
+    "son": 24.8
+   },
+   {
+    "k": "et",
+    "bas": 24.8,
+    "son": 25.0
+   },
+   {
+    "k": "Yarın",
+    "bas": 25.2,
+    "son": 25.5
+   },
+   {
+    "k": "üçüncü",
+    "bas": 25.5,
+    "son": 25.8
+   },
+   {
+    "k": "test",
+    "bas": 25.8,
+    "son": 26.1
+   },
+   {
+    "k": "geliyor",
+    "bas": 26.1,
+    "son": 26.4
+   }
+  ]
+ }
+}

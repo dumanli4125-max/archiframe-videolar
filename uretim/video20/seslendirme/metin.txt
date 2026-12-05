@@ -1,0 +1,8 @@
+# 20 — Market rafı testi (Speko · Cartesia "Emre" · sonic-3.5) — miks: tempo 1.0
+l01 | Beş saniye. Rafa iyi bak. | 0.9
+l02 | Işıklar gitti. | 0.9
+l03 | Geri geldi. Bir fiyat değişti. Hangisi? | 0.85
+l04 | Dur, bir şey daha var. Bir paket küçüldü, fiyatı aynı kaldı. | 0.85
+l05 | Buna gizli zam diyorlar. Fiyata bakarsın, grama bakmazsın. | 0.85
+l06 | Hangi iki ürün? Yoruma yaz. Bulamadıysan, başa dön. | 0.9
+l07 | Takip et, yarın üçüncü test geliyor. | 0.9
