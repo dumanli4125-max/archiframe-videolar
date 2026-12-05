@@ -1,0 +1,358 @@
+{
+ "_not": "bas/son = videodaki mutlak saniye (satır başı + kelime ms / tempo 1.08). Kaynak: Speko transcribe (gemini-3.5-transcribe).",
+ "tempo": 1.08,
+ "l01": {
+  "bas": 0.0,
+  "sure": 3.52,
+  "metin": "Kiran 20 bin. Ev sahibi 27 bin istedi. Yasal mı?",
+  "kelimeler": [
+   {
+    "k": "Kiran",
+    "bas": 0.09,
+    "son": 0.37
+   },
+   {
+    "k": "20.000",
+    "bas": 0.37,
+    "son": 1.02
+   },
+   {
+    "k": "ev",
+    "bas": 1.11,
+    "son": 1.2
+   },
+   {
+    "k": "sahibi",
+    "bas": 1.2,
+    "son": 1.67
+   },
+   {
+    "k": "27.000",
+    "bas": 1.85,
+    "son": 2.41
+   },
+   {
+    "k": "istedi",
+    "bas": 2.41,
+    "son": 2.87
+   },
+   {
+    "k": "Yasal",
+    "bas": 3.06,
+    "son": 3.33
+   },
+   {
+    "k": "mı",
+    "bas": 3.33,
+    "son": 3.52
+   }
+  ]
+ },
+ "l02": {
+  "bas": 3.85,
+  "sure": 4.26,
+  "metin": "Sınırı aşıyor. Aralık'ta yenilenen sözleşmede tavan... yüzde 31,13.",
+  "kelimeler": [
+   {
+    "k": "Sınırı",
+    "bas": 3.94,
+    "son": 4.31
+   },
+   {
+    "k": "aşıyor",
+    "bas": 4.31,
+    "son": 4.78
+   },
+   {
+    "k": "Aralık'ta",
+    "bas": 4.96,
+    "son": 5.33
+   },
+   {
+    "k": "yenilenen",
+    "bas": 5.33,
+    "son": 5.7
+   },
+   {
+    "k": "sözleşmede",
+    "bas": 5.7,
+    "son": 6.26
+   },
+   {
+    "k": "tavan",
+    "bas": 6.26,
+    "son": 6.63
+   },
+   {
+    "k": "%31,13",
+    "bas": 6.81,
+    "son": 8.11
+   }
+  ]
+ },
+ "l03": {
+  "bas": 8.35,
+  "sure": 3.8,
+  "metin": "20 bin liralık kira, en fazla... 26.226 lira olur.",
+  "kelimeler": [
+   {
+    "k": "20.000",
+    "bas": 8.44,
+    "son": 9.09
+   },
+   {
+    "k": "liralık",
+    "bas": 9.09,
+    "son": 9.18
+   },
+   {
+    "k": "kira",
+    "bas": 9.18,
+    "son": 9.55
+   },
+   {
+    "k": "en",
+    "bas": 9.65,
+    "son": 9.74
+   },
+   {
+    "k": "fazla",
+    "bas": 9.74,
+    "son": 10.39
+   },
+   {
+    "k": "26.226",
+    "bas": 10.48,
+    "son": 11.78
+   },
+   {
+    "k": "lira",
+    "bas": 11.78,
+    "son": 11.87
+   },
+   {
+    "k": "olur",
+    "bas": 11.87,
+    "son": 12.15
+   }
+  ]
+ },
+ "l04": {
+  "bas": 12.4,
+  "sure": 2.96,
+  "metin": "Yani ev sahibi, 774 lira fazla istemiş.",
+  "kelimeler": [
+   {
+    "k": "Yani",
+    "bas": 12.49,
+    "son": 12.77
+   },
+   {
+    "k": "ev",
+    "bas": 12.77,
+    "son": 12.86
+   },
+   {
+    "k": "sahibi",
+    "bas": 12.86,
+    "son": 13.42
+   },
+   {
+    "k": "774",
+    "bas": 13.51,
+    "son": 14.44
+   },
+   {
+    "k": "lira",
+    "bas": 14.44,
+    "son": 14.53
+   },
+   {
+    "k": "fazla",
+    "bas": 14.53,
+    "son": 14.81
+   },
+   {
+    "k": "istemiş",
+    "bas": 14.81,
+    "son": 15.36
+   }
+  ]
+ },
+ "l05": {
+  "bas": 15.65,
+  "sure": 3.33,
+  "metin": "Bu oran her ay değişir. Son 12 ayın enflasyon ortalaması.",
+  "kelimeler": [
+   {
+    "k": "Bu",
+    "bas": 15.74,
+    "son": 15.84
+   },
+   {
+    "k": "oran",
+    "bas": 15.84,
+    "son": 16.11
+   },
+   {
+    "k": "her",
+    "bas": 16.11,
+    "son": 16.3
+   },
+   {
+    "k": "ay",
+    "bas": 16.3,
+    "son": 16.39
+   },
+   {
+    "k": "değişir",
+    "bas": 16.39,
+    "son": 16.95
+   },
+   {
+    "k": "Son",
+    "bas": 17.13,
+    "son": 17.5
+   },
+   {
+    "k": "12",
+    "bas": 17.5,
+    "son": 17.69
+   },
+   {
+    "k": "ayın",
+    "bas": 17.69,
+    "son": 17.96
+   },
+   {
+    "k": "enflasyon",
+    "bas": 17.96,
+    "son": 18.43
+   },
+   {
+    "k": "ortalaması",
+    "bas": 18.43,
+    "son": 18.98
+   }
+  ]
+ },
+ "l06": {
+  "bas": 19.3,
+  "sure": 5.28,
+  "metin": "Sen olsan ne yapardın? 1: Öderim, ev bulmak zor. 2: Sınırı gösteririm. Hadi, yoruma yaz.",
+  "kelimeler": [
+   {
+    "k": "Sen",
+    "bas": 19.39,
+    "son": 19.58
+   },
+   {
+    "k": "olsan",
+    "bas": 19.58,
+    "son": 19.86
+   },
+   {
+    "k": "ne",
+    "bas": 19.86,
+    "son": 19.95
+   },
+   {
+    "k": "yapardın",
+    "bas": 19.95,
+    "son": 20.41
+   },
+   {
+    "k": "Bir",
+    "bas": 20.78,
+    "son": 20.97
+   },
+   {
+    "k": "öderim",
+    "bas": 20.97,
+    "son": 21.34
+   },
+   {
+    "k": "ev",
+    "bas": 21.52,
+    "son": 21.71
+   },
+   {
+    "k": "bulmak",
+    "bas": 21.71,
+    "son": 22.08
+   },
+   {
+    "k": "zor",
+    "bas": 22.08,
+    "son": 22.26
+   },
+   {
+    "k": "İki",
+    "bas": 22.63,
+    "son": 22.82
+   },
+   {
+    "k": "sınırı",
+    "bas": 22.82,
+    "son": 23.1
+   },
+   {
+    "k": "gösteririm",
+    "bas": 23.1,
+    "son": 23.56
+   },
+   {
+    "k": "Hadi",
+    "bas": 23.74,
+    "son": 23.93
+   },
+   {
+    "k": "yoruma",
+    "bas": 24.11,
+    "son": 24.39
+   },
+   {
+    "k": "yaz",
+    "bas": 24.39,
+    "son": 24.58
+   }
+  ]
+ },
+ "l07": {
+  "bas": 24.9,
+  "sure": 2.04,
+  "metin": "Takip et, yarın yeni hesap geliyor.",
+  "kelimeler": [
+   {
+    "k": "Takip",
+    "bas": 24.99,
+    "son": 25.36
+   },
+   {
+    "k": "et",
+    "bas": 25.36,
+    "son": 25.64
+   },
+   {
+    "k": "Yarın",
+    "bas": 25.83,
+    "son": 26.2
+   },
+   {
+    "k": "yeni",
+    "bas": 26.2,
+    "son": 26.29
+   },
+   {
+    "k": "hesap",
+    "bas": 26.29,
+    "son": 26.66
+   },
+   {
+    "k": "geliyor",
+    "bas": 26.66,
+    "son": 26.94
+   }
+  ]
+ }
+}
