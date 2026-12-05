@@ -1,0 +1,686 @@
+{
+ "s1_s1": {
+  "ses": "ŞEF",
+  "metin": "Alo, santral mi? Bugün döşeme betonumuz var, araçları hazır tutun. Siparişi kontrolden sonra vereceğim.",
+  "yaziya_dokum": "Alo, santral mi? Bugün döşeme betonumuz var. Araçları hazır tutun. Siparişi kontrolden sonra vereceğim.",
+  "sure_ms": 7440,
+  "kelimeler": [
+   {
+    "k": "Alo",
+    "bas": 100,
+    "son": 500
+   },
+   {
+    "k": "santral",
+    "bas": 700,
+    "son": 1300
+   },
+   {
+    "k": "mi",
+    "bas": 1300,
+    "son": 1400
+   },
+   {
+    "k": "Bugün",
+    "bas": 2000,
+    "son": 2200
+   },
+   {
+    "k": "döşeme",
+    "bas": 2200,
+    "son": 2600
+   },
+   {
+    "k": "betonumuz",
+    "bas": 2600,
+    "son": 3100
+   },
+   {
+    "k": "var",
+    "bas": 3100,
+    "son": 3500
+   },
+   {
+    "k": "araçları",
+    "bas": 3700,
+    "son": 4100
+   },
+   {
+    "k": "hazır",
+    "bas": 4100,
+    "son": 4400
+   },
+   {
+    "k": "tutun",
+    "bas": 4400,
+    "son": 4800
+   },
+   {
+    "k": "Siparişi",
+    "bas": 5300,
+    "son": 5900
+   },
+   {
+    "k": "kontrolden",
+    "bas": 5900,
+    "son": 6500
+   },
+   {
+    "k": "sonra",
+    "bas": 6500,
+    "son": 6800
+   },
+   {
+    "k": "vereceğim",
+    "bas": 6800,
+    "son": 7300
+   }
+  ]
+ },
+ "s1_s2": {
+  "ses": "ŞEF",
+  "metin": "Hadi ustalar, çaylar bitsin! Kemal Bey geliyor.",
+  "yaziya_dokum": "Hadi ustalar, çaylar bitsin. Kemal Bey geliyor.",
+  "sure_ms": 3360,
+  "kelimeler": [
+   {
+    "k": "Hadi",
+    "bas": 100,
+    "son": 400
+   },
+   {
+    "k": "ustalar",
+    "bas": 400,
+    "son": 900
+   },
+   {
+    "k": "çaylar",
+    "bas": 1100,
+    "son": 1500
+   },
+   {
+    "k": "bitsin",
+    "bas": 1500,
+    "son": 2000
+   },
+   {
+    "k": "Kemal",
+    "bas": 2300,
+    "son": 2600
+   },
+   {
+    "k": "Bey",
+    "bas": 2600,
+    "son": 2800
+   },
+   {
+    "k": "geliyor",
+    "bas": 2800,
+    "son": 3200
+   }
+  ]
+ },
+ "s2_k1": {
+  "ses": "KEMAL BEY",
+  "metin": "İyi etmişsin, şefim. Önce demire bir bakalım.",
+  "yaziya_dokum": "İyi etmişsin şefim. Önce demire bir bakalım.",
+  "sure_ms": 2800,
+  "kelimeler": [
+   {
+    "k": "İyi",
+    "bas": 100,
+    "son": 200
+   },
+   {
+    "k": "etmişsin",
+    "bas": 200,
+    "son": 800
+   },
+   {
+    "k": "şefim",
+    "bas": 1000,
+    "son": 1500
+   },
+   {
+    "k": "Önce",
+    "bas": 1600,
+    "son": 1900
+   },
+   {
+    "k": "demire",
+    "bas": 1900,
+    "son": 2200
+   },
+   {
+    "k": "bir",
+    "bas": 2200,
+    "son": 2300
+   },
+   {
+    "k": "bakalım",
+    "bas": 2300,
+    "son": 2600
+   }
+  ]
+ },
+ "s2_s1": {
+  "ses": "ŞEF",
+  "metin": "Kemal Bey, hoş geldiniz. Pompa kuruldu, laboratuvara haber verdim. Siz demiri teslim almadan beton siparişi vermiyorum.",
+  "yaziya_dokum": "Kemal Bey, hoş geldiniz. Pompa kuruldu. Laboratuvara haber verdim. Siz demiri teslim almadan beton siparişi vermiyorum.",
+  "sure_ms": 8080,
+  "kelimeler": [
+   {
+    "k": "Kemal",
+    "bas": 100,
+    "son": 400
+   },
+   {
+    "k": "Bey",
+    "bas": 400,
+    "son": 700
+   },
+   {
+    "k": "hoş",
+    "bas": 800,
+    "son": 1000
+   },
+   {
+    "k": "geldiniz",
+    "bas": 1000,
+    "son": 1600
+   },
+   {
+    "k": "Pompa",
+    "bas": 2100,
+    "son": 2400
+   },
+   {
+    "k": "kuruldu",
+    "bas": 2400,
+    "son": 3100
+   },
+   {
+    "k": "laboratuvara",
+    "bas": 3200,
+    "son": 3800
+   },
+   {
+    "k": "haber",
+    "bas": 3800,
+    "son": 4100
+   },
+   {
+    "k": "verdim",
+    "bas": 4100,
+    "son": 4500
+   },
+   {
+    "k": "Siz",
+    "bas": 5100,
+    "son": 5300
+   },
+   {
+    "k": "demiri",
+    "bas": 5300,
+    "son": 5600
+   },
+   {
+    "k": "teslim",
+    "bas": 5600,
+    "son": 6000
+   },
+   {
+    "k": "almadan",
+    "bas": 6000,
+    "son": 6500
+   },
+   {
+    "k": "beton",
+    "bas": 6500,
+    "son": 6900
+   },
+   {
+    "k": "siparişi",
+    "bas": 6900,
+    "son": 7400
+   },
+   {
+    "k": "vermiyorum",
+    "bas": 7400,
+    "son": 8000
+   }
+  ]
+ },
+ "s4_k1": {
+  "ses": "KEMAL BEY",
+  "metin": "Olmaz şefim. Önce etriye, sonra beton. Böyle imza atmam.",
+  "yaziya_dokum": "Olmaz şefim. Önce etriye, sonra beton. Böyle imza atmam.",
+  "sure_ms": 3920,
+  "kelimeler": [
+   {
+    "k": "Olmaz",
+    "bas": 100,
+    "son": 500
+   },
+   {
+    "k": "şefim",
+    "bas": 500,
+    "son": 900
+   },
+   {
+    "k": "Önce",
+    "bas": 1000,
+    "son": 1400
+   },
+   {
+    "k": "etriye",
+    "bas": 1400,
+    "son": 1800
+   },
+   {
+    "k": "sonra",
+    "bas": 2000,
+    "son": 2300
+   },
+   {
+    "k": "beton",
+    "bas": 2300,
+    "son": 2800
+   },
+   {
+    "k": "Böyle",
+    "bas": 2900,
+    "son": 3200
+   },
+   {
+    "k": "imza",
+    "bas": 3200,
+    "son": 3400
+   },
+   {
+    "k": "atmam",
+    "bas": 3400,
+    "son": 3800
+   }
+  ]
+ },
+ "s4_s1": {
+  "ses": "ŞEF",
+  "metin": "Kemal Bey, santral sıra veriyor. Geç kalırsak öğleden sonraya atarlar. Böyle teslim alsanız?",
+  "yaziya_dokum": "Kemal Bey santral sıra veriyor. Geç kalırsak öğleden sonraya atarlar. Böyle teslim alsanız.",
+  "sure_ms": 6400,
+  "kelimeler": [
+   {
+    "k": "Kemal",
+    "bas": 100,
+    "son": 500
+   },
+   {
+    "k": "Bey",
+    "bas": 500,
+    "son": 800
+   },
+   {
+    "k": "santral",
+    "bas": 1000,
+    "son": 1500
+   },
+   {
+    "k": "sıra",
+    "bas": 1500,
+    "son": 1700
+   },
+   {
+    "k": "veriyor",
+    "bas": 1700,
+    "son": 2200
+   },
+   {
+    "k": "Geç",
+    "bas": 2600,
+    "son": 2800
+   },
+   {
+    "k": "kalırsak",
+    "bas": 2800,
+    "son": 3400
+   },
+   {
+    "k": "öğleden",
+    "bas": 3400,
+    "son": 3800
+   },
+   {
+    "k": "sonraya",
+    "bas": 3800,
+    "son": 4200
+   },
+   {
+    "k": "atarlar",
+    "bas": 4200,
+    "son": 4600
+   },
+   {
+    "k": "Böyle",
+    "bas": 5200,
+    "son": 5400
+   },
+   {
+    "k": "teslim",
+    "bas": 5400,
+    "son": 5800
+   },
+   {
+    "k": "alsanız",
+    "bas": 5800,
+    "son": 6200
+   }
+  ]
+ },
+ "s5_s1": {
+  "ses": "ŞEF",
+  "metin": "Ustalar, buraya! Kiriş başlarına etriye ekliyoruz. Yarım saatte bitsin!",
+  "yaziya_dokum": "Ustalar, buraya kiriş başlarına etriye ekliyoruz. Yarım saatte bitsin.",
+  "sure_ms": 5120,
+  "kelimeler": [
+   {
+    "k": "Ustalar",
+    "bas": 100,
+    "son": 700
+   },
+   {
+    "k": "buraya",
+    "bas": 1000,
+    "son": 1400
+   },
+   {
+    "k": "Kiriş",
+    "bas": 1800,
+    "son": 2100
+   },
+   {
+    "k": "başlarına",
+    "bas": 2100,
+    "son": 2600
+   },
+   {
+    "k": "etriye",
+    "bas": 2600,
+    "son": 3000
+   },
+   {
+    "k": "ekliyoruz",
+    "bas": 3000,
+    "son": 3600
+   },
+   {
+    "k": "Yarım",
+    "bas": 3900,
+    "son": 4200
+   },
+   {
+    "k": "saatte",
+    "bas": 4200,
+    "son": 4600
+   },
+   {
+    "k": "bitsin",
+    "bas": 4600,
+    "son": 5000
+   }
+  ]
+ },
+ "s5_s2": {
+  "ses": "ŞEF",
+  "metin": "Abi, yarım saat sonra arıyorum. Aracı hazır tut.",
+  "yaziya_dokum": "Abi, yarım saat sonra arıyorum. Aracı hazır tut.",
+  "sure_ms": 3840,
+  "kelimeler": [
+   {
+    "k": "Abi",
+    "bas": 100,
+    "son": 800
+   },
+   {
+    "k": "yarım",
+    "bas": 800,
+    "son": 1100
+   },
+   {
+    "k": "saat",
+    "bas": 1100,
+    "son": 1400
+   },
+   {
+    "k": "sonra",
+    "bas": 1400,
+    "son": 1700
+   },
+   {
+    "k": "arıyorum",
+    "bas": 1700,
+    "son": 2300
+   },
+   {
+    "k": "Aracı",
+    "bas": 2700,
+    "son": 3000
+   },
+   {
+    "k": "hazır",
+    "bas": 3000,
+    "son": 3400
+   },
+   {
+    "k": "tut",
+    "bas": 3400,
+    "son": 3700
+   }
+  ]
+ },
+ "s6_k1": {
+  "ses": "KEMAL BEY",
+  "metin": "Hah, şimdi oldu. On santim. Paspayı da tamam.",
+  "yaziya_dokum": "Hah, şimdi oldu. 10 cm. Pas payı da tamam.",
+  "sure_ms": 3200,
+  "kelimeler": [
+   {
+    "k": "Hah",
+    "bas": 100,
+    "son": 400
+   },
+   {
+    "k": "şimdi",
+    "bas": 400,
+    "son": 700
+   },
+   {
+    "k": "oldu",
+    "bas": 700,
+    "son": 1100
+   },
+   {
+    "k": "On",
+    "bas": 1400,
+    "son": 1600
+   },
+   {
+    "k": "santim",
+    "bas": 1600,
+    "son": 2100
+   },
+   {
+    "k": "Paspayı",
+    "bas": 2300,
+    "son": 2600
+   },
+   {
+    "k": "da",
+    "bas": 2600,
+    "son": 2800
+   },
+   {
+    "k": "tamam",
+    "bas": 2800,
+    "son": 3100
+   }
+  ]
+ },
+ "s6_k2": {
+  "ses": "KEMAL BEY",
+  "metin": "Teslim aldım şefim. Ver siparişi.",
+  "yaziya_dokum": "Teslim aldım şefim. Ver siparişi.",
+  "sure_ms": 2400,
+  "kelimeler": [
+   {
+    "k": "Teslim",
+    "bas": 100,
+    "son": 400
+   },
+   {
+    "k": "aldım",
+    "bas": 400,
+    "son": 600
+   },
+   {
+    "k": "şefim",
+    "bas": 600,
+    "son": 1100
+   },
+   {
+    "k": "Ver",
+    "bas": 1300,
+    "son": 1500
+   },
+   {
+    "k": "siparişi",
+    "bas": 1500,
+    "son": 2200
+   }
+  ]
+ },
+ "s6_s1": {
+  "ses": "ŞEF",
+  "metin": "Sağ olun Kemal Bey. Alo santral, gönder betonu!",
+  "yaziya_dokum": "Sağ olun Kemal Bey. Alo Santral, gönder betonu.",
+  "sure_ms": 3200,
+  "kelimeler": [
+   {
+    "k": "Sağ",
+    "bas": 100,
+    "son": 400
+   },
+   {
+    "k": "olun",
+    "bas": 400,
+    "son": 500
+   },
+   {
+    "k": "Kemal",
+    "bas": 500,
+    "son": 800
+   },
+   {
+    "k": "Bey",
+    "bas": 800,
+    "son": 1200
+   },
+   {
+    "k": "Alo",
+    "bas": 1400,
+    "son": 1500
+   },
+   {
+    "k": "santral",
+    "bas": 1500,
+    "son": 2200
+   },
+   {
+    "k": "gönder",
+    "bas": 2300,
+    "son": 2600
+   },
+   {
+    "k": "betonu",
+    "bas": 2600,
+    "son": 3100
+   }
+  ]
+ },
+ "s7_k1": {
+  "ses": "KEMAL BEY",
+  "metin": "Yarın perde demirine bakacağım, haberin olsun.",
+  "yaziya_dokum": "Yarın perde demirine bakacağım. Haberin olsun.",
+  "sure_ms": 2800,
+  "kelimeler": [
+   {
+    "k": "Yarın",
+    "bas": 100,
+    "son": 400
+   },
+   {
+    "k": "perde",
+    "bas": 400,
+    "son": 700
+   },
+   {
+    "k": "demirine",
+    "bas": 700,
+    "son": 1000
+   },
+   {
+    "k": "bakacağım",
+    "bas": 1000,
+    "son": 1700
+   },
+   {
+    "k": "haberin",
+    "bas": 1900,
+    "son": 2300
+   },
+   {
+    "k": "olsun",
+    "bas": 2300,
+    "son": 2600
+   }
+  ]
+ },
+ "s7_s1": {
+  "ses": "ŞEF",
+  "metin": "Yarın da mı Kemal Bey ya...",
+  "yaziya_dokum": "Yarın da mı Kemal Bey ya?",
+  "sure_ms": 1600,
+  "kelimeler": [
+   {
+    "k": "Yarın",
+    "bas": 100,
+    "son": 400
+   },
+   {
+    "k": "da",
+    "bas": 400,
+    "son": 500
+   },
+   {
+    "k": "mı",
+    "bas": 500,
+    "son": 600
+   },
+   {
+    "k": "Kemal",
+    "bas": 600,
+    "son": 1000
+   },
+   {
+    "k": "Bey",
+    "bas": 1000,
+    "son": 1200
+   },
+   {
+    "k": "ya",
+    "bas": 1200,
+    "son": 1400
+   }
+  ]
+ }
+}
