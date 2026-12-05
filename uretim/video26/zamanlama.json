@@ -1,0 +1,368 @@
+{
+ "_not": "bas/son = videodaki mutlak saniye (satır başı + kelime ms / tempo 1.08). Kaynak: Speko transcribe (gemini-3.5-transcribe).",
+ "tempo": 1.08,
+ "l01": {
+  "bas": 0.0,
+  "sure": 3.06,
+  "metin": "Borcun 20 bin. Asgariyi ödedin: 4 bin. Borç bitti mi?",
+  "kelimeler": [
+   {
+    "k": "Borcun",
+    "bas": 0.09,
+    "son": 0.46
+   },
+   {
+    "k": "20.000",
+    "bas": 0.46,
+    "son": 0.83
+   },
+   {
+    "k": "Asgariyi",
+    "bas": 1.11,
+    "son": 1.57
+   },
+   {
+    "k": "ödedin",
+    "bas": 1.57,
+    "son": 1.85
+   },
+   {
+    "k": "4.000",
+    "bas": 1.85,
+    "son": 2.31
+   },
+   {
+    "k": "Borç",
+    "bas": 2.41,
+    "son": 2.69
+   },
+   {
+    "k": "bitti",
+    "bas": 2.69,
+    "son": 2.87
+   },
+   {
+    "k": "mi",
+    "bas": 2.87,
+    "son": 3.06
+   }
+  ]
+ },
+ "l02": {
+  "bas": 3.35,
+  "sure": 3.89,
+  "metin": "Oh be, kurtuldum sandın. Kurtulmadın. Kalan 16 bine faiz işliyor.",
+  "kelimeler": [
+   {
+    "k": "Oh",
+    "bas": 3.44,
+    "son": 3.54
+   },
+   {
+    "k": "be",
+    "bas": 3.54,
+    "son": 3.81
+   },
+   {
+    "k": "Kurtuldum",
+    "bas": 4.09,
+    "son": 4.55
+   },
+   {
+    "k": "sandın",
+    "bas": 4.55,
+    "son": 4.83
+   },
+   {
+    "k": "Kurtulmadın",
+    "bas": 5.02,
+    "son": 5.57
+   },
+   {
+    "k": "Kalan",
+    "bas": 5.66,
+    "son": 5.94
+   },
+   {
+    "k": "16.000'e",
+    "bas": 5.94,
+    "son": 6.5
+   },
+   {
+    "k": "faiz",
+    "bas": 6.5,
+    "son": 6.87
+   },
+   {
+    "k": "işliyor",
+    "bas": 6.87,
+    "son": 7.24
+   }
+  ]
+ },
+ "l03": {
+  "bas": 7.5,
+  "sure": 3.52,
+  "metin": "Ayda en çok yüzde 3,08. Aralık'taki üst sınır bu.",
+  "kelimeler": [
+   {
+    "k": "Ayda",
+    "bas": 7.59,
+    "son": 7.87
+   },
+   {
+    "k": "en",
+    "bas": 7.87,
+    "son": 7.96
+   },
+   {
+    "k": "çok",
+    "bas": 7.96,
+    "son": 8.33
+   },
+   {
+    "k": "%3,08",
+    "bas": 8.43,
+    "son": 9.91
+   },
+   {
+    "k": "Aralık'taki",
+    "bas": 10.0,
+    "son": 10.46
+   },
+   {
+    "k": "üst",
+    "bas": 10.46,
+    "son": 10.65
+   },
+   {
+    "k": "sınır",
+    "bas": 10.65,
+    "son": 10.83
+   },
+   {
+    "k": "bu",
+    "bas": 10.83,
+    "son": 11.02
+   }
+  ]
+ },
+ "l04": {
+  "bas": 11.3,
+  "sure": 4.35,
+  "metin": "16 bin liraya, bir ayda yaklaşık 493 lira faiz. Vergisi de ayrı.",
+  "kelimeler": [
+   {
+    "k": "16.000",
+    "bas": 11.39,
+    "son": 11.95
+   },
+   {
+    "k": "liraya",
+    "bas": 11.95,
+    "son": 12.32
+   },
+   {
+    "k": "bir",
+    "bas": 12.41,
+    "son": 12.6
+   },
+   {
+    "k": "ayda",
+    "bas": 12.6,
+    "son": 12.78
+   },
+   {
+    "k": "yaklaşık",
+    "bas": 12.78,
+    "son": 13.24
+   },
+   {
+    "k": "493",
+    "bas": 13.24,
+    "son": 14.26
+   },
+   {
+    "k": "lira",
+    "bas": 14.26,
+    "son": 14.36
+   },
+   {
+    "k": "faiz",
+    "bas": 14.36,
+    "son": 14.91
+   },
+   {
+    "k": "Vergisi",
+    "bas": 15.0,
+    "son": 15.28
+   },
+   {
+    "k": "de",
+    "bas": 15.28,
+    "son": 15.37
+   },
+   {
+    "k": "ayrı",
+    "bas": 15.37,
+    "son": 15.65
+   }
+  ]
+ },
+ "l05": {
+  "bas": 15.95,
+  "sure": 3.43,
+  "metin": "Asgari oran da limitine bağlı: yüzde 20, 30 ya da 40.",
+  "kelimeler": [
+   {
+    "k": "Asgari",
+    "bas": 16.04,
+    "son": 16.41
+   },
+   {
+    "k": "oran",
+    "bas": 16.41,
+    "son": 16.6
+   },
+   {
+    "k": "da",
+    "bas": 16.6,
+    "son": 16.69
+   },
+   {
+    "k": "limitine",
+    "bas": 16.69,
+    "son": 17.06
+   },
+   {
+    "k": "bağlı",
+    "bas": 17.06,
+    "son": 17.43
+   },
+   {
+    "k": "%20",
+    "bas": 17.43,
+    "son": 18.08
+   },
+   {
+    "k": "30",
+    "bas": 18.26,
+    "son": 18.82
+   },
+   {
+    "k": "ya",
+    "bas": 18.91,
+    "son": 19.01
+   },
+   {
+    "k": "da",
+    "bas": 19.01,
+    "son": 19.19
+   },
+   {
+    "k": "40",
+    "bas": 19.19,
+    "son": 19.38
+   }
+  ]
+ },
+ "l06": {
+  "bas": 19.7,
+  "sure": 4.07,
+  "metin": "Sen hangisisin? 1: Hepsini öderim. 2: Asgariyle idare ederim. Hadi, yoruma yaz.",
+  "kelimeler": [
+   {
+    "k": "Sen",
+    "bas": 19.79,
+    "son": 19.89
+   },
+   {
+    "k": "hangisisin",
+    "bas": 19.89,
+    "son": 20.44
+   },
+   {
+    "k": "Bir",
+    "bas": 20.63,
+    "son": 20.72
+   },
+   {
+    "k": "hepsini",
+    "bas": 20.72,
+    "son": 21.0
+   },
+   {
+    "k": "öderim",
+    "bas": 21.0,
+    "son": 21.37
+   },
+   {
+    "k": "İki",
+    "bas": 21.55,
+    "son": 21.74
+   },
+   {
+    "k": "asgariyle",
+    "bas": 21.74,
+    "son": 22.2
+   },
+   {
+    "k": "idare",
+    "bas": 22.2,
+    "son": 22.48
+   },
+   {
+    "k": "ederim",
+    "bas": 22.48,
+    "son": 22.76
+   },
+   {
+    "k": "Hadi",
+    "bas": 22.85,
+    "son": 23.22
+   },
+   {
+    "k": "yoruma",
+    "bas": 23.31,
+    "son": 23.59
+   },
+   {
+    "k": "yaz",
+    "bas": 23.59,
+    "son": 23.77
+   }
+  ]
+ },
+ "l07": {
+  "bas": 24.1,
+  "sure": 1.85,
+  "metin": "Takip et, yarın altıncısı geliyor.",
+  "kelimeler": [
+   {
+    "k": "Takip",
+    "bas": 24.19,
+    "son": 24.56
+   },
+   {
+    "k": "et",
+    "bas": 24.56,
+    "son": 24.84
+   },
+   {
+    "k": "Yarın",
+    "bas": 24.93,
+    "son": 25.21
+   },
+   {
+    "k": "altıncısı",
+    "bas": 25.21,
+    "son": 25.58
+   },
+   {
+    "k": "geliyor",
+    "bas": 25.58,
+    "son": 25.95
+   }
+  ]
+ }
+}

@@ -1,0 +1,207 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../kit/engine.js"></script>
+<script>
+// 26 — CEBİNDEKİ HESAP #5: Kredi kartı asgarisi. Satır başlangıçları (audio.py VO ile AYNI, hepsi tempo 1.08):
+// l01 0.0 | l02 3.35 | l03 7.5 | l04 11.3 | l05 15.95 | l06 19.7 | l07 24.1
+const DURATION = 27.5;
+const AM=C.amber, CO=C.coral, TE=C.teal, CR=C.cream, WH='#fff';
+// Veri: TCMB azami akdi faiz (1.12.2026'dan geçerli): dönem borcu 30 bin TL altı aylık %3,08. BDDK asgari ödeme (19.11.2026): limit 100 bin TL'ye kadar %20.
+// 20.000 TL dönem borcu örnektir: asgari 4.000, kalan 16.000, 16.000 × %3,08 = 492,8 ≈ 493 TL (30 gün, vergiler hariç).
+const DEBT=20000, MIN=4000, LEFT=16000, RATE=3.08, INT=493;
+const dots=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const TLs=n=>dots(n)+' TL';
+const pct=(v,d=2)=>L('%'+v.toFixed(d).replace('.',','),v.toFixed(d)+'%');
+
+// ---------- yardımcılar ----------
+function txt(s,x,y,size,col,{a=1,sc=1,align='center',w=800,rot=0,strike=0,strikeCol=CO}={}){if(a<=0)return 0;ctx.save();ctx.globalAlpha*=a;ctx.translate(x,y);ctx.rotate(rot);ctx.scale(sc,sc);
+  ctx.font=`${w} ${size}px Inter`;ctx.letterSpacing='0px';ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle=col;glow('rgba(0,0,0,.55)',16);ctx.fillText(s,0,0);noGlow();
+  const tw=ctx.measureText(s).width;
+  if(strike>0){const x0=align==='center'?-tw/2:(align==='left'?0:-tw);ctx.strokeStyle=strikeCol;ctx.lineWidth=Math.max(6,size*0.09);ctx.lineCap='round';
+    ctx.beginPath();ctx.moveTo(x0-10,size*0.05);ctx.lineTo(x0-10+(tw+20)*strike,-size*0.05);ctx.stroke();}
+  ctx.restore();return tw;}
+function pill(s,x,y,bg,fg,{a=1,size=34,sc=1,pad=30,rot=0}={}){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;ctx.translate(x,y);ctx.rotate(rot);ctx.scale(sc,sc);ctx.font=`800 ${size}px Inter`;ctx.letterSpacing='3px';
+  const w=ctx.measureText(s).width+pad*2,h=size*1.75;rr(-w/2,-h/2,w,h,h/2);ctx.fillStyle=bg;glow(hexA(bg,0.6),20);ctx.fill();noGlow();
+  ctx.fillStyle=fg;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(s,2,2);ctx.restore();}
+function badge(num=5,a=1){pill(L('CEBİNDEKİ HESAP #'+num,'POCKET MATH #'+num),540,122,CO,WH,{a,size:38});}
+function sen(o){const f=figure({color:CO,...o});tag('SEN',f.head[0],f.head[1]-92*(o.s||1),CO);return f;}
+function pop(t,t0,d=0.35){const u=clamp((t-t0)/d);return t<t0?1:1+0.25*Math.sin(u*Math.PI);}
+function cutIn(t,t0){fade(1-sm(t0,t0+0.14,t));}
+const JOY={...POSE.stand,ua:150,fa:165,ua2:150,fa2:165,lean:-3};
+const HOLD={...POSE.stand,ua:40,fa:150,ua2:10,fa2:20};
+function creditCard(x,y,s,rot,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;ctx.translate(x,y);ctx.rotate(rot);ctx.scale(s,s);
+  rr(-130,-82,260,164,20);const g=ctx.createLinearGradient(-130,-82,130,82);g.addColorStop(0,'#1f4f6b');g.addColorStop(1,'#16294a');ctx.fillStyle=g;glow(hexA(TE,0.5),26);ctx.fill();noGlow();ctx.lineWidth=4;ctx.strokeStyle=hexA(TE,0.8);ctx.stroke();
+  ctx.fillStyle=AM;rr(-100,-40,52,40,8);ctx.fill();ctx.fillStyle=hexA(CR,0.75);for(let i=0;i<4;i++){rr(-100+i*52,30,40,12,6);ctx.fill();}
+  ctx.fillStyle=hexA(CR,0.5);ctx.beginPath();ctx.arc(84,-34,20,0,7);ctx.fill();ctx.fillStyle=hexA(AM,0.6);ctx.beginPath();ctx.arc(60,-34,20,0,7);ctx.fill();ctx.restore();}
+function source(s,a=1){txt(s,540,1712,24,hexA(CR,0.55),{w:600,a});}
+const SRC_TCMB=L('Kaynak: TCMB azami oranları, 1 Aralık 2026','Source: Central Bank max rates, Dec 1, 2026');
+
+// ---------- SAHNE A: KANCA (0 – 3.3) ----------
+function sHook(t){
+  room();
+  // ekstre kartı: 0.0'da borç ekranda
+  card(540,640,780,560,{stroke:AM});
+  txt(L('KREDİ KARTI EKSTRESİ','CREDIT CARD STATEMENT'),540,410,30,hexA(CR,0.85),{w:700});
+  ctx.save();ctx.strokeStyle=hexA(C.line,0.9);ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(190,448);ctx.lineTo(890,448);ctx.stroke();ctx.restore();
+  txt(L('DÖNEM BORCU','BALANCE DUE'),540,490,30,CO,{w:700});
+  txt(TLs(DEBT),540,590,150,CO,{sc:(1+0.025*Math.sin(t*5))*pop(t,0.46,0.4)});
+  const ma=sm(1.11,1.35,t);
+  txt(L('ASGARİ ÖDEME','MINIMUM PAYMENT'),540,715,30,AM,{w:700,a:ma});
+  txt(TLs(MIN),540,790,92,AM,{a:sm(1.85,2.0,t),sc:pop(t,1.85,0.45)});
+  pill(L('ÖDENDİ ✓','PAID ✓'),540,875,TE,C.ink,{a:sm(2.05,2.2,t),size:34,sc:pop(t,2.05,0.4)});
+  pill(L('BORÇ BİTTİ Mİ?','IS THE DEBT GONE?'),540,1010,WH,C.ink,{a:sm(2.41,2.55,t),size:48,sc:pop(t,2.41,0.45)*(1+0.03*Math.sin(t*7))});
+  creditCard(905,1130,0.8,-0.18+0.04*Math.sin(t*2.4),1);
+  // SEN
+  let o={...HOLD},eyes='open';
+  o=blend(o,{...POSE.point,ua:100,fa:120},sm(1.6,1.85,t)*(1-sm(2.3,2.5,t)));
+  o=blend(o,POSE.think,sm(2.45,2.7,t));
+  const f=sen({x:150,y:STAND_Y,...o,facing:1,eyes});
+  if(t<1.6)phone(f.hand[0],f.hand[1]-14,{lit:true,t,rot:0.3});
+  caption(L([[['Borcun ',WH],['20 bin.',CO]]],[[['You owe ',WH],['20K.',CO]]]),-0.5,1.05,t,78);
+  caption(L([[['Asgariyi ödedin: ',WH],['4 bin.',AM]]],[[['You paid the minimum: ',WH],['4K.',AM]]]),1.05,2.38,t,68);
+  caption(L([[['Borç bitti mi?',AM]]],[[['Debt gone?',AM]]]),2.38,3.3,t,80);
+}
+
+// ---------- SAHNE B: KALAN 16 BİN (3.35 – 7.4) ----------
+function sLeft(t){
+  room();
+  const ka=sm(5.66,5.85,t);
+  txt(TLs(DEBT)+' − '+TLs(MIN),540,455,54,WH,{a:ka,w:700});
+  txt(TLs(LEFT),540,590,150,CO,{a:sm(5.94,6.05,t),sc:pop(t,5.94,0.45)*(1+0.02*Math.sin(t*8))});
+  txt(L('KALAN BORÇ','STILL OWED'),540,700,32,hexA(CR,0.85),{a:sm(5.94,6.2,t),w:700});
+  pill(L('FAİZ İŞLİYOR','INTEREST IS RUNNING'),540,790,CO,WH,{a:sm(6.5,6.65,t),size:40,sc:pop(t,6.5,0.4)*(1+0.04*Math.sin(t*9))});
+  // yükselen % işaretleri
+  if(t>6.5){for(let i=0;i<8;i++){const ph=((t-6.5)*0.9+i*0.37)%1;const x=(i%2?975:105)+Math.sin(i*2.1)*45;const y=800-ph*340;
+    txt('%',x,y,46+10*(i%3),CO,{a:Math.sin(ph*Math.PI)*0.85});}}
+  pill(L('KURTULMADIN','NOT SO FAST'),540,880,WH,C.ink,{a:sm(5.02,5.15,t)*(1-sm(6.3,6.5,t)),size:44,sc:pop(t,5.02,0.45),rot:-0.04});
+  // SEN: sevinir, sonra donar
+  let o={...POSE.stand},eyes='open';
+  o=blend(o,JOY,sm(3.44,3.7,t)*(1-sm(4.9,5.1,t)));
+  if(t>5.02){o=blend(o,{...POSE.stand,lean:-6,ua:20,fa:40,ua2:20,fa2:40},sm(5.02,5.25,t));eyes='wide';}
+  o=blend(o,POSE.sad,sm(6.6,7.0,t));if(t>6.9)eyes='tired';
+  const f=sen({x:540,y:STAND_Y,...o,facing:1,eyes});
+  if(t>3.5&&t<4.95)bubble(f.head[0]+175,f.head[1]-70,L('Oh be!','Phew!'),sm(3.5,3.7,t));
+  creditCard(880,1170,0.7,0.14+0.04*Math.sin(t*2.4),1);
+  caption(L([[['Oh be, ',WH],['kurtuldum',TE]],[['sandın.',WH]]],[[['Phew, ',WH],['all clear,',TE]],[['you thought.',WH]]]),3.35,4.95,t,74);
+  caption(L([[['Kurtulmadın.',CO]]],[[['Not quite.',CO]]]),4.95,5.62,t,82);
+  caption(L([[['Kalan ',WH],['16 bine',CO]],[['faiz işliyor.',WH]]],[[['The other ',WH],['16K',CO]],[['is racking up interest.',WH]]]),5.62,7.4,t,74);
+}
+
+// ---------- SAHNE C: ORAN (7.5 – 11.2) ----------
+function tier(x,y,lab,val,col,a,hi){if(a<=0)return;card(x,y,560,74,{stroke:hi?col:C.line,alpha:a,r:16});
+  txt(lab,x-250,y,28,hi?WH:hexA(CR,0.75),{a,align:'left',w:700});txt(val,x+250,y,40,hi?col:hexA(CR,0.75),{a,align:'right'});}
+function sRate(t){
+  room();
+  txt(L('AYLIK AZAMİ FAİZ','MAX MONTHLY INTEREST'),540,430,32,hexA(CR,0.9),{w:700,a:sm(7.59,7.8,t)});
+  const v=RATE*sm(8.43,9.3,t);
+  txt(pct(v),540,575,190,CO,{a:sm(8.43,8.55,t),sc:pop(t,9.3,0.4)});
+  txt(L('en çok bu kadar; banka daha azını uygulayabilir','this is the ceiling; banks may charge less'),540,700,28,hexA(CR,0.8),{w:600,a:sm(9.4,9.7,t)});
+  // dilimler (dönem borcuna göre)
+  const ta=sm(10.0,10.25,t);
+  txt(L('DÖNEM BORCUNA GÖRE · ARALIK 2026','BY BALANCE · DECEMBER 2026'),690,790,24,hexA(CR,0.75),{w:700,a:ta});
+  tier(690,860,L('30 bin TL altı','Under 30K'),pct(3.08),CO,ta,true);
+  tier(690,946,L('30–180 bin TL','30K–180K'),pct(3.58),CO,sm(10.2,10.45,t),false);
+  tier(690,1032,L('180 bin TL üstü','Over 180K'),pct(4.08),CO,sm(10.4,10.65,t),false);
+  source(SRC_TCMB,sm(8.6,9.0,t));
+  const o=blend({...POSE.think},{...POSE.point,ua:150,fa:150},sm(8.43,8.7,t)*(1-sm(9.9,10.1,t)));
+  sen({x:190,y:STAND_Y,...o,facing:1,eyes:t>8.5&&t<9.9?'wide':'open',look:-2});
+  caption(L([[['Ayda en çok',WH]]],[[['Per month, up to',WH]]]),7.5,8.4,t,76);
+  caption(L([[['yüzde ',WH],['3,08.',CO]]],[[['3.08',CO],[' percent.',WH]]]),8.4,9.95,t,84);
+  caption(L([[["Aralık'taki ",WH],['üst sınır',AM],[' bu.',WH]]],[[['That\'s December\'s ',WH],['ceiling.',AM]]]),9.95,11.2,t,70);
+}
+
+// ---------- SAHNE D: 493 TL (11.3 – 15.85) ----------
+function sCalc(t){
+  room();
+  txt(TLs(LEFT)+' × '+pct(RATE),540,440,60,WH,{a:sm(11.39,11.6,t),w:700});
+  // 1 ay takvim yaprağı
+  const ca=sm(12.41,12.6,t);
+  if(ca>0){card(190,640,210,210,{stroke:AM,alpha:ca,r:22});ctx.save();ctx.globalAlpha=ca;ctx.fillStyle=AM;rr(85,535,210,54,22);ctx.fill();ctx.restore();
+    txt(L('SÜRE','TIME'),190,562,26,C.ink,{a:ca,w:800});txt('1',190,650,96,WH,{a:ca,sc:pop(t,12.41)});txt(L('AY','MONTH'),190,718,30,hexA(CR,0.85),{a:ca,w:700});}
+  const ia=sm(13.24,13.38,t);const n=Math.round(INT*sm(13.24,14.1,t));
+  txt('≈ '+TLs(n),665,625,132,CO,{a:ia,sc:pop(t,14.1,0.45)});
+  txt(L('FAİZ','INTEREST'),665,728,34,CO,{a:sm(14.36,14.55,t),w:800});
+  pill(L('+ VERGİSİ AYRI','+ TAXES ON TOP'),540,850,AM,C.ink,{a:sm(15.0,15.15,t),size:38,sc:pop(t,15.0,0.4)});
+  txt(L('Örnek hesap: 30 gün, azami oranla; vergiler (KKDF, BSMV) hariç.','Example: 30 days at the max rate; taxes excluded.'),540,1630,25,hexA(CR,0.62),{w:600,a:sm(11.6,12.0,t)});
+  txt(L('Gerçek tutar bankana ve ödeme gününe göre değişir.','Actual amount depends on your bank and payment date.'),540,1666,25,hexA(CR,0.62),{w:600,a:sm(11.6,12.0,t)});
+  source(SRC_TCMB,sm(11.6,12.0,t));
+  let o={...POSE.think},eyes='open';
+  if(t>13.3){o=blend(o,{...POSE.stand,lean:-6,ua:20,fa:40,ua2:20,fa2:40},sm(13.3,13.55,t));eyes='wide';}
+  o=blend(o,POSE.sad,sm(15.0,15.4,t));if(t>15.3)eyes='tired';
+  sen({x:540,y:STAND_Y,...o,facing:1,eyes});
+  creditCard(900,1170,0.7,-0.12+0.04*Math.sin(t*2.4),1);
+  caption(L([[['16 bin liraya,',CO]],[['bir ayda yaklaşık...',WH]]],[[['On 16K,',CO]],[['in one month, about...',WH]]]),11.3,13.2,t,70);
+  caption(L([[['493 lira',CO],[' faiz.',WH]]],[[['493',CO],[' in interest.',WH]]]),13.2,14.95,t,82);
+  caption(L([[['Vergisi de ',WH],['ayrı.',AM]]],[[['Plus ',WH],['taxes.',AM]]]),14.95,15.85,t,78);
+}
+
+// ---------- SAHNE E: ASGARİ ORAN (15.95 – 19.6) ----------
+function minCard(x,l1,l2,val,col,a,hi,t,t0){if(a<=0)return;const y=610;card(x,y,310,260,{stroke:col,alpha:a*(0.6+0.4*hi)});
+  txt(l1,x,y-88,24,hexA(CR,0.8),{a,w:700});txt(l2,x,y-52,28,WH,{a,w:700});txt(val,x,y+36,96,col,{a:a*(0.6+0.4*hi),sc:pop(t,t0,0.4)});}
+function sMin(t){
+  room();
+  txt(L('ASGARİ ÖDEME ORANI','MINIMUM PAYMENT RATE'),540,425,34,hexA(CR,0.9),{w:700,a:sm(16.04,16.3,t)});
+  minCard(200,L('KART LİMİTİ','CARD LIMIT'),L("100 bin TL'ye kadar",'up to 100K'),pct(20,0),AM,sm(17.43,17.6,t),1,t,17.43);
+  minCard(540,L('KART LİMİTİ','CARD LIMIT'),L('100–200 bin TL','100K–200K'),pct(30,0),AM,sm(18.26,18.43,t),0.55,t,18.26);
+  minCard(880,L('KART LİMİTİ','CARD LIMIT'),L('200 bin TL üstü','over 200K'),pct(40,0),CO,sm(19.19,19.35,t),0.55,t,19.19);
+  txt(L('dönem borcunun en az bu kadarı','at least this share of the balance'),540,790,30,hexA(CR,0.85),{w:700,a:sm(17.6,17.9,t)});
+  pill(L('ÖRNEK: 20.000 × %20 = 4.000 TL','EXAMPLE: 20,000 × 20% = 4,000'),540,880,TE,C.ink,{a:sm(17.9,18.1,t),size:30});
+  source(L('Kaynak: BDDK kararı, 19 Kasım 2026','Source: banking regulator decision, Nov 19, 2026'),sm(16.3,16.7,t));
+  const o=blend({...POSE.think},{...POSE.point,ua:150,fa:150},sm(17.43,17.7,t)*(1-sm(19.3,19.5,t)));
+  sen({x:540,y:STAND_Y,...o,facing:t<18.2?-1:1,eyes:'open',look:-2});
+  caption(L([[['Asgari oran da',WH]],[['limitine',AM],[' bağlı:',WH]]],[[['The minimum depends',WH]],[['on your ',WH],['limit:',AM]]]),15.95,17.38,t,72);
+  caption(L([[['yüzde ',WH],['20, 30',AM],[' ya da ',WH],['40.',CO]]],[[['20, 30',AM],[' or ',WH],['40',CO],[' percent.',WH]]]),17.38,19.6,t,74);
+}
+
+// ---------- SAHNE F: SORU (19.7 – 24.0) ----------
+function optCard(x,y,num,l1,l2,col,a,hi,kind,t){if(a<=0)return;const sc=1+0.06*hi;
+  ctx.save();ctx.translate(x,y);ctx.scale(sc,sc);card(0,0,440,520,{stroke:col,alpha:a});
+  ctx.globalAlpha=a;ctx.fillStyle=col;glow(col,24+30*hi);ctx.beginPath();ctx.arc(0,-180,64,0,7);ctx.fill();noGlow();
+  ctx.fillStyle=C.ink;ctx.font='800 76px Inter';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(num,0,-176);
+  ctx.fillStyle=WH;ctx.font='800 46px Inter';ctx.fillText(l1,0,-60);ctx.fillStyle=col;ctx.font='800 40px Inter';ctx.fillText(l2,0,-4);
+  ctx.font='800 64px Inter';ctx.fillStyle=col;glow(col,18);ctx.fillText(kind==='all'?TLs(DEBT):TLs(MIN),0,105);noGlow();
+  ctx.font='700 28px Inter';ctx.fillStyle=hexA(CR,0.85);ctx.fillText(kind==='all'?L('faiz yok','no interest'):L('kalanına faiz','interest on the rest'),0,180);
+  ctx.restore();}
+function sChoice(t){
+  room();
+  const h1=Math.max(0,Math.sin(clamp((t-20.63)/0.6)*Math.PI)), h2=Math.max(0,Math.sin(clamp((t-21.55)/0.6)*Math.PI));
+  optCard(285,672,'1',L('HEPSİNİ','PAY IT'),L('ÖDERİM','ALL'),TE,sm(20.63,20.85,t),h1+0.3*(t>20.63&&t<21.5?1:0),'all',t);
+  optCard(795,672,'2',L('ASGARİYLE','JUST THE'),L('İDARE EDERİM','MINIMUM'),AM,sm(21.55,21.77,t),h2+0.3*(t>21.55&&t<22.8?1:0),'min',t);
+  let o={...POSE.think},facing=1;
+  if(t>20.55&&t<21.5)facing=-1;
+  o=blend(o,POSE.shrug,sm(19.85,20.05,t)*(1-sm(20.5,20.65,t)));
+  o=blend(o,{...POSE.point,ua:140,fa:140},sm(22.85,23.05,t));
+  const f=sen({x:540,y:STAND_Y,...o,facing,eyes:'open'});
+  const ya=sm(22.85,23.05,t);
+  pill(L('YORUMA YAZ: 1 mi 2 mi?','COMMENT: 1 or 2?'),540,1540,CO,WH,{a:ya,size:36,sc:pop(t,22.85,0.4)});
+  if(ya>0)bubble(f.head[0]+150,f.head[1]-60,'1 / 2 ?',ya*(0.85+0.15*Math.sin(t*6)));
+  caption(L([[['Sen ',WH],['hangisisin?',AM]]],[[['Which one ',WH],['are you?',AM]]]),19.7,20.58,t,80);
+  caption(L([[['1: ',TE],['Hepsini öderim.',WH]]],[[['1: ',TE],['I pay it all.',WH]]]),20.58,21.5,t,72);
+  caption(L([[['2: ',AM],['Asgariyle',WH]],[['idare ederim.',WH]]],[[['2: ',AM],['I get by on',WH]],[['the minimum.',WH]]]),21.5,22.8,t,72);
+  caption(L([[['Hadi, ',WH],['yoruma yaz.',CO]]],[[['Go on, ',WH],['comment below.',CO]]]),22.8,24.0,t,76);
+}
+
+// ---------- SAHNE G: TAKİP (24.1 – 27.5) ----------
+function sOutro(t){
+  room();
+  bigText(L('Takip et,','Follow,'),540,600,104,WH,sm(24.1,24.35,t));
+  bigText(L('yarın #6 geliyor.','#6 drops tomorrow.'),540,725,84,AM,sm(24.93,25.15,t));
+  pill(L('CEBİNDEKİ HESAP #6 · YARIN','POCKET MATH #6 · TOMORROW'),540,860,TE,C.ink,{a:sm(25.3,25.55,t),size:30,sc:pop(t,25.3,0.4)});
+  const p=(t-24.1);const o=blend({...POSE.stand},{...POSE.stand,ua:160+12*Math.sin(p*9),fa:150+20*Math.sin(p*9)},sm(24.2,24.5,t));
+  sen({x:540,y:STAND_Y,...o,facing:1,eyes:'open'});
+  ctx.save();ctx.globalAlpha=sm(24.5,24.9,t);ctx.textAlign='center';ctx.font='700 40px Inter';ctx.letterSpacing='6px';ctx.fillStyle=AM;ctx.fillText(HANDLE.toUpperCase(),W/2,1520);ctx.restore();
+}
+
+function scene(t){
+  if(t<3.3){sHook(t);}
+  else if(t<7.45){sLeft(t);cutIn(t,3.3);}
+  else if(t<11.25){sRate(t);cutIn(t,7.45);}
+  else if(t<15.9){sCalc(t);cutIn(t,11.25);}
+  else if(t<19.65){sMin(t);cutIn(t,15.9);}
+  else if(t<24.05){sChoice(t);cutIn(t,19.65);}
+  else {sOutro(t);cutIn(t,24.05);}
+  if(t<24.05)badge(5);
+}
+K.run(DURATION, scene);
+</script></body></html>
