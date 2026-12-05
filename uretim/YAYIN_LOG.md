@@ -13,6 +13,18 @@
 | 27.11.2026 21:27 (Chrome, görev) | Instagram @syntetic.tr | 03-taksit.mp4 | https://www.instagram.com/syntetic.tr/reel/DgQUj_dv8Ug/ |
 | 28.11.2026 18:26 (Chrome, görev) | Instagram @syntetic.tr | 08-fotograf-temiz.mp4 | https://www.instagram.com/syntetic.tr/reel/DgSkiDkvXDM/ |
 | 28.11.2026 21:25 (Chrome, görev) | Instagram @syntetic.tr | 09-maas-yetmiyor.mp4 | https://www.instagram.com/syntetic.tr/reel/DgS5EfcvXD8/ |
+| 29.11.2026 18:27 (Chrome, görev; yeni seri önceliği) | Instagram @syntetic.tr | 19-asgari-ucret-2027.mp4 | https://www.instagram.com/syntetic.tr/reel/DgVJco_Pmzm/ |
+| 29.11.2026 21:26 (Chrome, görev; yeni seri önceliği) | Instagram @syntetic.tr | 21-efsane-cuma-tuzagi.mp4 | https://www.instagram.com/syntetic.tr/reel/DgVeAPdPMwC/ |
+| 30.11.2026 12:27 (Chrome, görev) | Instagram @syntetic.tr | 13-oyuncak-yagmuru.mp4 | https://www.instagram.com/syntetic.tr/reel/DgXFFpwPWyL/ |
+| 30.11.2026 18:25 (Chrome, görev) | Instagram @syntetic.tr | 14-ucak-mi-araba-mi.mp4 | https://www.instagram.com/syntetic.tr/reel/DgXuHfmPvr_/ |
+| 30.11.2026 21:26 (Chrome, görev) | Instagram @syntetic.tr | 15-balik-mi-olta-mi.mp4 | https://www.instagram.com/syntetic.tr/reel/DgYCuPcPHZd/ |
+| 01.12.2026 12:26 (Chrome, görev) | Instagram @syntetic.tr | 16-kalabalik-ayni-yere-bakar.mp4 | https://www.instagram.com/syntetic.tr/reel/DgZp1wAPDDS/ |
+| 01.12.2026 18:26 (Chrome, görev) | Instagram @syntetic.tr | 17-logo-farki.mp4 | https://www.instagram.com/syntetic.tr/reel/DgaTBURPPJS/ |
+| 01.12.2026 21:27 (Chrome, görev) | Instagram @syntetic.tr | 18-esofmanli-adam.mp4 | https://www.instagram.com/syntetic.tr/reel/DgangcHPnTx/ |
+| 02.12.2026 12:27 (Chrome, görev) | Instagram @syntetic.tr | 07-gece-ikide-mutfak.mp4 | https://www.instagram.com/syntetic.tr/reel/DgcOp2BP5r8/ |
+| 02.12.2026 18:27 (Chrome, görev) | Instagram @syntetic.tr | 10-normal-dedigin-ne.mp4 | https://www.instagram.com/syntetic.tr/reel/Dgc3r13PXLQ/ |
+| 02.12.2026 21:55 (Chrome, görev; 21:30 slotu) | Instagram @syntetic.tr | 11-sebepsiz-sarilmak.mp4 | https://www.instagram.com/syntetic.tr/reel/DgdPrq-P1OE/ |
+| 03.12.2026 12:27 (Chrome, görev; 12:30 slotu, takvimde atlanan 12) | Instagram @syntetic.tr | 12-metroda-siradan.mp4 | https://www.instagram.com/syntetic.tr/reel/DgezcZWvxxG/ |
 | 28.11.2026 12:30 (planlı, Studio/Chrome) | YouTube Syntetic | 06-evde-surat.mp4 | https://youtube.com/shorts/oq9Dh8IYT2w |
 | 28.11.2026 18:30 (planlı, Studio/Chrome) | YouTube Syntetic | 04-annenin-aramalari.mp4 | https://youtube.com/shorts/En2cugfIbXA |
 | 28.11.2026 21:30 (planlı, Studio/Chrome) | YouTube Syntetic | 03-taksit.mp4 | https://youtube.com/shorts/XpCXn4aU8jc |
