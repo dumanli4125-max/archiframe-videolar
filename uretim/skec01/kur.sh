@@ -3,7 +3,7 @@
 # Kullanım: bash uretim/skec01/kur.sh <ham.mp4> [çıktı.mp4]
 set -euo pipefail
 H=$(cd "$(dirname "$0")" && pwd); KOK=$(cd "$H/../.." && pwd)
-HAM=$(realpath "$1"); CIKTI=$(realpath -m "${2:-$KOK/videolar/santiye/01-sen-projede-ciz.mp4}")
+HAM=$(realpath "$1"); CIKTI=$(realpath -m "${2:-$KOK/videolar/santiye/00-deneme-cemal-usta.mp4}")
 T=$(mktemp -d); cd "$T"
 node "$H/katmanlar.js"                      # banner/title/cap1-4.png (1080x1920, saydam)
 bash "$KOK/uretim/kit/loudnorm.sh" "$HAM" a.m4a
