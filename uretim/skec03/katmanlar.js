@@ -11,7 +11,7 @@ const css = `html,body{margin:0;background:transparent;width:1080px;height:1920p
 .handle{font-weight:800;font-size:34px;color:#fff;-webkit-text-stroke:7px rgba(0,0,0,.85);paint-order:stroke fill}`;
 const L = {
  banner:`<div class="c" style="top:64px"><div class="band">ŞANTİYE HALLERİ <b>•</b> BÖLÜM 1</div></div><div class="c handle" style="top:1508px">@syntetic.tr</div>`,
- title:`<div class="c title" style="top:1150px">ÖNCE SIKLAŞTIR,<br><span class="y">SONRA DÖK!</span></div>`,
+ title:`<div class="c title" style="top:186px">ÖNCE SIKLAŞTIR,<br><span class="y">SONRA DÖK!</span></div>`,
  cap1:`<div class="c cap" style="top:1330px">Hocam, <span class="y">beton yolda.</span></div>`,
  cap2:`<div class="c cap" style="top:1330px">Demire bir bakın.</div>`,
  cap3:`<div class="c cap" style="top:1330px">Etriyeler <span class="y">seyrek</span> şefim.</div>`,
