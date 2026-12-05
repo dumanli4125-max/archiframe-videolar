@@ -1,4 +1,4 @@
-# ŞANTİYE HALLERİ • "Beton Günü" (uzun bölüm, ≈1:45) — TASLAK, onay bekliyor
+# ŞANTİYE HALLERİ • Bölüm 2 "Beton Günü" (uzun bölüm, 1:38) — ÜRETİLDİ, kullanıcı izleyecek
 
 Kullanıcı istekleri (05.12.2026): süre 1.5–2 dk; baş roller kontrol görevlisi + şantiye şefi; ustalar figüran;
 hitap "hocam" / "şefim" ("kontrol bey" denmez); konu zorlama olmasın; **ortam gerçekçi olsun**.
@@ -20,4 +20,16 @@ Kontrol: ~50, ince, gözlüklü, beyaz baret, gömlek üstüne reflektörlü yel
 | 6 | Kiriş başı | Kontrol tekrar ölçer, tutanağı imzalar | Kontrol: "On santim. Paspayı da tamam. Dökebilirsin şefim." — Şef: "Sağ olun hocam." |
 | 7 | Döküm | Pompa hortumundan beton akar, vibratör, mastar; ustalar çalışır | Kontrol: "Yarın perde demirine bakacağım." — Şef: "Yarın da mı hocam..." |
 
-Ekran yazıları kurguda: üst bant "ŞANTİYE HALLERİ • BÖLÜM 1", replik altyazıları, finalde başlık "ÖNCE SIKLAŞTIR, SONRA DÖK!".
+Ekran yazıları kurguda (`kurgu.json`): üst bant "ŞANTİYE HALLERİ • BÖLÜM 2", açılışta "BETON GÜNÜ", ŞEF/KONTROL etiketli replik altyazıları, finalde soru "Sizin şantiyede son sözü kim söyler?".
+
+## Üretim notları (05.12.2026)
+- Çıktı: `videolar/santiye/02-beton-gunu.mp4` (1080x1920, 97.6 sn, -14 LUFS). Kurgu: `python3 uretim/skec04/kur.py <ham-klip-klasörü>`
+  (ham klipler s1.mp4…s7.mp4, 768x1344, 15 sn; depoda değil, Canva hesabında: s1 VAHc5H80UOQ, s2 VAHc45Opszk, s3 VAHc4_7agps,
+  s4 VAHc49amuxI, s5 VAHc4x-zWZc, s6 VAHc4wzZaLQ, s7 VAHc5Gt5CI8).
+- Karakter sürekliliği: sahne 2'den alınan `ref/ikili.jpg` (iki baş rol aynı karede) sahne 3–7'de, `ref/sef.jpg` sahne 1'de referans verildi.
+- Kurguda değişen replikler: sahne 1'de "günaydın" yazılmadı; sahne 2'de iki "günaydın" da kesildi (ses "günyadan" gibi çıktı),
+  kontrolün cümlesi "Önce bakalım." olarak kaldı. Diğer replikler yazıya dökülüp kelime kelime doğrulandı.
+- Altyazı bitişleri plan değişimlerine hizalı (scene-detect ile bulunan kesme anları).
+- Bilinen kusurlar: şerit metre/eldiven üzerindeki yazılar anlamsız; kontrolün sakalı sahneden sahneye biraz değişiyor;
+  sahne 1'de ustalar çay içerken baretli, kalkarken tekrar baret takıyor; sahne 7'de figüranlar turuncu yelek + beyaz baretli.
+- Sıradaki bölüm fikirleri: Hakediş, İş programı (`uretim/skec03/senaryo.md`).

@@ -1,0 +1,53 @@
+{
+  "cikti": "santiye/02-beton-gunu.mp4",
+  "bant": "ŞANTİYE HALLERİ *•* BÖLÜM 2",
+  "handle": "@syntetic.tr",
+  "capTop": 1270,
+  "acilis": { "top": 190, "baslik": "BETON *GÜNÜ*", "alt": "Mikser kapıda, demir eksik", "t0": 0.0, "t1": 3.0 },
+  "kapanis": { "top": 1130, "baslik": "Sizin şantiyede|*son sözü*|kim söyler?", "alt": "Yoruma yaz", "sure": 2.9 },
+  "sahneler": [
+    { "dosya": "s1.mp4", "bas": 0.5, "son": 15.0, "altyazi": [
+      { "kim": "S", "metin": "Alo, *santral?*", "t0": 1.8, "t1": 3.2 },
+      { "kim": "S", "metin": "Bugün|*döşeme betonu* var.", "t0": 3.5, "t1": 5.2 },
+      { "kim": "S", "metin": "İlk mikser|*dokuzda* burada olsun.", "t0": 5.35, "t1": 7.2 },
+      { "kim": "S", "metin": "*Ustalar!*", "t0": 9.1, "t1": 10.2 },
+      { "kim": "S", "metin": "*Dokuzda* beton var.", "t0": 10.5, "t1": 11.74 }
+    ] },
+    { "dosya": "s2.mp4", "bas": 1.95, "son": 5.87, "altyazi": [
+      { "kim": "S", "metin": "Pompa kuruldu,|*beton yolda.*", "t0": 2.1, "t1": 4.1 },
+      { "kim": "S", "metin": "*Demire* bir bakın.", "t0": 4.3, "t1": 5.8 }
+    ] },
+    { "dosya": "s2.mp4", "bas": 7.2, "son": 13.6, "altyazi": [
+      { "kim": "K", "metin": "*Önce* bakalım.", "t0": 7.4, "t1": 8.9 }
+    ] },
+    { "dosya": "s3.mp4", "bas": 0.3, "son": 15.0, "altyazi": [
+      { "kim": "K", "metin": "Kiriş etriyeleri|*seyrek* şefim.", "t0": 1.2, "t1": 3.5 },
+      { "kim": "K", "metin": "Kolon dibinde|*on santim* olacak,", "t0": 4.0, "t1": 6.15 },
+      { "kim": "K", "metin": "burası *yirmi.*", "t0": 6.2, "t1": 7.2 },
+      { "kim": "S", "metin": "Usta gözü hocam,|*şaşmaz.*", "t0": 8.9, "t1": 10.78 },
+      { "kim": "K", "metin": "*Metre* de şaşmaz.", "t0": 12.7, "t1": 14.6 }
+    ] },
+    { "dosya": "s4.mp4", "bas": 0.8, "son": 14.2, "altyazi": [
+      { "kim": "S", "metin": "Usta sıklaştırır hocam,|*biz dökelim.*", "t0": 1.7, "t1": 4.1 },
+      { "kim": "S", "metin": "Mikser *kapıda.*", "t0": 4.2, "t1": 5.65 },
+      { "kim": "K", "metin": "Önce *sıklaştır,*|sonra dök.", "t0": 8.2, "t1": 10.6 },
+      { "kim": "K", "metin": "Bu haliyle|*imzalamam.*", "t0": 10.75, "t1": 12.36 }
+    ] },
+    { "dosya": "s5.mp4", "bas": 0.0, "son": 15.0, "altyazi": [
+      { "kim": "S", "metin": "*Ustalar!*", "t0": 0.25, "t1": 1.3 },
+      { "kim": "S", "metin": "Kiriş başlarına|*etriye* atılacak.", "t0": 1.5, "t1": 3.55 },
+      { "kim": "S", "metin": "*Yarım saat!*", "t0": 3.6, "t1": 5.0 },
+      { "kim": "S", "metin": "Abi, mikseri|*yarım saat* tut.", "t0": 9.5, "t1": 11.6 }
+    ] },
+    { "dosya": "s6.mp4", "bas": 0.3, "son": 15.0, "altyazi": [
+      { "kim": "K", "metin": "*On santim.*", "t0": 1.0, "t1": 2.6 },
+      { "kim": "K", "metin": "Paspayı da *tamam.*", "t0": 4.4, "t1": 5.86 },
+      { "kim": "K", "metin": "*Dökebilirsin* şefim.", "t0": 7.2, "t1": 8.9 },
+      { "kim": "S", "metin": "Sağ olun hocam.", "t0": 9.9, "t1": 11.4 }
+    ] },
+    { "dosya": "s7.mp4", "bas": 0.0, "son": 15.0, "altyazi": [
+      { "kim": "K", "metin": "Yarın *perde demirine*|bakacağım.", "t0": 5.2, "t1": 7.6 },
+      { "kim": "S", "metin": "Yarın da mı|*hocam...*", "t0": 10.5, "t1": 12.0 }
+    ] }
+  ]
+}

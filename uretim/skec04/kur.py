@@ -27,7 +27,7 @@ for j, (f, a, b) in enumerate(katman):
 fc.append(f"{cur}format=yuv420p[v]")
 ara = os.path.join(T, 'ara.mp4')
 run(['ffmpeg', '-v', 'error', '-y', *ins, '-filter_complex', ';'.join(fc), '-map', '[v]', '-map', '[ac]', '-r', '24',
-     '-c:v', 'libx264', '-preset', 'slow', '-crf', '21', '-c:a', 'aac', '-b:a', '192k', ara])
+     '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-c:a', 'aac', '-b:a', '192k', ara])
 run(['bash', os.path.join(KOK, 'uretim', 'kit', 'loudnorm.sh'), ara, os.path.join(T, 'a.m4a')])
 os.makedirs(os.path.dirname(CIKTI), exist_ok=True)
 run(['ffmpeg', '-v', 'error', '-y', '-i', ara, '-i', os.path.join(T, 'a.m4a'), '-map', '0:v', '-map', '1:a', '-c', 'copy', '-movflags', '+faststart', CIKTI])
