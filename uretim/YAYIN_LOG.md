@@ -25,6 +25,7 @@
 | 02.12.2026 18:27 (Chrome, görev) | Instagram @syntetic.tr | 10-normal-dedigin-ne.mp4 | https://www.instagram.com/syntetic.tr/reel/Dgc3r13PXLQ/ |
 | 02.12.2026 21:55 (Chrome, görev; 21:30 slotu) | Instagram @syntetic.tr | 11-sebepsiz-sarilmak.mp4 | https://www.instagram.com/syntetic.tr/reel/DgdPrq-P1OE/ |
 | 03.12.2026 12:27 (Chrome, görev; 12:30 slotu, takvimde atlanan 12) | Instagram @syntetic.tr | 12-metroda-siradan.mp4 | https://www.instagram.com/syntetic.tr/reel/DgezcZWvxxG/ |
+| 05.12.2026 15:10 (Chrome, ana oturum; kaçan 12:30 slotu) | Instagram @syntetic.tr | 22-kira-zammi-siniri.mp4 | https://www.instagram.com/syntetic.tr/reel/DgkPzNevhWu/ |
 | 28.11.2026 12:30 (planlı, Studio/Chrome) | YouTube Syntetic | 06-evde-surat.mp4 | https://youtube.com/shorts/oq9Dh8IYT2w |
 | 28.11.2026 18:30 (planlı, Studio/Chrome) | YouTube Syntetic | 04-annenin-aramalari.mp4 | https://youtube.com/shorts/En2cugfIbXA |
 | 28.11.2026 21:30 (planlı, Studio/Chrome) | YouTube Syntetic | 03-taksit.mp4 | https://youtube.com/shorts/XpCXn4aU8jc |
