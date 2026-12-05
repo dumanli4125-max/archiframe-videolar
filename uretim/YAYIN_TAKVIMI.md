@@ -48,7 +48,7 @@ Stok kuralı: her an en az 7 günlük (21 TR + 21 EN) hazır video. Günlük ür
 | 22 | CEBİNDEKİ HESAP #3 | Kira zammı sınırı (Aralık %31,13) | ✅ |
 | 23 | CEBİNDEKİ HESAP #4 | Kasım enflasyonu %30,08 açıklandı | 🎬 |
 | 24 | SEN DE Mİ? #1 | Asgari ücret masası (açıklama günü) | ⏳ |
-| 25 | DİKKAT TESTİ #3 | Kalabalıkta SEN'i bul | ⏳ |
+| 25 | DİKKAT TESTİ #3 | Kalabalıkta SEN'i bul | ✅ |
 | 26 | CEBİNDEKİ HESAP #5 | Kredi kartı asgarisi | ✅ |
 
 Hafta 2 ve sonrası: haftalık planlama turu her pazar buraya ekler.
