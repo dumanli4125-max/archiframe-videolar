@@ -3,51 +3,50 @@
   "bant": "ŞANTİYE HALLERİ *•* BÖLÜM 2",
   "handle": "@syntetic.tr",
   "capTop": 1270,
-  "acilis": { "top": 190, "baslik": "BETON *GÜNÜ*", "alt": "Mikser kapıda, demir eksik", "t0": 0.0, "t1": 3.0 },
+  "acilis": { "top": 190, "baslik": "BETON *GÜNÜ*", "alt": "Demir teslim alınmadan beton yok", "t0": 0.0, "t1": 3.0 },
   "kapanis": { "top": 1130, "baslik": "Sizin şantiyede|*son sözü*|kim söyler?", "alt": "Yoruma yaz", "sure": 2.9 },
   "sahneler": [
-    { "dosya": "s1.mp4", "bas": 0.5, "son": 15.0, "altyazi": [
-      { "kim": "S", "metin": "Alo, *santral?*", "t0": 1.8, "t1": 3.2 },
-      { "kim": "S", "metin": "Bugün|*döşeme betonu* var.", "t0": 3.5, "t1": 5.2 },
-      { "kim": "S", "metin": "İlk mikser|*dokuzda* burada olsun.", "t0": 5.35, "t1": 7.2 },
-      { "kim": "S", "metin": "*Ustalar!*", "t0": 9.1, "t1": 10.2 },
-      { "kim": "S", "metin": "*Dokuzda* beton var.", "t0": 10.5, "t1": 11.74 }
+    { "dosya": "s1.mp4", "bas": 0.0, "son": 15.0, "altyazi": [] },
+    { "dosya": "s2.mp4", "bas": 0.3, "son": 13.6, "altyazi": [
+      { "kim": "S", "metin": "Kemal Bey, *hoş geldiniz.*", "t0": 0.63, "t1": 2.1 },
+      { "kim": "S", "metin": "Pompa kuruldu,|*laboratuvara* haber verdim.", "t0": 2.57, "t1": 4.9 },
+      { "kim": "S", "metin": "Siz demiri teslim almadan|*beton siparişi* vermiyorum.", "t0": 5.26, "t1": 8.2 },
+      { "kim": "K", "metin": "*İyi etmişsin* şefim.", "t0": 8.97, "t1": 10.1 },
+      { "kim": "K", "metin": "Önce *demire* bir bakalım.", "t0": 10.25, "t1": 11.6 }
     ] },
-    { "dosya": "s2.mp4", "bas": 1.95, "son": 5.87, "altyazi": [
-      { "kim": "S", "metin": "Pompa kuruldu,|*beton yolda.*", "t0": 2.1, "t1": 4.1 },
-      { "kim": "S", "metin": "*Demire* bir bakın.", "t0": 4.3, "t1": 5.8 }
+    { "dosya": "s3.mp4", "bas": 0.4, "son": 14.0, "altyazi": [
+      { "kim": "K", "metin": "Kiriş etriyeleri|*seyrek* şefim.", "t0": 0.94, "t1": 2.8 },
+      { "kim": "K", "metin": "Kolon dibinde *on santim*|olacak, burası *yirmi.*", "t0": 3.84, "t1": 6.8 },
+      { "kim": "S", "metin": "Usta gözü Kemal Bey,|*şaşmaz.*", "t0": 8.14, "t1": 10.15 },
+      { "kim": "K", "metin": "*Metre* de şaşmaz.", "t0": 11.54, "t1": 13.2 }
     ] },
-    { "dosya": "s2.mp4", "bas": 7.2, "son": 13.6, "altyazi": [
-      { "kim": "K", "metin": "*Önce* bakalım.", "t0": 7.4, "t1": 8.9 }
+    { "dosya": "s4.mp4", "bas": 0.3, "son": 13.6, "altyazi": [
+      { "kim": "S", "metin": "Kemal Bey,|*santral sıra veriyor.*", "t0": 0.8, "t1": 2.6 },
+      { "kim": "S", "metin": "Geç kalırsak|*öğleden sonraya* atarlar.", "t0": 2.69, "t1": 4.75 },
+      { "kim": "S", "metin": "Böyle *teslim alsanız?*", "t0": 4.9, "t1": 6.3 },
+      { "kim": "K", "metin": "*Olmaz* şefim.", "t0": 6.89, "t1": 7.9 },
+      { "kim": "K", "metin": "Önce *etriye,*|sonra beton.", "t0": 8.07, "t1": 9.95 },
+      { "kim": "K", "metin": "Böyle *imza atmam.*", "t0": 10.05, "t1": 11.15 }
     ] },
-    { "dosya": "s3.mp4", "bas": 0.3, "son": 15.0, "altyazi": [
-      { "kim": "K", "metin": "Kiriş etriyeleri|*seyrek* şefim.", "t0": 1.2, "t1": 3.5 },
-      { "kim": "K", "metin": "Kolon dibinde|*on santim* olacak,", "t0": 4.0, "t1": 6.15 },
-      { "kim": "K", "metin": "burası *yirmi.*", "t0": 6.2, "t1": 7.2 },
-      { "kim": "S", "metin": "Usta gözü hocam,|*şaşmaz.*", "t0": 8.9, "t1": 10.78 },
-      { "kim": "K", "metin": "*Metre* de şaşmaz.", "t0": 12.7, "t1": 14.6 }
+    { "dosya": "s5.mp4", "bas": 0.0, "son": 14.5, "altyazi": [
+      { "kim": "S", "metin": "*Ustalar,* buraya!", "t0": 0.22, "t1": 1.9 },
+      { "kim": "S", "metin": "Kiriş başlarına|*etriye* ekliyoruz.", "t0": 2.44, "t1": 4.3 },
+      { "kim": "S", "metin": "*Yarım saatte* bitsin!", "t0": 4.35, "t1": 5.8 },
+      { "kim": "S", "metin": "Abi, *yarım saat* sonra|arıyorum.", "t0": 7.12, "t1": 9.2 },
+      { "kim": "S", "metin": "Aracı *hazır tut.*", "t0": 9.59, "t1": 10.9 }
     ] },
-    { "dosya": "s4.mp4", "bas": 0.8, "son": 14.2, "altyazi": [
-      { "kim": "S", "metin": "Usta sıklaştırır hocam,|*biz dökelim.*", "t0": 1.7, "t1": 4.1 },
-      { "kim": "S", "metin": "Mikser *kapıda.*", "t0": 4.2, "t1": 5.65 },
-      { "kim": "K", "metin": "Önce *sıklaştır,*|sonra dök.", "t0": 8.2, "t1": 10.6 },
-      { "kim": "K", "metin": "Bu haliyle|*imzalamam.*", "t0": 10.75, "t1": 12.36 }
-    ] },
-    { "dosya": "s5.mp4", "bas": 0.0, "son": 15.0, "altyazi": [
-      { "kim": "S", "metin": "*Ustalar!*", "t0": 0.25, "t1": 1.3 },
-      { "kim": "S", "metin": "Kiriş başlarına|*etriye* atılacak.", "t0": 1.5, "t1": 3.55 },
-      { "kim": "S", "metin": "*Yarım saat!*", "t0": 3.6, "t1": 5.0 },
-      { "kim": "S", "metin": "Abi, mikseri|*yarım saat* tut.", "t0": 9.5, "t1": 11.6 }
-    ] },
-    { "dosya": "s6.mp4", "bas": 0.3, "son": 15.0, "altyazi": [
-      { "kim": "K", "metin": "*On santim.*", "t0": 1.0, "t1": 2.6 },
-      { "kim": "K", "metin": "Paspayı da *tamam.*", "t0": 4.4, "t1": 5.86 },
-      { "kim": "K", "metin": "*Dökebilirsin* şefim.", "t0": 7.2, "t1": 8.9 },
-      { "kim": "S", "metin": "Sağ olun hocam.", "t0": 9.9, "t1": 11.4 }
+    { "dosya": "s6.mp4", "bas": 0.9, "son": 14.6, "altyazi": [
+      { "kim": "K", "metin": "Hah, *şimdi oldu.*", "t0": 1.7, "t1": 2.85 },
+      { "kim": "K", "metin": "*On santim.*", "t0": 2.9, "t1": 3.7 },
+      { "kim": "K", "metin": "Paspayı da *tamam.*", "t0": 3.82, "t1": 4.95 },
+      { "kim": "K", "metin": "*Teslim aldım* şefim.", "t0": 5.8, "t1": 6.9 },
+      { "kim": "K", "metin": "Ver *siparişi.*", "t0": 7.0, "t1": 8.0 },
+      { "kim": "S", "metin": "Sağ olun *Kemal Bey.*", "t0": 8.41, "t1": 9.7 },
+      { "kim": "S", "metin": "Alo santral,|*gönder betonu!*", "t0": 10.06, "t1": 11.7 }
     ] },
     { "dosya": "s7.mp4", "bas": 0.0, "son": 15.0, "altyazi": [
-      { "kim": "K", "metin": "Yarın *perde demirine*|bakacağım.", "t0": 5.2, "t1": 7.6 },
-      { "kim": "S", "metin": "Yarın da mı|*hocam...*", "t0": 10.5, "t1": 12.0 }
+      { "kim": "K", "metin": "Yarın *perde demirine*|bakacağım, haberin olsun.", "t0": 4.69, "t1": 7.4 },
+      { "kim": "S", "metin": "Yarın da mı|*Kemal Bey ya...*", "t0": 9.97, "t1": 11.65 }
     ] }
   ]
 }
