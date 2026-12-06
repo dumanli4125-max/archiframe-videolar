@@ -1,4 +1,4 @@
-# ŞANTİYE HALLERİ • Bölüm 2 "Beton Günü" (uzun bölüm, 1:38) — ÜRETİLDİ, kullanıcı izleyecek
+# ŞANTİYE HALLERİ • Bölüm 2 "Beton Günü" (uzun bölüm, 1:38) — v3 ÜRETİLDİ (06.12.2026), kullanıcı izleyecek
 
 Kullanıcı istekleri (05.12.2026): süre 1.5–2 dk; baş roller kontrol görevlisi + şantiye şefi; ustalar figüran;
 hitap "hocam" / "şefim" ("kontrol bey" denmez); konu zorlama olmasın; **ortam gerçekçi olsun**.
@@ -49,7 +49,7 @@ Ekran yazıları kurguda (`kurgu.json`): üst bant "ŞANTİYE HALLERİ • BÖL�
   6. Kontrol: "Hah, şimdi oldu. On santim. Paspayı da tamam." / "Dök şefim, hayırlı olsun." — Şef: "Sağ olun Kemal Bey."
   7. Kontrol: "Yarın perde demirine bakacağım, haberin olsun." — Şef: "Yarın da mı Kemal Bey ya..."
 
-## v3 (05.12.2026) — kullanıcının eklediği iki usul kuralı ile, ÜRETİMDE
+## v3 (05.12.2026) — kullanıcının eklediği iki usul kuralı ile, ÜRETİLDİ
 Kullanıcı: "Laboratuvara da haber verdiğini kontrolde belirtsin" + "Demir teslim alınmadan beton siparişi vermeyeceğini belirtsin" (söyleyen: şef).
 Hikâye değişti: beton sabah sipariş EDİLMİYOR; şef santrale "araçları hazır tutun" der, Kemal Bey demiri teslim alınca siparişi verir.
 "Mikser kapıda" baskısı kalktı, yerine "santral sıra veriyor, öğleden sonraya atarlar" geldi.
@@ -61,3 +61,17 @@ Hikâye değişti: beton sabah sipariş EDİLMİYOR; şef santrale "araçları h
 6. Kemal Bey: "Hah, şimdi oldu. On santim. Paspayı da tamam." / "Teslim aldım şefim. Ver siparişi." — Şef: "Sağ olun Kemal Bey. Alo santral, gönder betonu!"
 7. Kemal Bey: "Yarın perde demirine bakacağım, haberin olsun." — Şef: "Yarın da mı Kemal Bey ya..."
 Not: v2 sahne 2 (VAHc5ccWRT4, "beton yolda" diyor) v3 ile çeliştiği için kullanılmayacak.
+
+## v3 üretim notları (06.12.2026)
+- Kullanıcı (05.12): "Şef te beyaz baret taksın" → **şef de beyaz baretli** (ustalar sarı). Sahne 2–5 mavi baretle üretilmişti; `baret.py` ile görüntüde
+  beyaza çevrildi. Sahne 1, 6, 7 beyaz baretli referansla (`ref/ikili_beyaz.jpg`, `ref/sef_beyaz.jpg`; Canva MAHc5hQdKcY, MAHc5tKWvZE) doğrudan üretildi.
+- Hitap: şef → "Kemal Bey", kontrol → "şefim". "Hocam" ve "kontrol bey" yok.
+- Ham klipler: s1 VAHc8f53jRw, s2 VAHc5QTa3Nc, s3 VAHc5I1hAJs, s4 VAHc5oKXmQs, s5 VAHc5ihlGdg, s6 VAHc8OUVKDw, s7 VAHc8JHJd7M.
+- **Ses dublaj:** klibin kendi konuşması ayrılıp atılır (`ayir.py`), şantiye ortam sesi kalır; replikler sabit iki sesle okunur
+  (Kemal Bey: Cartesia "Emre", şef: Cartesia "Aykut" `91e91d74-8eb4-43cd-97d3-7466c21db00d`, sonic-3.5, speed 1) ve klipteki dudak
+  aralıklarına oturtulur (`plan.py` → `seslendirme/plan_sN.json`, `dublaj.py`). Parça sayısı tutmazsa `KLIP=a-b,c-d,...` ile elle verilir.
+- Ders: şefin ses dosyaları ~20 dB kısık geliyor; sessizlik kırpma eşiği mutlak dB olunca kelime sonları ("vermiyorum", "atarlar") kırpıldı.
+  `dublaj.py` artık her dosyayı önce tepe seviyesine getiriyor. Bitmiş bölümün sesi her seferinde yazıya dökülüp kontrol edilmeli (`kontrol/02-ses.mp3`).
+- Bilinen kusurlar: dudak eşleşmesi dublaj olduğu için birebir değil (4. sahnede şefin repliği dudaklardan ~0,3 sn uzun);
+  sahne 2–5'te baret sonradan boyandığı için çok yakından bakılınca kenarında ince gri geçiş olabilir.
+- Kurgu: `python3 uretim/skec04/kur.py <dublajlı klip klasörü>` → `videolar/santiye/02-beton-gunu.mp4` (98 sn, -14 LUFS). Yayınlanmadı.
