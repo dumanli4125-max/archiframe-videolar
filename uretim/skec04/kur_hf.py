@@ -21,7 +21,20 @@ for i, s in enumerate(K['sahneler']):
     fc.append(f"[{i}:a]atrim={s['bas']}:{s['son']},asetpts=PTS-STARTPTS,aresample=48000,afade=in:st=0:d=0.06,afade=out:st={d-0.08:.3f}:d=0.08[a{i}]")
     vs.append(f"[v{i}]"); as_.append(f"[a{i}]"); t += d
 N = len(K['sahneler']); TOPLAM = t
-fc.append(f"{''.join(vs)}concat=n={N}:v=1:a=0,format=yuv420p[v]"); fc.append(f"{''.join(as_)}concat=n={N}:v=0:a=1[a]")
+fc.append(f"{''.join(vs)}concat=n={N}:v=1:a=0,format=yuv420p[v]"); fc.append(f"{''.join(as_)}concat=n={N}:v=0:a=1[ak]")
+# espri/geçiş efektleri: sahnede "efekt": [{"t": klip-saniyesi, "tur": "ding|ping|whoosh|thud|tick|click|clang", "g": kazanç}]
+sys.path.insert(0, os.path.join(KOK, 'uretim', 'kit')); import numpy as np, wave; from audio_kit import Mix, SR
+m = Mix(D=TOPLAM + 0.5); t = 0.0; m.whoosh(0.05, 0.45, 0.10)
+if K.get('acilis'): m.thud(K['acilis']['t0'] + 0.15, gain=0.16)
+if K.get('kapanis'): m.whoosh(TOPLAM - K['kapanis']['sure'], 0.5, 0.10); m.ding(TOPLAM - K['kapanis']['sure'] + 0.95, 0.07)
+for s in K['sahneler']:
+    for e in s.get('efekt', []):
+        g = {} if 'g' not in e else {'gain': e['g']}
+        getattr(m, e['tur'])(t + e['t'] - s['bas'], **g)
+    t += s['son'] - s['bas']
+w = wave.open(os.path.join(P, 'efekt.wav'), 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+w.writeframes((np.clip(m.sfx, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
+ins += ['-i', os.path.join(P, 'efekt.wav')]; fc.append(f"[ak][{N}:a]amix=inputs=2:normalize=0:duration=first[a]")
 run(['ffmpeg', '-v', 'error', '-y', *ins, '-filter_complex', ';'.join(fc), '-map', '[v]', '-map', '[a]', '-r', '24',
      '-c:v', 'libx264', '-preset', 'medium', '-crf', '14', '-g', '24', '-c:a', 'aac', '-b:a', '192k', os.path.join(P, 'taban.mp4')])
 
