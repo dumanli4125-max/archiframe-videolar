@@ -6,7 +6,14 @@
   "acilis": { "top": 190, "baslik": "BETON *GÜNÜ*", "alt": "Demir teslim alınmadan beton yok", "t0": 0.0, "t1": 3.0 },
   "kapanis": { "top": 1130, "baslik": "Sizin şantiyede|*son sözü*|kim söyler?", "alt": "Yoruma yaz", "sure": 2.9 },
   "sahneler": [
-    { "dosya": "s1.mp4", "bas": 0.0, "son": 15.0, "altyazi": [] },
+    { "dosya": "s1.mp4", "bas": 0.0, "son": 14.6, "altyazi": [
+      { "kim": "S", "metin": "Alo, *santral mı?*", "t0": 0.24, "t1": 1.9 },
+      { "kim": "S", "metin": "Bugün|*döşeme betonumuz* var,", "t0": 2.35, "t1": 3.88 },
+      { "kim": "S", "metin": "araçları *hazır tutun.*", "t0": 3.9, "t1": 5.2 },
+      { "kim": "S", "metin": "Siparişi *kontrolden sonra*|vereceğim.", "t0": 5.49, "t1": 7.7 },
+      { "kim": "S", "metin": "Hadi ustalar,|*çaylar bitsin!*", "t0": 9.25, "t1": 11.0 },
+      { "kim": "S", "metin": "*Kemal Bey* geliyor.", "t0": 11.31, "t1": 12.5 }
+    ] },
     { "dosya": "s2.mp4", "bas": 0.3, "son": 13.6, "altyazi": [
       { "kim": "S", "metin": "Kemal Bey, *hoş geldiniz.*", "t0": 0.63, "t1": 2.1 },
       { "kim": "S", "metin": "Pompa kuruldu,|*laboratuvara* haber verdim.", "t0": 2.57, "t1": 4.9 },
