@@ -1,0 +1,15 @@
+{
+  "cikti": "santiye/deneme-yeni-kemal-bey.mp4",
+  "bant": "ŞANTİYE HALLERİ *•* BÖLÜM 2",
+  "handle": "@syntetic.tr",
+  "capTop": 1270,
+  "acilis": { "top": 190, "baslik": "BETON *GÜNÜ*", "alt": "Deneme sahnesi", "t0": 0.0, "t1": 1.7 },
+  "sahneler": [
+    { "dosya": "t3.mp4", "bas": 0.0, "son": 14.2, "altyazi": [
+      { "kim": "K", "metin": "Kiriş etriyeleri|*seyrek* şefim.", "t0": 1.86, "t1": 3.6 },
+      { "kim": "K", "metin": "Kolon dibinde *on santim*|olacak, burası *yirmi.*", "t0": 3.75, "t1": 6.7 },
+      { "kim": "S", "metin": "Usta gözü Kemal Bey,|*şaşmaz.*", "t0": 8.24, "t1": 10.3 },
+      { "kim": "K", "metin": "*Metre* de şaşmaz.", "t0": 11.94, "t1": 13.6 }
+    ] }
+  ]
+}

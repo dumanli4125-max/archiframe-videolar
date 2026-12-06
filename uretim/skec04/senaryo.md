@@ -75,3 +75,15 @@ Not: v2 sahne 2 (VAHc5ccWRT4, "beton yolda" diyor) v3 ile çeliştiği için kul
 - Bilinen kusurlar: dudak eşleşmesi dublaj olduğu için birebir değil (4. sahnede şefin repliği dudaklardan ~0,3 sn uzun);
   sahne 2–5'te baret sonradan boyandığı için çok yakından bakılınca kenarında ince gri geçiş olabilir.
 - Kurgu: `python3 uretim/skec04/kur.py <dublajlı klip klasörü>` → `videolar/santiye/02-beton-gunu.mp4` (98 sn, -14 LUFS). Yayınlanmadı.
+
+## Yeni Kemal Bey + HyperFrames denemesi (06.12.2026)
+
+- Kullanıcı kararı: görünüm gerçekçi kalır (karikatür yok), kontrol görevlisi kullanıcının verdiği fotoğraftaki kişiye benzer.
+  Referans: iki panelli görsel (sol = fotoğraf, sağ = beyaz baretli şef), Canva varlığı `MAHc8i6IWwY`. Fotoğrafın kendisi depoda DEĞİL.
+- Deneme sahnesi (3. sahne diyaloğu): Canva `VAHc8_NKZ9k`. Yüz ve iki beyaz baret tuttu. Dublaj planı `seslendirme/plan_t3.json`
+  (`KLIP=1.86-3.40,3.75-6.52,8.24-10.00,11.94-12.93`).
+- Grafikler artık HyperFrames ile de kurulabiliyor: `hf/uret.js` kurgu JSON'undan kompozisyon üretir (bant düşer, başlık kelime kelime patlar,
+  altyazı kelimeleri konuşma hızında gelir, vurgu kelimesi büyür, kapanış kartı sırayla gelir). Derleme:
+  `python3 uretim/skec04/kur_hf.py <dublajlı-klip-klasörü> <çıktı.mp4> [kurgu.json] [proje-klasörü]`
+  (hyperframes@0.10.15, telemetri kapalı, 24 fps, crf 21; 14 sn ≈ 1,5 dk render). Eski sabit katmanlı yol: `kur.py`.
+- Bekleyen: kullanıcı denemeyi onaylarsa Kemal Bey'in göründüğü 2–7. sahneler yeni yüzle yeniden üretilecek, bölüm `kur_hf.py` ile kurulacak.
