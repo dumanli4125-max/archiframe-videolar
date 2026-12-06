@@ -1,4 +1,4 @@
-# ŞANTİYE HALLERİ • Bölüm 2 "Beton Günü" (uzun bölüm, 1:38) — v3 ÜRETİLDİ (06.12.2026), kullanıcı izleyecek
+# ŞANTİYE HALLERİ • Bölüm 2 "Beton Günü" — GEÇERLİ SENARYO: en alttaki v4 (06.12.2026)
 
 Kullanıcı istekleri (05.12.2026): süre 1.5–2 dk; baş roller kontrol görevlisi + şantiye şefi; ustalar figüran;
 hitap "hocam" / "şefim" ("kontrol bey" denmez); konu zorlama olmasın; **ortam gerçekçi olsun**.
@@ -87,3 +87,29 @@ Not: v2 sahne 2 (VAHc5ccWRT4, "beton yolda" diyor) v3 ile çeliştiği için kul
   `python3 uretim/skec04/kur_hf.py <dublajlı-klip-klasörü> <çıktı.mp4> [kurgu.json] [proje-klasörü]`
   (hyperframes@0.10.15, telemetri kapalı, 24 fps, crf 21; 14 sn ≈ 1,5 dk render). Eski sabit katmanlı yol: `kur.py`.
 - Bekleyen: kullanıcı denemeyi onaylarsa Kemal Bey'in göründüğü 2–7. sahneler yeni yüzle yeniden üretilecek, bölüm `kur_hf.py` ile kurulacak.
+
+## v4 senaryo (06.12.2026) — GEÇERLİ
+
+Kullanıcı geri bildirimi (deneme sahnesinden sonra): "Usta gözü şaşmaz diyor ama şaşmış" (replik mantıksız), **sesler canlı/animasyonlu olsun**,
+**espri ekle**, **cümleler karşılıklı tutarlı olsun** (her replik bir öncekine cevap versin), senaryo düzgün yazılsın.
+
+Yazım kuralları (v4): her replik bir öncekine cevap; mazeret söylenince karşı taraf onu somut veriyle çürütür, şef de kabul eder;
+iki koşan şaka var (**çay** ve **ustanın gözü/gözlük**); ustalar yine konuşmaz (şef ustanın lafını aktarır).
+Önceki kurallar aynen: "Kemal Bey" / "şefim", laboratuvara haber, demir teslim alınmadan sipariş yok, santral sıra veriyor, iki beyaz baret.
+
+| # | Yer / olay | Replikler |
+|---|-----------|-----------|
+| 1 | Sabah, konteyner önü. Şef telefonda, ustalar çayda. | ŞEF (telefonda): "Alo santral? Bugün döşeme betonumuz var, sıramızı tut. Siparişi, Kemal Bey demiri teslim alınca vereceğim." — ŞEF (ustalara): "Hadi beyler, çaylar bitsin! Kemal Bey geliyor. Adam etriyeyi rüyasında sayıyor." |
+| 2 | Kalıp üstü. Şef elinde çayla karşılar. | ŞEF: "Kemal Bey, hoş geldiniz! Pompa kuruldu, laboratuvara da haber verdim." — KEMAL BEY: "Beton siparişi?" — ŞEF: "Vermedim. Siz demiri teslim almadan mikser çağırmam." — KEMAL BEY: "Güzel. Çay da demirden sonra şefim." |
+| 3 | Kiriş başı. Kemal Bey metreyle ölçer. | KEMAL BEY: "Şefim, kiriş ucunda etriye on santimde bir olacak. Burası yirmi." — ŞEF: "Usta 'gözüm şaşmaz' dedi Kemal Bey." — KEMAL BEY: "Şaşmış şefim. Tam on santim." — ŞEF: "Ustaya gözlük alacağım." |
+| 4 | Aynı yer. Şefin telefonu çalar, pazarlık dener. | ŞEF: "Kemal Bey, santral sıra veriyor. Böyle teslim alsanız, etriyeyi sonra eklesek?" — KEMAL BEY: "Betonun içine mi şefim? Kırıcıyla mı?" — ŞEF: "Öyle deyince saçma oldu." |
+| 5 | Kalıp üstü, genel plan. Ustalar çayı bırakıp koşar. | ŞEF (ustalara): "Ustalar! Kiriş uçlarına etriye ekliyoruz. Yarım saatte bitsin!" — ŞEF (telefonda): "Abi, yarım saat daha bekle. Acelen varsa gel, Kemal Bey'e sen anlat." |
+| 6 | Kiriş başı. İkinci ölçüm, tutanak imzası. | KEMAL BEY: "Hah, şimdi on santim. Paspayı da tamam." — ŞEF: "Bu sefer usta metreyle attı Kemal Bey." — KEMAL BEY: "Belli oluyor. Demiri teslim aldım şefim, ver siparişi." |
+| 7 | Kalıp kenarı. Sipariş verilir, çay sonunda gelir. | ŞEF (telefonda): "Alo santral, gönder betonu!" — ŞEF: "Kemal Bey, artık bir çay içer miyiz?" — KEMAL BEY: "İçeriz şefim. Ama mikser gelince slump'a bakarım." — ŞEF: "Çayın da slump'ına bakın bari." |
+| 8 | Döküm. İkisi çay elde pompayı izler. | KEMAL BEY: "Güzel döküm şefim. Yarın perde demirine bakacağım." — ŞEF: "Yarın da mı Kemal Bey..." — KEMAL BEY: "Usta gözlüğünü taksın." — ŞEF (ustalara): "Duydunuz! Yarın herkes metreyle gelsin!" |
+
+Kapanış kartı: "Sizin şantiyede *son sözü* kim söyler?" / "Yoruma yaz".
+
+Ses (v4): yine sabit sesler (Kemal Bey = Emre, Şef = Aykut, sonic-3.5) ama **hız kısıtı yok** ve her replikte duygu etiketi
+(`<emotion value="excited" />` vb. — etiket okunmuyor, perdeyi/enerjiyi değiştiriyor; ölçüm: `scratchpad/tools/canli.py`).
+"slump" seslendirmede "slamp" yazılır. Dosyalar `seslendirme/v4/`.
