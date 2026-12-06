@@ -15,8 +15,8 @@
       { "kim": "S", "metin": "*Kemal Bey* geliyor.", "t0": 11.31, "t1": 12.5 }
     ] },
     { "dosya": "s2.mp4", "bas": 0.3, "son": 13.6, "altyazi": [
-      { "kim": "S", "metin": "Kemal Bey, *hoş geldiniz.*", "t0": 0.63, "t1": 2.1 },
-      { "kim": "S", "metin": "Pompa kuruldu,|*laboratuvara* haber verdim.", "t0": 2.57, "t1": 4.9 },
+      { "kim": "S", "metin": "Kemal Bey, *hoş geldiniz.*", "t0": 0.63, "t1": 2.25 },
+      { "kim": "S", "metin": "Pompa kuruldu,|*laboratuvara* haber verdim.", "t0": 2.57, "t1": 5.1 },
       { "kim": "S", "metin": "Siz demiri teslim almadan|*beton siparişi* vermiyorum.", "t0": 5.26, "t1": 8.2 },
       { "kim": "K", "metin": "*İyi etmişsin* şefim.", "t0": 8.97, "t1": 10.1 },
       { "kim": "K", "metin": "Önce *demire* bir bakalım.", "t0": 10.25, "t1": 11.6 }
@@ -28,9 +28,9 @@
       { "kim": "K", "metin": "*Metre* de şaşmaz.", "t0": 11.54, "t1": 13.2 }
     ] },
     { "dosya": "s4.mp4", "bas": 0.3, "son": 13.6, "altyazi": [
-      { "kim": "S", "metin": "Kemal Bey,|*santral sıra veriyor.*", "t0": 0.8, "t1": 2.6 },
-      { "kim": "S", "metin": "Geç kalırsak|*öğleden sonraya* atarlar.", "t0": 2.69, "t1": 4.75 },
-      { "kim": "S", "metin": "Böyle *teslim alsanız?*", "t0": 4.9, "t1": 6.3 },
+      { "kim": "S", "metin": "Kemal Bey,|*santral sıra veriyor.*", "t0": 0.8, "t1": 2.9 },
+      { "kim": "S", "metin": "Geç kalırsak|*öğleden sonraya* atarlar.", "t0": 2.94, "t1": 5.12 },
+      { "kim": "S", "metin": "Böyle *teslim alsanız?*", "t0": 5.17, "t1": 6.33 },
       { "kim": "K", "metin": "*Olmaz* şefim.", "t0": 6.89, "t1": 7.9 },
       { "kim": "K", "metin": "Önce *etriye,*|sonra beton.", "t0": 8.07, "t1": 9.95 },
       { "kim": "K", "metin": "Böyle *imza atmam.*", "t0": 10.05, "t1": 11.15 }

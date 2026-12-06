@@ -9,9 +9,15 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ayir
 SR = 44100
+_K = {}
+def kazanc(p):                                        # dosyanın tepe seviyesini -1 dB'ye getiren kazanç (kısık kayıtlarda kelime sonları kırpılmasın)
+    if p not in _K:
+        b = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+        _K[p] = 0.89 / max(float(np.abs(np.frombuffer(b, np.float32)).max()), 1e-4)
+    return _K[p]
 def tts(p, tempo, kes=None, sik=False):               # replik → mono 44.1k, baş/son sessizliği kırpılmış; sik: iç duraklamaları kısalt
     on = ['-ss', f"{kes[0] / 1000:.3f}", '-to', f"{kes[1] / 1000:.3f}"] if kes else []
-    f = f"silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse," + ("silenceremove=stop_periods=-1:stop_duration=0.16:stop_threshold=-40dB:stop_silence=0.1," if sik else "") + f"atempo={tempo:.4f},highpass=f=90"
+    f = f"volume={kazanc(p):.4f},silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse," + ("silenceremove=stop_periods=-1:stop_duration=0.16:stop_threshold=-40dB:stop_silence=0.1," if sik else "") + f"atempo={tempo:.4f},highpass=f=90"
     b = subprocess.run(['ffmpeg', '-v', 'error', *on, '-i', p, '-af', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
     return np.frombuffer(b, np.float32).copy()
 def sure(p, kes=None, sik=False): return len(tts(p, 1.0, kes, sik)) / SR
