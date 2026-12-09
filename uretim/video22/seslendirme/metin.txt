@@ -1,0 +1,8 @@
+# 22 — Kira zammı sınırı (Speko · Cartesia "Emre" · sonic-3.5) — miks: tempo 1.08
+l01 | Kiran yirmi bin. Ev sahibi, yirmi yedi bin istedi. Yasal mı? | 0.9 (transcribe ilk kelimeyi "Kira" yazdı; anlam aynı, yeniden üretilmedi)
+l02 | Sınırı aşıyor. Aralık'ta yenilenen sözleşmede tavan... yüzde otuz bir virgül on üç. | 0.85
+l03 | Yirmi bin liralık kira, en fazla... yirmi altı bin iki yüz yirmi altı lira olur. | 0.85
+l04 | Yani ev sahibi, yedi yüz yetmiş dört lira fazla istemiş. | 0.85
+l05 | Bu oran her ay değişir. Son on iki ayın enflasyon ortalaması. | 0.85 (sondaki 0,1 sn sessizlik kırpıldı)
+l06 | Sen olsan ne yapardın? Bir: öderim, ev bulmak zor. İki: sınırı gösteririm. Hadi, yoruma yaz. | 0.9
+l07 | Takip et, yarın yeni hesap geliyor. | 0.9

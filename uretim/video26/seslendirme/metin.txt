@@ -1,0 +1,8 @@
+# 26 — Kredi kartı asgarisi (Speko · Cartesia "Emre" · sonic-3.5) — miks: tempo 1.08
+l01 | Borcun yirmi bin. Asgariyi ödedin: dört bin. Borç bitti mi? | 0.9
+l02 | Oh be, kurtuldum sandın. Kurtulmadın. Kalan on altı bine faiz işliyor. | 0.85
+l03 | Ayda en çok, yüzde üç virgül sıfır sekiz. Aralık'taki üst sınır bu. | 0.85
+l04 | On altı bin liraya, bir ayda yaklaşık dört yüz doksan üç lira faiz. Vergisi de ayrı. | 0.85
+l05 | Asgari oran da limitine bağlı: yüzde yirmi, otuz, ya da kırk. | 0.85
+l06 | Sen hangisisin? Bir: hepsini öderim. İki: asgariyle idare ederim. Hadi, yoruma yaz. | 0.9
+l07 | Takip et, yarın altıncısı geliyor. | 0.9

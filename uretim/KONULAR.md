@@ -79,7 +79,7 @@ Not: 02 (dikkat testi), 03 (taksit), 04 (annenin aramaları) bu sıradan önce �
 | 24 | Anne aramaları | "Annen en son ne zaman aradı? Sen açtın mı?" | "Sonra ararım" birikiyor | ⏳ |
 | 25 | Düğün borcu | "Bir günlük düğün, kaç yıllık borç?" | Gösteriş için kredi | ⏳ |
 | 26 | Sosyal medya mutluluğu | "Herkes tatilde, bir sen mi evdesin?" | Filtreli hayatlar | ⏳ |
-| 27 | Kredi kartı asgari | "Asgariyi ödedin, rahatladın mı?" | Faiz kartopu | ⏳ |
+| 27 | Kredi kartı asgari | "Asgariyi ödedin, rahatladın mı?" | Faiz kartopu | 🎬 (video 26, CEBİNDEKİ HESAP #5) |
 | 28 | Mezuniyet | "Diploma aldın. İş nerede?" | Okul vaat etti, piyasa başka | ⏳ |
 | 29 | Komşuyu tanımak | "Kapı komşunun adını biliyor musun?" | Aynı apartman, yabancı hayatlar | ⏳ |
 | 30 | Ertelenen hayat | "Emekli olunca yaparım dediğin ne?" | Hayat hep sonraya | ⏳ |

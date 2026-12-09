@@ -1,0 +1,141 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../kit/engine.js"></script>
+<script>
+// 20 — DİKKAT TESTİ #2: Market rafı. Satır başlangıçları (audio.py VO ile AYNI, tempo 1.0):
+// l01 0.0 | l02 5.0 | l03 6.5 | l04 12.4 | l05 16.5 | l06 20.5 | l07 24.2
+// Cevap videoda SÖYLENMEZ (yoruma yazdırılır): ışıklar gidince (5.75) ÇAY 289→319 TL olur, PEYNİR 500 g→400 g küçülür (fiyat aynı).
+const DURATION = 27.9;
+const AM=C.amber, CO=C.coral, TE=C.teal, CR=C.cream, WH='#fff';
+const SWAP=5.75;                       // karanlıkta değişim anı
+const COLX=[175,430,685], B1=770, B2=1110;
+// örnek ürünler (gerçek marka yok, fiyatlar örnek)
+const ITEMS=[
+  {k:'pasta', n:L('MAKARNA','PASTA'),  g:['500 g','500 g'], p:[32,32]},
+  {k:'milk',  n:L('SÜT','MILK'),       g:['1 L','1 L'],     p:[54,54]},
+  {k:'egg',   n:L('YUMURTA','EGGS'),   g:[L("10'lu",'x10'),L("10'lu",'x10')], p:[95,95]},
+  {k:'tea',   n:L('ÇAY','TEA'),        g:['1 kg','1 kg'],   p:[289,319]},
+  {k:'cheese',n:L('PEYNİR','CHEESE'),  g:['500 g','400 g'], p:[245,245], sc:[1,0.78]},
+  {k:'oil',   n:L('YAĞ','OIL'),        g:['1 L','1 L'],     p:[115,115]},
+];
+
+// ---------- yardımcılar ----------
+function txt(s,x,y,size,col,{a=1,sc=1,align='center',w=800}={}){if(a<=0)return 0;ctx.save();ctx.globalAlpha*=a;ctx.translate(x,y);ctx.scale(sc,sc);
+  ctx.font=`${w} ${size}px Inter`;ctx.letterSpacing='0px';ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle=col;glow('rgba(0,0,0,.55)',16);ctx.fillText(s,0,0);noGlow();
+  const tw=ctx.measureText(s).width;ctx.restore();return tw;}
+function pill(s,x,y,bg,fg,{a=1,size=34,sc=1,pad=30,rot=0}={}){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;ctx.translate(x,y);ctx.rotate(rot);ctx.scale(sc,sc);ctx.font=`800 ${size}px Inter`;ctx.letterSpacing='3px';
+  const w=ctx.measureText(s).width+pad*2,h=size*1.75;rr(-w/2,-h/2,w,h,h/2);ctx.fillStyle=bg;glow(hexA(bg,0.6),20);ctx.fill();noGlow();
+  ctx.fillStyle=fg;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(s,2,2);ctx.restore();}
+function badge(num=2,a=1){pill(L('DİKKAT TESTİ #'+num,'ATTENTION TEST #'+num),540,122,TE,C.ink,{a,size:38});}
+function sen(o){const f=figure({color:CO,...o});tag('SEN',f.head[0],f.head[1]-92*(o.s||1),CO);return f;}
+function pop(t,t0,d=0.35){const u=clamp((t-t0)/d);return t<t0?1:1+0.25*Math.sin(u*Math.PI);}
+function cutIn(t,t0){fade(1-sm(t0,t0+0.14,t));}
+function ring(x,y,r,rem,total,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha=a;ctx.lineWidth=16;ctx.strokeStyle=hexA(C.line,0.9);ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.stroke();
+  const col=rem/total<0.3?CO:AM;ctx.strokeStyle=col;ctx.lineCap='round';glow(col,24);ctx.beginPath();ctx.arc(x,y,r,-Math.PI/2,-Math.PI/2+Math.PI*2*clamp(rem/total));ctx.stroke();noGlow();
+  const n=Math.max(0,Math.ceil(rem-1e-6));const fr=rem-Math.floor(rem);ctx.font='800 124px Inter';ctx.fillStyle=WH;ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.translate(x,y+6);const s=1+0.12*Math.max(0,fr-0.8)/0.2;ctx.scale(s,s);ctx.fillText(String(n),0,0);ctx.restore();}
+
+// ---------- ürün çizimleri: (x, taban y, ölçek) ----------
+function product(k,x,by,s=1){ctx.save();ctx.translate(x,by);ctx.scale(s,s);ctx.lineJoin='round';
+  if(k==='pasta'){ctx.fillStyle='#d99a3a';rr(-58,-165,116,165,14);ctx.fill();ctx.fillStyle='#b97d28';ctx.fillRect(-58,-165,116,22);ctx.fillStyle=hexA(CR,0.9);rr(-36,-112,72,62,10);ctx.fill();
+    ctx.strokeStyle='#d99a3a';ctx.lineWidth=5;for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(-24+i*16,-102);ctx.lineTo(-24+i*16,-60);ctx.stroke();}}
+  else if(k==='milk'){ctx.fillStyle='#e9eef7';rr(-48,-140,96,140,8);ctx.fill();ctx.beginPath();ctx.moveTo(-48,-138);ctx.lineTo(0,-182);ctx.lineTo(48,-138);ctx.closePath();ctx.fill();
+    ctx.fillStyle=TE;ctx.fillRect(-48,-96,96,38);ctx.fillStyle='#c9d3e2';ctx.fillRect(-6,-182,12,14);}
+  else if(k==='egg'){ctx.fillStyle='#6f84a8';rr(-92,-62,184,62,14);ctx.fill();ctx.fillStyle='#8ea3c4';rr(-92,-70,184,22,10);ctx.fill();
+    ctx.fillStyle='#f3ead6';for(let i=0;i<5;i++){ctx.beginPath();ctx.ellipse(-68+i*34,-78,15,20,0,0,7);ctx.fill();}}
+  else if(k==='tea'){ctx.fillStyle='#c9463c';rr(-62,-150,124,150,10);ctx.fill();ctx.fillStyle='#a3352d';ctx.fillRect(-62,-150,124,20);
+    ctx.fillStyle=hexA(CR,0.95);ctx.beginPath();ctx.arc(0,-70,36,0,7);ctx.fill();ctx.fillStyle='#c9463c';ctx.beginPath();ctx.ellipse(0,-70,12,24,0.5,0,7);ctx.fill();}
+  else if(k==='cheese'){ctx.fillStyle='#f1d27a';rr(-84,-112,168,112,16);ctx.fill();ctx.fillStyle='#d9b858';[[-44,-74,13],[14,-44,10],[44,-82,9],[-12,-30,7]].forEach(h=>{ctx.beginPath();ctx.arc(h[0],h[1],h[2],0,7);ctx.fill();});
+    ctx.fillStyle=hexA(CO,0.9);ctx.fillRect(-84,-112,168,16);}
+  else if(k==='oil'){ctx.fillStyle=hexA(AM,0.85);rr(-42,-138,84,138,16);ctx.fill();rr(-16,-172,32,42,6);ctx.fill();ctx.fillStyle=TE;rr(-20,-188,40,20,5);ctx.fill();
+    ctx.fillStyle=hexA(CR,0.92);rr(-34,-98,68,54,8);ctx.fill();ctx.fillStyle=AM;ctx.beginPath();ctx.arc(0,-71,15,0,7);ctx.fill();}
+  ctx.restore();}
+function priceTag(it,x,B,st,t,hiP=0,hiG=0){const cy=B+72;card(x,cy,226,100,{stroke:AM,r:14});
+  ctx.save();ctx.font='700 24px Inter';ctx.letterSpacing='0px';ctx.textBaseline='middle';ctx.textAlign='left';
+  const a=it.n+' · ',b=it.g[st];const wa=ctx.measureText(a).width,wb=ctx.measureText(b).width;let x0=x-(wa+wb)/2;
+  ctx.fillStyle=hexA(CR,0.85);ctx.fillText(a,x0,cy-27);ctx.fillStyle=hiG>0.05?TE:hexA(CR,0.85);if(hiG>0.05)glow(TE,14*hiG);ctx.fillText(b,x0+wa,cy-27);noGlow();ctx.restore();
+  txt(it.p[st]+' TL',x,cy+17,44,AM,{sc:1+0.08*hiP});}
+function shelf(t,st,{hiP=0,hiG=0}={}){
+  // gövde
+  ctx.save();rr(50,470,760,930,18);ctx.fillStyle='#0e1b33';glow('rgba(0,0,0,.5)',30);ctx.fill();noGlow();ctx.lineWidth=5;ctx.strokeStyle=C.line;ctx.stroke();
+  ctx.fillStyle=hexA(AM,0.5);glow(AM,22);ctx.fillRect(74,486,712,6);noGlow();
+  ctx.fillStyle='#2c4772';ctx.fillRect(50,B1,760,16);ctx.fillRect(50,B2,760,16);
+  ctx.fillStyle='#0a1426';ctx.fillRect(53,1250,754,147);ctx.strokeStyle=hexA(C.line,0.6);ctx.lineWidth=3;for(let i=0;i<6;i++){ctx.beginPath();ctx.moveTo(110+i*128,1290);ctx.lineTo(110+i*128,1360);ctx.stroke();}
+  ctx.restore();
+  ITEMS.forEach((it,i)=>{const x=COLX[i%3],B=i<3?B1:B2;const s=(it.sc?it.sc[st]:1)*(1+0.012*Math.sin(t*2.2+i));
+    product(it.k,x,B,s);priceTag(it,x,B,st,t,hiP,hiG);});
+}
+function gizliZam(t,t0){   // alt bant: genel "gizli zam" şeması (cevabı vermez)
+  const a=sm(t0,t0+0.3,t);if(a<=0)return;const k=sm(t0+0.5,t0+1.1,t);
+  ctx.save();ctx.globalAlpha=a;const bx=(x,s,col)=>{ctx.fillStyle=hexA(col,0.3);ctx.strokeStyle=col;ctx.lineWidth=5;rr(x-55*s,1600-110*s,110*s,110*s,12);ctx.fill();ctx.stroke();};
+  bx(170,1,CR);bx(390,lerp(1,0.72,k),CO);
+  ctx.strokeStyle=hexA(CR,0.7);ctx.lineWidth=6;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(255,1545);ctx.lineTo(305,1545);ctx.moveTo(290,1530);ctx.lineTo(307,1545);ctx.lineTo(290,1560);ctx.stroke();ctx.restore();
+  txt(L('= TL','= $'),170,1640,26,hexA(CR,0.85),{a,w:700});txt(L('= TL','= $'),390,1640,26,hexA(CR,0.85),{a,w:700});
+}
+
+// ---------- ANA SAHNE: RAF (0 – 24.1) ----------
+function sShelf(t){
+  room();
+  const st=t<SWAP?0:1;
+  const hiP=Math.max(0,Math.sin(clamp((t-18.2)/0.9)*Math.PI)), hiG=t>19.4?(0.6+0.4*Math.sin((t-19.4)*7))*(1-sm(20.3,20.5,t)):0;
+  shelf(t,st,{hiP,hiG});
+  // SEN (sağda)
+  let o={...POSE.think},eyes='open',facing=-1;
+  o=blend(o,{...POSE.point,ua:105,fa:100},sm(6.6,6.9,t)*(1-sm(9.0,9.3,t)));
+  if(t>12.5&&t<14.0){o=blend(o,{...POSE.stand,lean:-7,ua:30,fa:60,ua2:30,fa2:60},sm(12.5,12.75,t));eyes='wide';}
+  o=blend(o,POSE.shrug,sm(18.2,18.5,t)*(1-sm(20.3,20.5,t)));
+  if(t>20.5){facing=1;o=blend(o,{...POSE.point,ua:120,fa:130},sm(21.6,21.9,t));}
+  const f=sen({x:945,y:STAND_Y,...o,facing,eyes});
+  if(t>9.2&&t<12.3)bubble(f.head[0]-10,f.head[1]-190,'?',0.85+0.15*Math.sin(t*6));
+  // sayaçlar
+  if(t<5.0){tag(L('SÜRE','TIME'),945,505,AM);ring(945,640,92,5-t,5,1);}
+  if(t>=9.2&&t<12.3){tag(L('SÜRE','TIME'),945,505,AM,sm(9.2,9.4,t));ring(945,640,92,12.2-t,3,sm(9.2,9.4,t));}
+  // ipuçları (cevabı göstermez)
+  pill(L('BİR FİYAT DEĞİŞTİ','ONE PRICE CHANGED'),430,426,AM,C.ink,{a:sm(7.4,7.6,t)*(1-sm(12.3,12.45,t)),size:34,sc:pop(t,7.4)});
+  pill(L('+ BİR PAKET KÜÇÜLDÜ','+ ONE PACK SHRANK'),430,426,CO,WH,{a:sm(14.1,14.3,t)*(1-sm(20.4,20.55,t)),size:34,sc:pop(t,14.1)});
+  pill(L('HANGİ 2 ÜRÜN? YORUMA YAZ','WHICH 2? COMMENT'),430,426,CO,WH,{a:sm(20.6,20.8,t),size:32,sc:pop(t,20.6)});
+  gizliZam(t,16.6);
+  const za=sm(16.6,16.85,t);
+  pill(L('GİZLİ ZAM','SHRINKFLATION'),720,1520,CO,WH,{a:za,size:42,sc:pop(t,16.7,0.4)});
+  txt(L('fiyat aynı, gram az','same price, fewer grams'),720,1602,32,hexA(CR,0.9),{a:sm(18.2,18.5,t),w:700});
+  pill(L('↻ BAŞA DÖN','↻ REWATCH'),945,640,TE,C.ink,{a:sm(22.5,22.7,t),size:30,sc:pop(t,22.5)});
+  txt(L('Fiyatlar örnektir.','Prices are examples.'),540,1712,24,hexA(CR,0.55),{w:600});
+  // ışıklar gider (5.0 – 6.5)
+  let dark=0;
+  if(t>=5.0&&t<6.5){dark=t<5.06?0.5:t<5.12?0.1:t<5.2?0.75:t<6.35?0.955:t<6.4?0.3:t<6.45?0.8:0;}
+  if(dark>0){fade(dark,'2,5,10');
+    if(dark>0.9){ctx.save();ctx.fillStyle=WH;glow(WH,10);[10,27].forEach(dx=>{ctx.beginPath();ctx.arc(f.head[0]-dx,f.head[1]-4,6.5,0,7);ctx.fill();});noGlow();ctx.restore();tag('SEN',f.head[0],f.head[1]-92,CO,0.9);}}
+  // altyazılar
+  caption(L([[['5 saniye.',AM]]],[[['5 seconds.',AM]]]),-0.5,1.0,t,84);
+  caption(L([[['Rafa ',WH],['iyi bak.',AM]]],[[['Look closely',AM],[' at the shelf.',WH]]]),1.0,4.95,t,78);
+  caption(L([[['Işıklar ',WH],['gitti.',CO]]],[[['Lights ',WH],['out.',CO]]]),4.95,6.45,t,80);
+  caption(L([[['Geri geldi.',WH]]],[[['They\'re back.',WH]]]),6.45,7.35,t,78);
+  caption(L([[['Bir ',WH],['fiyat',AM],[' değişti.',WH]]],[[['One ',WH],['price',AM],[' changed.',WH]]]),7.35,8.55,t,76);
+  caption(L([[['Hangisi?',AM]]],[[['Which one?',AM]]]),8.55,12.3,t,84);
+  caption(L([[['Dur, ',CO],['bir şey daha var.',WH]]],[[['Wait, ',CO],['there\'s more.',WH]]]),12.4,14.0,t,72);
+  caption(L([[['Bir paket ',WH],['küçüldü,',CO]],[['fiyatı aynı kaldı.',WH]]],[[['One pack ',WH],['shrank,',CO]],[['same price.',WH]]]),14.0,16.4,t,66);
+  caption(L([[['Buna ',WH],['gizli zam',CO],[' diyorlar.',WH]]],[[['They call it ',WH],['shrinkflation.',CO]]]),16.5,18.1,t,70);
+  caption(L([[['Fiyata',AM],[' bakarsın,',WH]],[['grama',TE],[' bakmazsın.',WH]]],[[['You check the ',WH],['price,',AM]],[['not the ',WH],['grams.',TE]]]),18.1,20.4,t,72);
+  caption(L([[['Hangi ',WH],['iki ürün?',AM]]],[[['Which ',WH],['two items?',AM]]]),20.5,21.55,t,78);
+  caption(L([[['Yoruma yaz.',CO]]],[[['Comment below.',CO]]]),21.55,22.45,t,80);
+  caption(L([[['Bulamadıysan',WH]],[['başa dön.',TE]]],[[['Missed it?',WH]],[['Watch again.',TE]]]),22.45,24.1,t,74);
+}
+
+// ---------- TAKİP (24.2 – 27.9) ----------
+function sOutro(t){
+  room();
+  bigText(L('Takip et,','Follow,'),540,600,104,WH,sm(24.2,24.45,t));
+  bigText(L('yarın #3 geliyor.','#3 drops tomorrow.'),540,725,84,AM,sm(25.2,25.45,t));
+  pill(L('DİKKAT TESTİ #3 · YARIN','ATTENTION TEST #3 · TOMORROW'),540,860,TE,C.ink,{a:sm(25.6,25.85,t),size:30,sc:pop(t,25.6,0.4)});
+  const p=(t-24.2);const o=blend({...POSE.stand},{...POSE.stand,ua:160+12*Math.sin(p*9),fa:150+20*Math.sin(p*9)},sm(24.3,24.6,t));
+  sen({x:540,y:STAND_Y,...o,facing:1,eyes:'open'});
+  ctx.save();ctx.globalAlpha=sm(24.6,25.0,t);ctx.textAlign='center';ctx.font='700 40px Inter';ctx.letterSpacing='6px';ctx.fillStyle=AM;ctx.fillText(HANDLE.toUpperCase(),W/2,1520);ctx.restore();
+}
+
+function scene(t){
+  if(t<24.15){sShelf(t);badge(2);}
+  else {sOutro(t);cutIn(t,24.15);}
+}
+K.run(DURATION, scene);
+</script></body></html>

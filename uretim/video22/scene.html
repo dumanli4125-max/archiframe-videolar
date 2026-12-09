@@ -3,27 +3,218 @@
 <canvas id="c" width="1080" height="1920"></canvas>
 <script src="../kit/engine.js"></script>
 <script>
-// ŞABLON — kopyala: cp -r uretim/sablon uretim/videoNN
-// Zaman çizelgesi: anlatım satırlarının başlangıçları audio.py'deki VO ile AYNI olmalı.
-const DURATION = 8;
-function scene(t){
+// 22 — CEBİNDEKİ HESAP #3: Kira zammı sınırı. Satır başlangıçları (audio.py VO ile AYNI, hepsi tempo 1.08):
+// l01 0.0 | l02 3.85 | l03 8.35 | l04 12.4 | l05 15.65 | l06 19.3 | l07 24.9
+const DURATION = 28.4;
+const AM=C.amber, CO=C.coral, TE=C.teal, CR=C.cream, WH='#fff';
+// Veri: Aralık 2026 kira artış tavanı %31,13 (TÜİK, 3.12.2026, TÜFE on iki aylık ortalama). 20.000 TL kira örnektir.
+const RENT=20000, RATE=31.13, CAP=26226, ASK=27000, OVER=774;
+const dots=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const TLs=n=>dots(n)+' TL';
+const pct=(v,d=2)=>L('%'+v.toFixed(d).replace('.',','),v.toFixed(d)+'%');
+
+// ---------- yardımcılar ----------
+function txt(s,x,y,size,col,{a=1,sc=1,align='center',w=800,rot=0,strike=0,strikeCol=CO}={}){if(a<=0)return 0;ctx.save();ctx.globalAlpha*=a;ctx.translate(x,y);ctx.rotate(rot);ctx.scale(sc,sc);
+  ctx.font=`${w} ${size}px Inter`;ctx.letterSpacing='0px';ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle=col;glow('rgba(0,0,0,.55)',16);ctx.fillText(s,0,0);noGlow();
+  const tw=ctx.measureText(s).width;
+  if(strike>0){const x0=align==='center'?-tw/2:(align==='left'?0:-tw);ctx.strokeStyle=strikeCol;ctx.lineWidth=Math.max(6,size*0.09);ctx.lineCap='round';
+    ctx.beginPath();ctx.moveTo(x0-10,size*0.05);ctx.lineTo(x0-10+(tw+20)*strike,-size*0.05);ctx.stroke();}
+  ctx.restore();return tw;}
+function pill(s,x,y,bg,fg,{a=1,size=34,sc=1,pad=30,rot=0}={}){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;ctx.translate(x,y);ctx.rotate(rot);ctx.scale(sc,sc);ctx.font=`800 ${size}px Inter`;ctx.letterSpacing='3px';
+  const w=ctx.measureText(s).width+pad*2,h=size*1.75;rr(-w/2,-h/2,w,h,h/2);ctx.fillStyle=bg;glow(hexA(bg,0.6),20);ctx.fill();noGlow();
+  ctx.fillStyle=fg;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(s,2,2);ctx.restore();}
+function badge(num=3,a=1){pill(L('CEBİNDEKİ HESAP #'+num,'POCKET MATH #'+num),540,122,CO,WH,{a,size:38});}
+function sen(o){const f=figure({color:CO,...o});tag('SEN',f.head[0],f.head[1]-92*(o.s||1),CO);return f;}
+function landlord(o){const f=figure({color:CR,...o});tag(L('EV SAHİBİ','LANDLORD'),f.head[0],f.head[1]-92*(o.s||1),CR);return f;}
+function pop(t,t0,d=0.35){const u=clamp((t-t0)/d);return t<t0?1:1+0.25*Math.sin(u*Math.PI);}
+function cutIn(t,t0){fade(1-sm(t0,t0+0.14,t));}
+const HOLD={...POSE.stand,ua:40,fa:150,ua2:10,fa2:20};
+const ASKP={...POSE.stand,ua:95,fa:80,ua2:8,fa2:14,lean:5};          // el uzatmış (para ister)
+function note(t,a=1){   // hukuki not (küçük, altta)
+  txt(L('Sınır, yenilenen konut kirası içindir. 5 yılı dolan sözleşmede','The cap is for renewed home leases. After 5 years,'),540,1630,25,hexA(CR,0.62),{w:600,a});
+  txt(L('kirayı mahkeme belirleyebilir (TBK 344).','a court may set the rent.'),540,1666,25,hexA(CR,0.62),{w:600,a});}
+function source(a=1){txt(L('Kaynak: TÜİK, 3 Aralık 2026 · TÜFE on iki aylık ortalama','Source: TurkStat, Dec 3, 2026 · 12-month average CPI'),540,1712,24,hexA(CR,0.55),{w:600,a});}
+
+// ---------- SAHNE A: KANCA (0 – 3.8) ----------
+function sHook(t){
   room();
-  windowNight(600,560,380,440,{moon:true});
-  frame(120,640);
-  floorLamp(190,1);
-  sofa(270,370);
-  plant(75);
-  // SEN kanepede telefonla; 3. saniyede telefon titrer
-  const p=figure({x:440,y:1300,color:C.coral,...POSE.sitPhone,eyes:t>3?'wide':'open'});
-  phone(p.hand[0]+6,p.hand[1]-16,{lit:t>3,buzz:t>3&&t<4?1:0,t});
-  tag('SEN',p.head[0],p.head[1]-90,C.coral);
-  // yürüyen ikinci karakter (krem), 1-5 sn arası soldan sağa
-  const u=clamp((t-1)/4), pw=(t-1)*8.5;
-  if(t>1&&t<5.2) figure({x:lerp(-80,760,u),y:STAND_Y-walkBob(pw),color:C.cream,s:0.9,...walk(pw)});
-  caption(L([[['Örnek ','#fff'],['altyazı.','#ffb547']]],[[['Sample ','#fff'],['caption.','#ffb547']]]),0.2,3,t);
-  caption([[['Telefon ','#fff'],['titriyor.','#ff6b5b']]],3,6,t);
-  fade(sm(6,6.5,t)*0.84,'5,10,20');
-  endCard(t,6.3);
+  // kiran: 0.0'da ekranda
+  txt(L('KİRAN','YOUR RENT'),540,425,32,hexA(CR,0.85),{w:700});
+  txt(TLs(RENT),540,530,150,AM,{sc:(1+0.025*Math.sin(t*5))*pop(t,0.37,0.4)});
+  // ev sahibi istedi
+  const la=sm(1.11,1.4,t);
+  txt(L('EV SAHİBİ İSTEDİ','LANDLORD WANTS'),540,700,32,hexA(CR,0.85),{w:700,a:la});
+  txt(TLs(ASK),540,805,150,CO,{a:sm(1.85,2.0,t),sc:pop(t,1.85,0.45)});
+  pill(L('+7.000 TL','+7,000 TL'),925,928,CO,WH,{a:sm(2.4,2.6,t),size:30,sc:pop(t,2.4),rot:-0.08});
+  pill(L('YASAL MI?','IS IT LEGAL?'),525,1010,WH,C.ink,{a:sm(3.06,3.2,t),size:52,sc:pop(t,3.06,0.45)*(1+0.03*Math.sin(t*7))});
+  // SEN (solda, telefonda) + ev sahibi (sağdan girer)
+  let o={...HOLD},eyes='open';
+  if(t>1.9){o=blend(o,{...POSE.stand,lean:-6,ua:20,fa:40,ua2:20,fa2:40},sm(1.9,2.15,t));eyes='wide';}
+  o=blend(o,POSE.think,sm(3.0,3.25,t));
+  const f=sen({x:200,y:STAND_Y,...o,facing:1,eyes});
+  if(t<1.9)phone(f.hand[0],f.hand[1]-14,{lit:true,t,rot:0.3,buzz:t>1.1&&t<1.8?1:0});
+  const m=sm(0.9,1.75,t);const walking=t>0.9&&t<1.75;const p=(t-0.9)*8.5;
+  if(t>0.85){let lo=walking?walk(p):{...POSE.stand};lo=blend(lo,ASKP,sm(1.8,2.05,t));
+    landlord({x:lerp(1160,925,m),y:standY(0.95)-(walking?walkBob(p):0),s:0.95,...lo,facing:-1});}
+  caption(L([[['Kiran ',WH],['20 bin.',AM]]],[[['Your rent: ',WH],['20K.',AM]]]),-0.5,1.1,t,76);
+  caption(L([[['Ev sahibi ',WH],['27 bin',CO],[' istedi.',WH]]],[[['Landlord wants ',WH],['27K.',CO]]]),1.1,3.0,t,70);
+  caption(L([[['Yasal mı?',AM]]],[[['Is that legal?',AM]]]),3.0,3.8,t,80);
+}
+
+// ---------- SAHNE B: TAVAN %31,13 (3.85 – 8.3) ----------
+function sCap(t){
+  room();
+  pill(L('SINIRI AŞIYOR','OVER THE CAP'),540,470,CO,WH,{a:sm(3.94,4.05,t),size:50,sc:pop(t,3.94,0.45),rot:-0.04});
+  // takvim kartı
+  const ca=sm(4.96,5.2,t);
+  if(ca>0){card(540,640,640,120,{stroke:AM,alpha:ca});
+    txt(L('ARALIK 2026','DECEMBER 2026'),540,622,44,AM,{a:ca});
+    txt(L('yenilenen kira sözleşmesi','lease renewals'),540,668,28,hexA(CR,0.85),{a:sm(5.33,5.6,t),w:600});}
+  // tavan çizgisi + oran
+  const ta=sm(6.26,6.5,t);
+  if(ta>0){ctx.save();ctx.globalAlpha=ta;ctx.strokeStyle=TE;ctx.lineWidth=8;ctx.lineCap='round';glow(TE,18);ctx.beginPath();ctx.moveTo(540-360*ta,730);ctx.lineTo(540+360*ta,730);ctx.stroke();noGlow();
+    for(let i=-8;i<=8;i++){ctx.lineWidth=4;ctx.strokeStyle=hexA(TE,0.5);ctx.beginPath();ctx.moveTo(540+i*42*ta,730);ctx.lineTo(540+i*42*ta+18,708);ctx.stroke();}ctx.restore();
+    txt(L('KİRA ARTIŞ TAVANI','RENT INCREASE CAP'),540,770,30,TE,{a:ta,w:700});}
+  const na=sm(6.81,6.95,t);const v=RATE*sm(6.81,7.75,t);
+  txt(pct(v),540,888,150,TE,{a:na,sc:pop(t,7.75,0.4)});
+  source(sm(6.9,7.3,t));
+  // SEN yukarı bakar; ev sahibi geri çekilir
+  let o=blend({...POSE.think},{...POSE.point,ua:150,fa:150},sm(6.3,6.6,t));
+  sen({x:200,y:STAND_Y,...o,facing:1,eyes:t>6.8?'wide':'open',look:-3});
+  const lo=blend(ASKP,{...POSE.stand,lean:-4},sm(4.0,4.4,t));
+  landlord({x:950,y:standY(0.95),s:0.95,...lo,facing:-1,eyes:t>4.1?'wide':'open'});
+  caption(L([[['Sınırı ',WH],['aşıyor.',CO]]],[[['That\'s ',WH],['over the cap.',CO]]]),3.85,4.9,t,78);
+  caption(L([[["Aralık'ta yenilenen",WH]],[['sözleşmede tavan...',WH]]],[[['For leases renewing',WH]],[['in December, the cap is...',WH]]]),4.9,6.75,t,66);
+  caption(L([[['yüzde ',WH],['31,13.',TE]]],[[['31.13',TE],[' percent.',WH]]]),6.75,8.3,t,82);
+}
+
+// ---------- SAHNE C+D: HESAP (8.35 – 15.55) ----------
+const BX=[190,470,750], BW=170, PXTL=0.023;
+function bar(x,val,col,a=1,capFrom=null){if(a<=0||val<=0)return;const h=val*PXTL;ctx.save();ctx.globalAlpha=a;
+  rr(x-BW/2,FLOOR-h,BW,h+10,16);ctx.fillStyle=hexA(col,0.28);ctx.fill();ctx.lineWidth=5;ctx.strokeStyle=col;glow(col,16);ctx.stroke();noGlow();
+  if(capFrom!==null&&val>capFrom){const h0=capFrom*PXTL;ctx.fillStyle=CO;glow(CO,26);ctx.fillRect(x-BW/2,FLOOR-h,BW,h-h0);noGlow();}
+  ctx.restore();}
+function sCalc(t){
+  room();
+  // sütun 1: kiran
+  bar(BX[0],RENT,AM);
+  txt(TLs(RENT),BX[0],FLOOR-RENT*PXTL-42,44,AM);
+  txt(L('KİRAN','YOUR RENT'),BX[0],1448,28,hexA(CR,0.85),{w:700});
+  // sütun 2: tavan (10.48–11.6 arası büyür)
+  const g=sm(10.3,11.55,t);const v2=lerp(RENT,CAP,g);const a2=sm(9.6,9.85,t);
+  bar(BX[1],v2,TE,a2);
+  txt(TLs(v2),BX[1],FLOOR-v2*PXTL-42,44,TE,{a:a2,sc:pop(t,11.6,0.4)});
+  txt(L('EN FAZLA','MAXIMUM'),BX[1],1448,28,TE,{a:a2,w:700});
+  pill('+'+pct(RATE),330,800,TE,C.ink,{a:sm(9.74,9.95,t)*(1-sm(11.3,11.5,t)),size:36,sc:pop(t,9.74)});
+  // tavan çizgisi
+  const la=sm(11.5,11.9,t);
+  if(la>0){ctx.save();ctx.globalAlpha=la*0.9;ctx.setLineDash([18,12]);ctx.strokeStyle=TE;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(60,FLOOR-CAP*PXTL);ctx.lineTo(60+800*la,FLOOR-CAP*PXTL);ctx.stroke();ctx.restore();
+    tag(L('TAVAN','CAP'),190,FLOOR-CAP*PXTL-30,TE,la);}
+  // büyük sonuç (C)
+  const ra=sm(10.48,10.7,t)*(1-sm(12.25,12.4,t));
+  txt(TLs(v2),540,470,128,TE,{a:ra,sc:pop(t,11.6,0.45)});
+  txt(L('yasal üst sınır','legal maximum'),540,570,36,hexA(CR,0.9),{a:sm(11.6,11.85,t)*(1-sm(12.25,12.4,t)),w:700});
+  // sütun 3: istenen (D)
+  const a3=sm(12.86,13.05,t);const v3=ASK*sm(12.86,13.4,t);
+  bar(BX[2],v3,CR,a3,t>13.45?CAP:null);
+  txt(TLs(ASK),BX[2],FLOOR-ASK*PXTL-42,44,CO,{a:sm(13.3,13.5,t)});
+  txt(L('İSTENEN','ASKED'),BX[2],1448,28,CO,{a:a3,w:700});
+  // fark
+  const da=sm(13.51,13.65,t);
+  txt(L('27.000 − 26.226','27,000 − 26,226'),540,420,42,WH,{a:sm(12.9,13.2,t),w:700});
+  txt('+'+TLs(OVER),540,520,140,CO,{a:da,sc:pop(t,13.51,0.45)*(1+0.02*Math.sin(t*8))});
+  pill(L('FAZLA','TOO MUCH'),540,640,CO,WH,{a:sm(14.53,14.7,t),size:36,sc:pop(t,14.53)});
+  // SEN (sağda, sütunlara bakar)
+  let o={...POSE.think},eyes='open';
+  o=blend(o,{...POSE.point,ua:120,fa:115},sm(13.5,13.8,t));if(t>13.5)eyes='wide';
+  sen({x:975,y:standY(0.9),s:0.9,...o,facing:-1,eyes});
+  note(t,sm(8.6,9.0,t));
+  caption(L([[['20 bin liralık',AM],[' kira',WH]],[['en fazla...',WH]]],[[['A 20K rent',AM]],[['can go up to...',WH]]]),8.35,10.4,t,70);
+  caption(L([[['26.226 lira',TE],[' olur.',WH]]],[[['26,226',TE],[' at most.',WH]]]),10.4,12.3,t,78);
+  caption(L([[['Yani ev sahibi',WH]]],[[['So the landlord...',WH]]]),12.4,13.45,t,72);
+  caption(L([[['774 lira',CO],[' fazla istemiş.',WH]]],[[['asked for ',WH],['774 too much.',CO]]]),13.45,15.55,t,68);
+}
+
+// ---------- SAHNE E: ORAN NEREDEN GELİYOR (15.65 – 19.2) ----------
+const MON=L(['ARA','OCA','ŞUB','MAR','NİS','MAY','HAZ','TEM','AĞU','EYL','EKİ','KAS'],['DEC','JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV']);
+function rateCard(x,y,lab,val,col,a,hi=0){if(a<=0)return;card(x,y,300,150,{stroke:col,alpha:a*(0.55+0.45*hi)});
+  txt(lab,x,y-36,28,hexA(CR,0.85),{a,w:700});txt(val,x,y+22,58,col,{a:a*(0.55+0.45*hi),sc:1+0.06*hi});}
+function sWhy(t){
+  room();
+  // her ay değişir: Kasım → Aralık → Ocak ?
+  rateCard(200,500,L('KASIM','NOVEMBER'),pct(31.23),CR,sm(15.74,15.95,t),0.2);
+  rateCard(540,500,L('ARALIK','DECEMBER'),pct(RATE),TE,sm(16.11,16.3,t),1);
+  rateCard(880,500,L('OCAK','JANUARY'),'?',AM,sm(16.39,16.6,t),0.5+0.5*Math.sin(t*6));
+  ctx.save();ctx.strokeStyle=hexA(CR,0.6);ctx.lineWidth=5;ctx.lineCap='round';
+  [[362,sm(16.0,16.2,t)],[702,sm(16.35,16.55,t)]].forEach(([x,a])=>{if(a<=0)return;ctx.globalAlpha=a;ctx.beginPath();ctx.moveTo(x,500);ctx.lineTo(x+16,500);ctx.moveTo(x+8,490);ctx.lineTo(x+18,500);ctx.lineTo(x+8,510);ctx.stroke();});ctx.restore();
+  // 12 ay kutuları
+  for(let i=0;i<12;i++){const c=i%6,r=Math.floor(i/6);const x=105+c*174,y=730+r*118;const on=sm(17.13+i*0.105,17.25+i*0.105,t);const a=sm(16.95,17.15,t);
+    if(a<=0)continue;card(x,y,150,96,{stroke:on>0.5?TE:C.line,alpha:a,r:18,fill:on>0.5?'rgba(22,58,70,0.96)':'rgba(16,30,54,0.96)'});
+    txt(MON[i],x,y,34,on>0.5?TE:hexA(CR,0.6),{a,w:700,sc:1+0.15*Math.sin(clamp((t-17.13-i*0.105)/0.3)*Math.PI)});}
+  txt(L('SON 12 AY','LAST 12 MONTHS'),540,940,30,hexA(CR,0.85),{a:sm(17.5,17.75,t),w:700});
+  // ortalama
+  const ra=sm(18.43,18.6,t);
+  txt('= '+pct(RATE),640,1050,112,TE,{a:ra,sc:pop(t,18.43,0.45)});
+  txt(L('enflasyon ortalaması (TÜFE)','average inflation (CPI)'),640,1140,34,hexA(CR,0.9),{a:sm(18.6,18.85,t),w:700});
+  source(sm(15.9,16.3,t));
+  const o=blend({...POSE.think},{...POSE.point,ua:140,fa:140},sm(17.1,17.4,t));
+  sen({x:170,y:STAND_Y,...o,facing:1,eyes:'open',look:-2});
+  caption(L([[['Bu oran ',WH],['her ay',AM],[' değişir.',WH]]],[[['The cap changes ',WH],['every month.',AM]]]),15.65,17.05,t,70);
+  caption(L([[['Son ',WH],['12 ayın',TE]],[['enflasyon ortalaması.',WH]]],[[['It\'s the ',WH],['12-month',TE]],[['average inflation.',WH]]]),17.05,19.2,t,70);
+}
+
+// ---------- SAHNE F: SORU (19.3 – 24.8) ----------
+function house(x,y,s,col){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle=hexA(col,0.25);ctx.strokeStyle=col;ctx.lineWidth=8;ctx.lineJoin='round';
+  ctx.beginPath();ctx.moveTo(-80,0);ctx.lineTo(0,-70);ctx.lineTo(80,0);ctx.lineTo(60,0);ctx.lineTo(60,80);ctx.lineTo(-60,80);ctx.lineTo(-60,0);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.fillStyle=col;rr(-16,30,32,50,6);ctx.fill();ctx.restore();}
+function optCard(x,y,num,l1,l2,col,a,hi,kind,t){if(a<=0)return;const sc=1+0.06*hi;
+  ctx.save();ctx.translate(x,y);ctx.scale(sc,sc);card(0,0,440,520,{stroke:col,alpha:a});
+  ctx.globalAlpha=a;ctx.fillStyle=col;glow(col,24+30*hi);ctx.beginPath();ctx.arc(0,-180,64,0,7);ctx.fill();noGlow();
+  ctx.fillStyle=C.ink;ctx.font='800 76px Inter';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(num,0,-176);
+  ctx.fillStyle=WH;ctx.font='800 46px Inter';ctx.fillText(l1,0,-60);ctx.fillStyle=col;ctx.font='800 40px Inter';ctx.fillText(l2,0,-4);
+  if(kind==='pay'){house(0,110,1+0.03*Math.sin(t*3),col);}
+  else{ctx.font='800 72px Inter';ctx.fillStyle=col;glow(col,18);ctx.fillText(pct(RATE),0,120);noGlow();
+    ctx.strokeStyle=col;ctx.lineWidth=6;ctx.setLineDash([14,10]);ctx.beginPath();ctx.moveTo(-170,65);ctx.lineTo(170,65);ctx.stroke();ctx.setLineDash([]);
+    ctx.font='700 26px Inter';ctx.fillStyle=hexA(CR,0.8);ctx.fillText(L('TAVAN','CAP'),0,185);}
+  ctx.restore();}
+function sChoice(t){
+  room();
+  const h1=Math.max(0,Math.sin(clamp((t-20.78)/0.6)*Math.PI)), h2=Math.max(0,Math.sin(clamp((t-22.63)/0.6)*Math.PI));
+  optCard(285,672,'1',L('ÖDERİM','I\'D PAY'),L('EV BULMAK ZOR','HOMES ARE SCARCE'),AM,sm(20.78,21.0,t),h1+0.3*(t>20.78&&t<22.6?1:0),'pay',t);
+  optCard(795,672,'2',L('SINIRI','I\'D SHOW'),L('GÖSTERİRİM','THE CAP'),TE,sm(22.63,22.85,t),h2+0.3*(t>22.63&&t<23.7?1:0),'cap',t);
+  let o={...POSE.think},facing=1;
+  if(t>20.7&&t<22.6)facing=-1;else facing=1;
+  o=blend(o,POSE.shrug,sm(19.6,19.85,t)*(1-sm(20.6,20.8,t)));
+  o=blend(o,{...POSE.point,ua:140,fa:140},sm(23.74,23.95,t));
+  const f=sen({x:540,y:STAND_Y,...o,facing,eyes:'open'});
+  const ya=sm(23.74,23.95,t);
+  pill(L('YORUMA YAZ: 1 mi 2 mi?','COMMENT: 1 or 2?'),540,1540,CO,WH,{a:ya,size:36,sc:pop(t,23.74,0.4)});
+  if(ya>0)bubble(f.head[0]+150,f.head[1]-60,'1 / 2 ?',ya*(0.85+0.15*Math.sin(t*6)));
+  caption(L([[['Sen olsan',WH]],[['ne yapardın?',AM]]],[[['What would',WH]],[['you do?',AM]]]),19.3,20.7,t,76);
+  caption(L([[['1: ',AM],['Öderim,',WH]],[['ev bulmak zor.',WH]]],[[['1: ',AM],['I\'d pay.',WH]],[['Homes are scarce.',WH]]]),20.7,22.55,t,72);
+  caption(L([[['2: ',TE],['Sınırı gösteririm.',WH]]],[[['2: ',TE],['I\'d show the cap.',WH]]]),22.55,23.7,t,70);
+  caption(L([[['Hadi, ',WH],['yoruma yaz.',CO]]],[[['Go on, ',WH],['comment below.',CO]]]),23.7,24.8,t,76);
+}
+
+// ---------- SAHNE G: TAKİP (24.9 – 28.4) ----------
+function sOutro(t){
+  room();
+  bigText(L('Takip et,','Follow,'),540,600,104,WH,sm(24.9,25.15,t));
+  bigText(L('yarın yeni hesap geliyor.','a new one drops tomorrow.'),540,725,72,AM,sm(25.83,26.05,t));
+  pill(L('CEBİNDEKİ HESAP · YARIN','POCKET MATH · TOMORROW'),540,860,TE,C.ink,{a:sm(26.3,26.55,t),size:30,sc:pop(t,26.3,0.4)});
+  const p=(t-24.9);const o=blend({...POSE.stand},{...POSE.stand,ua:160+12*Math.sin(p*9),fa:150+20*Math.sin(p*9)},sm(25.0,25.3,t));
+  sen({x:540,y:STAND_Y,...o,facing:1,eyes:'open'});
+  ctx.save();ctx.globalAlpha=sm(25.3,25.7,t);ctx.textAlign='center';ctx.font='700 40px Inter';ctx.letterSpacing='6px';ctx.fillStyle=AM;ctx.fillText(HANDLE.toUpperCase(),W/2,1520);ctx.restore();
+}
+
+function scene(t){
+  if(t<3.8){sHook(t);}
+  else if(t<8.3){sCap(t);cutIn(t,3.8);}
+  else if(t<15.6){sCalc(t);cutIn(t,8.3);}
+  else if(t<19.25){sWhy(t);cutIn(t,15.6);}
+  else if(t<24.85){sChoice(t);cutIn(t,19.25);}
+  else {sOutro(t);cutIn(t,24.85);}
+  if(t<24.85)badge(3);
 }
 K.run(DURATION, scene);
 </script></body></html>

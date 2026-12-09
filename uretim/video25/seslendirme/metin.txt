@@ -1,0 +1,8 @@
+# 25 — Kalabalıkta SEN'i bul (Speko · Cartesia "Emre" · sonic-3.5) — miks: tempo 1.0
+l01 | Üç saniye. Kalabalıkta kendini bul. | 0.9
+l02 | Kolaydı. Çünkü rengin farklıydı. | 0.85
+l03 | Şimdi herkes senin renginde. Ve herkes telefona bakıyor. | 0.85
+l04 | Bir tek sen bakmıyorsun. Beş saniye. Bul kendini. | 0.85
+l05 | Buldun mu? Kaçıncı sıradasın? Yoruma yaz. | 0.9
+l06 | Bulamadıysan normal. Şu an sen de telefona bakıyorsun. | 0.85
+l07 | Takip et, yarın dördüncü test geliyor. | 0.9

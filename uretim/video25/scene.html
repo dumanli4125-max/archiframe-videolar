@@ -1,0 +1,122 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../kit/engine.js"></script>
+<script>
+// 25 — DİKKAT TESTİ #3: Kalabalıkta SEN'i bul. Satır başlangıçları (audio.py VO ile AYNI, tempo 1.0):
+// l01 0.0 | l02 3.7 | l03 6.3 | l04 9.8 | l05 16.7 | l06 19.9 | l07 23.3
+// Tur 1 (0–6.2): krem kalabalıkta tek mercan SEN (2. sıra, soldan 5.), 3.6'da gösterilir.
+// Tur 2 (6.25–23.2): herkes mercan, 8.25'ten sonra herkes ışıklı telefona bakar; yalnız SEN başı yukarıda, telefonu karanlık.
+// Tur 2 cevabı videoda SÖYLENMEZ (yoruma yazdırılır): 4. sıra, soldan 2.
+const DURATION = 27.0;
+const AM=C.amber, CO=C.coral, TE=C.teal, CR=C.cream, WH='#fff';
+const ROWY=[690,902,1114,1326,1538], PITCH=212, NC=6, S=0.56, HIP=142*S, TOPY=422;
+function rnd(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let x=Math.imul(a^a>>>15,1|a);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296;};}
+function mk(seed,sr,sc){const r=rnd(seed),A=[];for(let i=0;i<5;i++)for(let j=0;j<NC;j++)A.push({i,j,x:204+j*150+(i%2?-30:0)+(r()-0.5)*26,y:ROWY[i]+(r()-0.5)*10,
+  f:r()<0.5?-1:1,ph:r()*6.28,d:r()*0.35,v:Math.floor(r()*3),me:i===sr&&j===sc});return A;}
+const R1=mk(11,1,4), R2=mk(29,3,1);
+
+// ---------- yardımcılar ----------
+function txt(s,x,y,size,col,{a=1,sc=1,align='center',w=800}={}){if(a<=0)return 0;ctx.save();ctx.globalAlpha*=a;ctx.translate(x,y);ctx.scale(sc,sc);
+  ctx.font=`${w} ${size}px Inter`;ctx.letterSpacing='0px';ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle=col;glow('rgba(0,0,0,.55)',16);ctx.fillText(s,0,0);noGlow();
+  const tw=ctx.measureText(s).width;ctx.restore();return tw;}
+function pill(s,x,y,bg,fg,{a=1,size=34,sc=1,pad=30,rot=0}={}){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;ctx.translate(x,y);ctx.rotate(rot);ctx.scale(sc,sc);ctx.font=`800 ${size}px Inter`;ctx.letterSpacing='3px';
+  const w=ctx.measureText(s).width+pad*2,h=size*1.75;rr(-w/2,-h/2,w,h,h/2);ctx.fillStyle=bg;glow(hexA(bg,0.6),20);ctx.fill();noGlow();
+  ctx.fillStyle=fg;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(s,2,2);ctx.restore();}
+function badge(num=3,a=1){pill(L('DİKKAT TESTİ #'+num,'ATTENTION TEST #'+num),540,122,TE,C.ink,{a,size:38});}
+function sen(o){const f=figure({color:CO,...o});tag('SEN',f.head[0],f.head[1]-92*(o.s||1),CO);return f;}
+function pop(t,t0,d=0.35){const u=clamp((t-t0)/d);return t<t0?1:1+0.25*Math.sin(u*Math.PI);}
+function cutIn(t,t0){fade(1-sm(t0,t0+0.14,t));}
+function ring(x,y,r,rem,total,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha=a;ctx.beginPath();ctx.arc(x,y,r+4,0,7);ctx.fillStyle='rgba(8,17,32,0.85)';ctx.fill();
+  ctx.lineWidth=12;ctx.strokeStyle=hexA(C.line,0.9);ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.stroke();
+  const col=rem/total<0.3?CO:AM;ctx.strokeStyle=col;ctx.lineCap='round';glow(col,22);ctx.beginPath();ctx.arc(x,y,r,-Math.PI/2,-Math.PI/2+Math.PI*2*clamp(rem/total));ctx.stroke();noGlow();
+  const n=Math.max(0,Math.ceil(rem-1e-6));const fr=rem-Math.floor(rem);ctx.font='800 76px Inter';ctx.fillStyle=WH;ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.translate(x,y+4);const s=1+0.12*Math.max(0,fr-0.8)/0.2;ctx.scale(s,s);ctx.fillText(String(n),0,0);ctx.restore();}
+function bg(){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,C.bgTop);g.addColorStop(1,C.bgBot);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ROWY.forEach((y,i)=>{ctx.fillStyle=hexA(C.wall,0.35+0.07*i);ctx.fillRect(0,y+5,W,PITCH);ctx.fillStyle=hexA(C.line,0.6);ctx.fillRect(0,y+5,W,3);});
+  ctx.fillStyle=C.bgBot;ctx.fillRect(0,ROWY[4]+52,W,H);}
+function rowNum(i,a,hi=0){if(a<=0)return;const x=66,y=ROWY[i]-92;ctx.save();ctx.globalAlpha=a;ctx.translate(x,y);ctx.scale(1+0.3*hi,1+0.3*hi);
+  ctx.beginPath();ctx.arc(0,0,30,0,7);ctx.fillStyle=hi>0.05?TE:'rgba(8,17,32,0.9)';if(hi>0.05)glow(TE,20*hi);ctx.fill();noGlow();ctx.lineWidth=3;ctx.strokeStyle=TE;ctx.stroke();
+  ctx.font='800 34px Inter';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=hi>0.05?C.ink:TE;ctx.fillText(String(i+1),0,2);ctx.restore();}
+function mphone(p,f,lit,col,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;ctx.translate(p[0]+3*f,p[1]-8);ctx.rotate(-0.25*f);ctx.scale(S/0.48,S/0.48);
+  if(lit){const g=ctx.createRadialGradient(0,0,2,0,0,60);g.addColorStop(0,hexA(col,0.32));g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(-60,-60,120,120);}
+  rr(-8,-13,16,26,3);ctx.fillStyle='#0a1222';ctx.fill();
+  if(lit){glow(col,16);rr(-6,-11,12,22,2);ctx.fillStyle=hexA(col,0.92);ctx.fill();noGlow();}
+  else{ctx.lineWidth=1.5;ctx.strokeStyle=hexA(C.line,0.95);ctx.stroke();}
+  ctx.restore();}
+
+// ---------- TUR 1 (0 – 6.2): krem kalabalık, tek mercan ----------
+const V1=[POSE.stand,{...POSE.stand,ua:14,fa:42,ua2:14,fa2:42},POSE.think];
+function me1(t,top){const p=R1.find(q=>q.me);const k=sm(3.6,3.85,t);
+  const o=blend(POSE.stand,{...POSE.stand,ua:158+10*Math.sin(t*9),fa:150+18*Math.sin(t*9)},k);
+  const f=figure({x:p.x,y:p.y-HIP,s:S,color:CO,...o,lean:o.lean+1.5*Math.sin(t*1.2+p.ph),facing:1,eyes:k>0.5?'wide':'open'});
+  if(top&&k>0){ctx.save();ctx.globalAlpha=k;ctx.strokeStyle=CO;ctx.lineWidth=5;glow(CO,24);ctx.beginPath();ctx.arc(p.x,p.y-102,128+6*Math.sin(t*6),0,7);ctx.stroke();noGlow();ctx.restore();
+    tag('SEN',p.x,p.y-102-128-34,CO,k);}}
+function round1(t){
+  bg();
+  R1.forEach(p=>{if(p.me){me1(t,false);return;}const b=V1[p.v];
+    figure({x:p.x,y:p.y-HIP,s:S,color:CR,...b,lean:(b.lean||0)+2*Math.sin(t*1.2+p.ph),facing:p.f,look:1.5*Math.sin(t*0.9+p.ph)});});
+  const ra=sm(3.6,3.85,t);
+  if(ra>0){fade(0.6*ra,'5,10,20');me1(t,true);}
+  // sayaç: ilk karede "3", 0.6–3.6 arası sayar
+  if(t<3.62)ring(540,TOPY,54,Math.min(3,3.6-t),3,1);
+  pill(L('BURADASIN','HERE YOU ARE'),540,TOPY,CO,WH,{a:sm(3.65,3.85,t),size:34,sc:pop(t,3.65)});
+  caption(L([[['3 saniye.',AM]]],[[['3 seconds.',AM]]]),-0.5,1.1,t,84);
+  caption(L([[['Kalabalıkta ',WH],['kendini bul.',AM]]],[[['Find yourself ',AM],['in the crowd.',WH]]]),1.1,3.62,t,70);
+  caption(L([[['Kolaydı.',TE]]],[[['Easy.',TE]]]),3.7,4.6,t,84);
+  caption(L([[['Çünkü ',WH],['rengin',CO],[' farklıydı.',WH]]],[[['Your ',WH],['color',CO],[' stood out.',WH]]]),4.6,6.15,t,70);
+  fade(sm(6.08,6.22,t));
+}
+
+// ---------- TUR 2 (6.25 – 23.2): herkes mercan, herkes telefonda ----------
+function round2(t){
+  bg();
+  R2.forEach(p=>{const k=sm(8.25+p.d,8.6+p.d,t),up=sm(21.4+p.d*0.8,21.65+p.d*0.8,t);
+    const sway=1.5*Math.sin(t*1.2+p.ph);
+    if(p.me){const o=blend(POSE.stand,{...POSE.stand,ua:22,fa:64},k);
+      const f=figure({x:p.x,y:p.y-HIP,s:S,color:CO,...o,lean:o.lean+sway,facing:p.f,eyes:'open'});mphone(f.hand,p.f,false,TE,k);return;}
+    const hd=k*(1-up),typ=3*Math.sin(t*10+p.ph)*k;
+    const o=blend(POSE.stand,{...POSE.stand,lean:6,ua:30,fa:138+typ},k);
+    const f=figure({x:p.x,y:p.y-HIP,s:S,color:CO,...o,lean:o.lean+sway,facing:p.f,nod:14*hd,nodY:20*hd,look:7*hd,eyes:up>0.6?'wide':'open'});
+    mphone(f.hand,p.f,k>0.5,p.v===0?AM:TE,k);});
+  // sıra numaraları
+  for(let i=0;i<5;i++){const hi=Math.max(0,Math.sin(clamp((t-17.45-i*0.14)/0.5)*Math.PI));rowNum(i,sm(6.5+i*0.08,6.8+i*0.08,t)*(t>17.4?1:0.75),hi);}
+  // üst orta: ipucu / sayaç
+  pill(L('HERKES TELEFONDA','EVERYONE IS ON THE PHONE'),540,TOPY,AM,C.ink,{a:sm(8.6,8.8,t)*(1-sm(11.2,11.35,t)),size:34,sc:pop(t,8.6)});
+  if(t>=11.35&&t<16.62)ring(540,TOPY,54,Math.min(5,16.6-t),5,sm(11.35,11.5,t));
+  pill(L('KAÇINCI SIRADASIN? YORUMA YAZ','WHICH ROW? COMMENT'),540,TOPY,CO,WH,{a:sm(17.45,17.65,t)*(1-sm(21.25,21.4,t)),size:32,sc:pop(t,17.45)});
+  pill(L('SEN DE TELEFONA BAKIYORSUN','YOU ARE ON YOUR PHONE TOO'),540,TOPY,TE,C.ink,{a:sm(21.45,21.65,t),size:32,sc:pop(t,21.45)});
+  // alt: tek ipucu satırı
+  txt(L('30 kişi · 29 telefon ışığı · 1 kişi bakmıyor','30 people · 29 lit phones · 1 not looking'),540,1650,28,hexA(CR,0.75),{a:sm(11.4,11.7,t)*(1-sm(21.2,21.4,t)),w:600});
+  pill(L('↻ BULAMADIYSAN BAŞA DÖN','↻ MISSED IT? REWATCH'),540,1650,TE,C.ink,{a:sm(21.9,22.1,t),size:28,sc:pop(t,21.9)});
+  // altyazılar
+  caption(L([[['Şimdi herkes',WH]],[['senin renginde.',CO]]],[[['Now everyone',WH]],[['is your color.',CO]]]),6.3,8.1,t,70);
+  caption(L([[['Ve herkes',WH]],[['telefona bakıyor.',AM]]],[[['And everyone',WH]],[['is on the phone.',AM]]]),8.1,9.7,t,70);
+  caption(L([[['Bir tek ',WH],['sen',CO],[' bakmıyorsun.',WH]]],[[['Only ',WH],['you',CO],[' are not.',WH]]]),9.8,11.3,t,68);
+  caption(L([[['5 saniye.',AM]]],[[['5 seconds.',AM]]]),11.3,12.4,t,84);
+  caption(L([[['Bul ',WH],['kendini.',AM]]],[[['Find ',WH],['yourself.',AM]]]),12.4,16.6,t,80);
+  caption(L([[['Buldun mu?',WH]]],[[['Found it?',WH]]]),16.7,17.45,t,80);
+  caption(L([[['Kaçıncı ',WH],['sıradasın?',AM]]],[[['Which ',WH],['row?',AM]]]),17.45,18.8,t,76);
+  caption(L([[['Yoruma yaz.',CO]]],[[['Comment below.',CO]]]),18.8,19.8,t,80);
+  caption(L([[['Bulamadıysan ',WH],['normal.',TE]]],[[['Missed it? ',WH],['Normal.',TE]]]),19.9,21.3,t,70);
+  caption(L([[['Şu an ',WH],['sen de',CO]],[['telefona bakıyorsun.',WH]]],[[['Right now ',WH],['you too',CO]],[['are on your phone.',WH]]]),21.3,23.2,t,68);
+}
+
+// ---------- TAKİP (23.3 – 27.0) ----------
+function sOutro(t){
+  room();
+  bigText(L('Takip et,','Follow,'),540,600,104,WH,sm(23.3,23.55,t));
+  bigText(L('yarın #4 geliyor.','#4 drops tomorrow.'),540,725,84,AM,sm(24.3,24.55,t));
+  pill(L('DİKKAT TESTİ #4 · YARIN','ATTENTION TEST #4 · TOMORROW'),540,860,TE,C.ink,{a:sm(24.7,24.95,t),size:30,sc:pop(t,24.7,0.4)});
+  const p=(t-23.3);const o=blend({...POSE.stand},{...POSE.stand,ua:160+12*Math.sin(p*9),fa:150+20*Math.sin(p*9)},sm(23.4,23.7,t));
+  sen({x:540,y:STAND_Y,...o,facing:1,eyes:'open'});
+  ctx.save();ctx.globalAlpha=sm(23.7,24.1,t);ctx.textAlign='center';ctx.font='700 40px Inter';ctx.letterSpacing='6px';ctx.fillStyle=AM;ctx.fillText(HANDLE.toUpperCase(),W/2,1520);ctx.restore();
+}
+
+function scene(t){
+  if(t<6.22){round1(t);badge(3);}
+  else if(t<23.25){round2(t);badge(3);cutIn(t,6.22);}
+  else {sOutro(t);cutIn(t,23.25);}
+}
+K.run(DURATION, scene);
+</script></body></html>
